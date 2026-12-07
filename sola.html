@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOLA 상태 인터랙션</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 업무용 AI의 차분한 안내. 과장 없이 또렷하게.
+   IDEA: 사내 챗봇의 상태 표시창. 캐릭터가 지금 하는 일을 말해준다.
+   PICTURE: 큰 SOLA 캐릭터가 상태마다 색·눈·움직임을 바꾼다.
+   COLOUR and TYPE: PDF의 딥 네이비 무대 + 상태별 7색. Pretendard 우선, Noto Sans KR 대체.
+   LAYOUT: 무대(상태 7종) → 시나리오 재생 → 문구 비교. 각 섹션은 녹화용 단독 화면(#rec-…)을 가진다. */
+:root{color-scheme:dark;--bg:#0b0f1b;--panel:#121829;--line:#222b44;--ink:#eef1f8;--mute:#8a93ab;--accent:#7b6cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "42dot Sans","Apple SD Gothic Neo",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{margin:0;line-height:1.15;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(24px,3vw,34px)}
+.lead{color:var(--mute);max-width:62ch;margin:12px 0 0}
+.eyebrow{color:var(--mute);font-size:14px;margin:0 0 10px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* ---------- SOLA 캐릭터 ---------- */
+.sola{--t:#78a5f7;--b:#2d60ed;--e:#2d60ed;--g:rgba(45,96,237,.55);position:relative;width:10em;height:10em;flex:none;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.sola .body{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 22%,rgba(255,255,255,.85) 0 6%,transparent 18%),radial-gradient(circle at 50% 0%,var(--t),var(--b) 62%);box-shadow:0 0 3.5em var(--g),inset 0 -.8em 1.6em rgba(0,0,0,.25);transition:background .5s,box-shadow .5s}
+.sola .win{position:absolute;left:21%;top:31%;width:58%;height:38%;background:#fff;border-radius:1.4em;display:flex;align-items:center;justify-content:center;gap:1.3em;box-shadow:0 .25em .6em rgba(0,0,0,.18)}
+.sola .eye{width:.72em;height:1.15em;border-radius:.36em;background:var(--e);transition:height .35s,width .35s,background .5s}
+.sola .ring{position:absolute;inset:-.9em;border-radius:50%;border:.14em solid transparent;opacity:0}
+.sola.big{font-size:clamp(14px,2.4vw,22px)}
+.sola.mini{font-size:3.4px}
+.sola.mid{font-size:4.2px}
+
+.sola[data-s=neutral]{animation:float 4s ease-in-out infinite}
+.sola[data-s=neutral] .eye{animation:blink 4.2s infinite}
+.sola[data-s=active]{--t:#8fb6ff;--b:#2b64f2;--e:#2b64f2;--g:rgba(43,100,242,.8);transform:scale(1.06);animation:float 3s ease-in-out infinite}
+.sola[data-s=active] .eye{height:1.9em}
+.sola[data-s=processing]{--t:#75c1f5;--b:#5351d1;--e:#5972c1;--g:rgba(90,110,230,.7)}
+.sola[data-s=processing] .win{animation:scan 1.3s ease-in-out infinite}
+.sola[data-s=processing] .ring{opacity:1;border-top-color:#9fd3ff;border-right-color:rgba(159,211,255,.25);animation:spin 1.1s linear infinite}
+.sola[data-s=positive]{--t:#a79bf5;--b:#4e45d1;--e:#4e45d1;--g:rgba(110,95,240,.7);animation:hop .7s cubic-bezier(.3,1.6,.5,1) 1}
+.sola[data-s=positive] .eye{height:.55em;width:1em;border-radius:.6em .6em .15em .15em}
+.sola[data-s=completed]{--t:#a19bf2;--b:#4f47d0;--e:#4f47d0;--g:rgba(110,95,240,.75)}
+.sola[data-s=completed] .eye{height:1.9em}
+.sola[data-s=completed] .ring{border-color:#a79bf5;animation:pulse 1.6s ease-out 2}
+.sola[data-s=warning]{--t:#f6cf8a;--b:#e68c34;--e:#e68c34;--g:rgba(230,140,52,.6)}
+.sola[data-s=warning] .win{animation:look 2.4s ease-in-out infinite}
+.sola[data-s=error]{--t:#e9a08b;--b:#c74b33;--e:#c74b33;--g:rgba(199,75,51,.6);animation:shake .5s ease 1}
+.sola[data-s=error] .win{gap:0}
+.sola[data-s=error] .eye:first-child{width:3.3em;height:.72em}
+.sola[data-s=error] .eye:last-child{width:0;height:0}
+
+@keyframes float{50%{translate:0 -.35em}}
+@keyframes blink{0%,92%,100%{scale:1 1}95%{scale:1 .1}}
+@keyframes scan{0%,100%{translate:-.55em 0}50%{translate:.55em 0}}
+@keyframes look{0%,40%,100%{translate:0 0}55%,85%{translate:.6em 0}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes pulse{0%{opacity:.9;scale:.9}100%{opacity:0;scale:1.35}}
+@keyframes hop{40%{translate:0 -1.2em}}
+@keyframes shake{20%,60%{translate:-.4em 0}40%,80%{translate:.4em 0}}
+
+/* ---------- 무대 ---------- */
+.stage{position:relative;text-align:center;background:radial-gradient(60% 55% at 50% 38%,#16214a 0,var(--bg) 70%);overflow:hidden}
+.stage .wrap{display:flex;flex-direction:column;align-items:center}
+.stage .head{align-self:stretch;text-align:left;margin-bottom:clamp(24px,4vw,48px)}
+.msg{min-height:3.4em;margin:clamp(22px,3vw,36px) 0 6px;font-size:clamp(17px,2vw,21px);font-weight:500;transition:opacity .25s}
+.msg b{color:#a99cff;font-weight:700}
+.next{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);min-height:30px}
+.next span{border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--ink)}
+.chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;width:100%;max-width:960px;margin-top:clamp(28px,4vw,48px)}
+.chip{background:none;border:1px solid transparent;border-radius:16px;padding:14px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px;transition:border-color .2s,background .2s}
+.chip:hover{background:rgba(255,255,255,.03)}
+.chip[aria-pressed=true]{border-color:var(--line);background:var(--panel)}
+.chip strong{font-size:14px}.chip small{font-size:13px;color:var(--mute);line-height:1.35}
+.ctrl{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 18px;min-height:44px;font-size:15px}
+.btn.on{background:#fff;color:#0b0f1b;border-color:#fff}
+@media(max-width:760px){.chips{grid-template-columns:repeat(4,minmax(0,1fr))}.chip small{display:none}}
+
+/* ---------- 시나리오 ---------- */
+.flow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,40px);margin-top:32px;align-items:start}
+.chat{background:#f4f6fb;color:#151a2b;border-radius:20px;height:520px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.bar{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#fff;border-bottom:1px solid #e4e8f2}
+.bar .st{font-size:14px;line-height:1.4}
+.bar .st b{display:block;font-size:15px}
+.log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.u{align-self:flex-end;background:#2b64f2;color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px;max-width:80%;font-size:15px}
+.s{align-self:flex-start;display:flex;gap:10px;align-items:flex-start;max-width:90%;animation:in .35s ease both}
+.s .card{background:#fff;border:1px solid #e4e8f2;border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:15px}
+.s .card .res{margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:#4a5370}
+.s .card .res li{padding:6px 0;border-top:1px solid #eef1f7}
+.s .card .act{margin-top:10px;border:0;background:#151a2b;color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;min-height:36px}
+.s.live .card{border-color:#c9d3f5}
+.inp{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #e4e8f2}
+.inp div{flex:1;border:1px solid #dfe4ef;border-radius:999px;padding:9px 16px;font-size:15px;color:#8a93ab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inp div.typing{color:#151a2b}
+@keyframes in{from{opacity:0;translate:0 8px}}
+.side h3{margin:0 0 6px;font-size:18px}
+.side p{margin:0 0 18px;color:var(--mute);font-size:15px}
+.scen{display:grid;gap:10px;margin-bottom:22px}
+.scen button{text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 16px;min-height:44px}
+.scen button[aria-pressed=true]{border-color:#a99cff}
+.scen button small{display:block;color:var(--mute);font-size:13px}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.path span{border-radius:999px;padding:4px 10px;background:var(--panel);color:var(--mute);border:1px solid var(--line);transition:.25s}
+.path span.now{color:#0b0f1b;background:#fff;border-color:#fff}
+.path span.done{color:var(--ink)}
+.path i{color:var(--line);font-style:normal}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}.chat{height:460px}}
+
+/* ---------- 문구 비교 ---------- */
+.copy{margin-top:28px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.row .k{color:var(--mute);font-size:14px}
+.row .v{font-size:clamp(16px,1.8vw,19px);transition:opacity .25s}
+.row .v.old{font-family:ui-monospace,Menlo,monospace;color:#c7ccd9;font-size:16px}
+.tog{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:20px;background:var(--panel)}
+.tog button{border:0;background:none;border-radius:999px;padding:8px 18px;min-height:40px;color:var(--mute)}
+.tog button[aria-pressed=true]{background:#fff;color:#0b0f1b}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:14px;color:var(--mute)}
+.rules span{border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}
+
+/* ---------- 녹화 모드 (#rec-states / #rec-flow / #rec-copy) ---------- */
+body.rec > section,body.rec > footer{display:none}
+body.rec > section.show{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:4vmin}
+body.rec > section.show > .wrap{width:min(92vmin,1000px)}
+body.rec .head,body.rec .hide-rec{display:none}
+.exit{position:fixed;right:14px;bottom:14px;z-index:5;display:none;opacity:.35}
+body.rec .exit{display:block}.exit:hover{opacity:1}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="band stage" id="states">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">삼성중공업 사내 AI 챗봇 · 2025</p>
+      <h1>SOLA 상태 인터랙션</h1>
+      <p class="lead">AI가 지금 무엇을 하는지 캐릭터가 알려줍니다. 아래 상태를 눌러 보세요.</p>
+    </div>
+    <div class="sola big" id="hero" data-s="neutral" aria-hidden="true"><div class="ring"></div><div class="body"></div><div class="win"><i class="eye"></i><i class="eye"></i></div></div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <div class="next" id="next"></div>
+    <div class="chips" id="chips" role="group" aria-label="상태 선택"></div>
+    <div class="ctrl hide-rec"><button class="btn on" id="auto">자동 재생 중</button></div>
+  </div>
+</section>
+
+<section class="band" id="flow">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">상태 흐름</p>
+      <h2>멈춘 줄 알았던 순간마다, SOLA가 지금 상태를 말해요</h2>
+    </div>
+    <div class="flow">
+      <div class="chat">
+        <div class="bar"><div class="sola mid" id="barSola" data-s="neutral"><div class="ring"></div><div class="body"></div><div class="win"><i class="eye"></i><i class="eye"></i></div></div><div class="st"><b id="barName">Neutral</b><span id="barMsg">대기 중</span></div></div>
+        <div class="log" id="log"></div>
+        <div class="inp"><div id="inp">질문이나 조건을 입력하세요</div></div>
+      </div>
+      <div class="side">
+        <h3>시나리오 재생</h3>
+        <p>버튼을 누르면 실제 사용 흐름대로 상태가 이어집니다.</p>
+        <div class="scen" id="scen"></div>
+        <div class="path" id="path" aria-label="상태 경로"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="copy">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">UX 라이팅</p>
+      <h2>현재 상태와 다음 행동을 함께 말하는 문구</h2>
+    </div>
+    <div class="tog" role="group" aria-label="문구 비교"><button id="tOld" aria-pressed="false">일반 표현</button><button id="tNew" aria-pressed="true">SOLA 문구</button></div>
+    <div class="rules hide-rec"><span>현재 상태 + 다음 행동</span><span>AI를 주어로</span><span>1문장 1정보</span><span>해요체</span><span>전문 용어 지양</span><span>사용자 탓 없이</span></div>
+    <div class="copy" id="rows"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    녹화용 단독 화면
+    <div class="links"><a href="#rec-states">상태 7종</a><a href="#rec-flow">시나리오</a><a href="#rec-copy">문구 비교</a></div>
+  </div>
+</footer>
+<button class="btn exit" id="exit">녹화 모드 끄기</button>
+
+<script>
+{
+const S={
+  neutral:{n:'Neutral',d:'대기 중 · 기본 표현',m:'안녕하세요! <b>SOLA</b>예요. 지금 무엇을 하는지 알려드릴게요.',a:'명령 입력'},
+  active:{n:'Active',d:'사용 가능 · 명령 대기 중',m:'입력을 기다리고 있어요. 찾을 조건을 알려주세요.',a:'조건 입력'},
+  processing:{n:'Processing',d:'요청 처리 중 · 답변 준비 중',m:'AI가 조건에 맞게 검색하고 있어요. 잠시만 기다려 주세요!',a:'대기'},
+  positive:{n:'Positive',d:'분석 완료 · 저장 성공',m:'검색하신 조건에 대한 결과입니다.',a:'결과 보기'},
+  completed:{n:'Completed',d:'작업 완료 · 정리 완료',m:'수정된 결과가 준비됐어요. 확인해주세요.',a:'결과 확인'},
+  warning:{n:'Warning',d:'정보 부족 · 확인 필요',m:'조건에 맞는 문서를 찾지 못했어요. 조건을 바꿔 다시 검색해주세요.',a:'정보 보완'},
+  error:{n:'Error',d:'처리 실패 · 연결 오류',m:'수정 내용을 반영하지 못했어요. 다시 시도해주세요.',a:'다시 시도'}
+};
+const K=Object.keys(S);
+const $=id=>document.getElementById(id);
+const face=(c,s)=>`<div class="sola ${c}" data-s="${s}"><div class="ring"></div><div class="body"></div><div class="win"><i class="eye"></i><i class="eye"></i></div></div>`;
+const setS=(el,s)=>{el.dataset.s='';void el.offsetWidth;el.dataset.s=s};
+
+/* 1. 상태 7종 */
+const hero=$('hero'),msg=$('msg'),next=$('next'),chips=$('chips'),auto=$('auto');
+chips.innerHTML=K.map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${face('mini',k)}<strong>${S[k].n}</strong><small>${S[k].d.replace(' · ','<br>')}</small></button>`).join('');
+let cur=0,timer=null;
+const show=i=>{cur=i;const k=K[i];setS(hero,k);
+  msg.style.opacity=0;setTimeout(()=>{msg.innerHTML=S[k].m;msg.style.opacity=1},180);
+  next.innerHTML=`다음 행동 <span>${S[k].a}</span>`;
+  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===k))};
+const play=on=>{clearInterval(timer);auto.classList.toggle('on',on);auto.textContent=on?'자동 재생 중':'자동 재생';
+  if(on)timer=setInterval(()=>show((cur+1)%K.length),2800)};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;play(false);show(K.indexOf(b.dataset.k))});
+auto.addEventListener('click',()=>play(!auto.classList.contains('on')));
+show(0);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play(true);else play(false);
+
+/* 2. 시나리오 */
+const SC=[
+ {id:'ok',t:'정상 플로우',d:'Active → Processing → Positive → Completed',steps:[
+  {type:'Q',q:'선주 문의 중 도장 품질 관련 과거 답변 찾아줘'},
+  {s:'active',w:600},
+  {s:'processing',w:2600},
+  {s:'positive',res:['2024.03 · 도장 두께 편차 관련 회신','2023.11 · 외판 도장 재작업 일정 회신','2023.07 · 도료 사양 변경 승인 회신'],act:'이 내용으로 답변 만들기',w:2200},
+  {type:'U',q:'이 내용으로 답변 만들기'},
+  {s:'processing',m:'AI가 찾은 자료로 답변을 만들고 있어요. 잠시만 기다려 주세요!',w:2600},
+  {s:'completed',m:'답변 초안이 준비됐어요. 확인해주세요.',act:'초안 확인'}]},
+ {id:'err',t:'실패 복구',d:'수정 요청 → Error → 다시 생성하기 → Completed',steps:[
+  {type:'Q',q:'두 번째 문단을 더 공손하게 고쳐줘'},
+  {s:'processing',m:'AI가 수정 내용을 반영하고 있어요. 잠시만 기다려 주세요!',w:2400},
+  {s:'error',act:'다시 생성하기',w:2200},
+  {type:'U',q:'다시 생성하기'},
+  {s:'processing',m:'AI가 다시 수정하고 있어요. 잠시만 기다려 주세요!',w:2400},
+  {s:'completed',act:'결과 확인'}]},
+ {id:'warn',t:'예외 상황',d:'응답 지연 → Warning(결과 0건)',steps:[
+  {type:'Q',q:'2019년 이전 LNG선 방열재 클레임 답변 찾아줘'},
+  {s:'processing',w:2200},
+  {s:'processing',m:'조금 더 시간이 걸리고 있어요. 잠시만 기다려주세요.',w:2600},
+  {s:'warning',act:'조건 바꾸기'}]}
+];
+const log=$('log'),inp=$('inp'),bar=$('barSola'),path=$('path'),scen=$('scen');
+scen.innerHTML=SC.map(c=>`<button data-id="${c.id}" aria-pressed="false">${c.t}<small>${c.d}</small></button>`).join('');
+let run=0;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const setBar=(s,m)=>{setS(bar,s);$('barName').textContent=S[s].n;$('barMsg').textContent=(m||S[s].m).split('. ')[0].replace(/[!.]$/,'')};
+async function go(id){
+  const my=++run,c=SC.find(x=>x.id===id);
+  scen.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  const seq=c.steps.filter(x=>x.s).map(x=>x.s);
+  path.innerHTML=seq.map((s,i)=>`<span data-i="${i}">${S[s].n}</span>`).join('<i>→</i>');
+  log.innerHTML='';setBar('neutral','대기 중');inp.textContent='질문이나 조건을 입력하세요';inp.classList.remove('typing');
+  let n=0,live=null;
+  for(const st of c.steps){
+    if(my!==run)return;
+    if(st.type==='Q'){inp.classList.add('typing');setBar('active','입력을 기다리고 있어요');
+      for(let i=1;i<=st.q.length;i++){if(my!==run)return;inp.textContent=st.q.slice(0,i);await wait(38)}
+      await wait(350);log.insertAdjacentHTML('beforeend',`<div class="u">${esc(st.q)}</div>`);inp.textContent='질문이나 조건을 입력하세요';inp.classList.remove('typing');continue}
+    if(st.type==='U'){await wait(300);log.insertAdjacentHTML('beforeend',`<div class="u">${esc(st.q)}</div>`);log.scrollTop=log.scrollHeight;continue}
+    path.querySelectorAll('span').forEach(p=>{const i=+p.dataset.i;p.className=i<n?'done':i===n?'now':''});n++;
+    setBar(st.s,st.m);
+    const m=st.m||S[st.s].m;
+    const body=`<div class="card">${esc(m)}${st.res?`<ul class="res">${st.res.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}${st.act?`<button class="act" tabindex="-1">${esc(st.act)}</button>`:''}</div>`;
+    if(live&&st.s==='processing'&&live.dataset.s==='processing'){live.querySelector('.card').outerHTML=body;setS(live.querySelector('.sola'),'processing')}
+    else{if(live)live.classList.remove('live');log.insertAdjacentHTML('beforeend',`<div class="s live" data-s="${st.s}">${face('mini',st.s)}${body}</div>`);live=log.lastElementChild}
+    live.dataset.s=st.s;
+    if(st.s!=='processing'&&live.previousElementSibling&&live.previousElementSibling.dataset.s==='processing'&&!live.previousElementSibling.querySelector('.res'))live.previousElementSibling.remove();
+    log.scrollTop=log.scrollHeight;
+    await wait(st.w||1500)}
+  path.querySelectorAll('span').forEach(p=>p.className='done');
+}
+scen.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.id)});
+let started=false;
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;go('ok');o.disconnect()}},{threshold:.35}).observe($('flow'));
+
+/* 3. 문구 비교 */
+const C=[
+ ['처리 중','Loading...','AI가 조건에 맞게 검색하고 있어요. 잠시만 기다려 주세요!'],
+ ['결과 표시','검색 결과(12)','검색하신 조건에 대한 결과입니다.'],
+ ['수정 완료','저장되었습니다.','수정된 결과가 준비됐어요. 확인해주세요.'],
+ ['처리 실패','Error: Request failed','수정 내용을 반영하지 못했어요. 다시 시도해주세요.'],
+ ['응답 지연','Timeout','조금 더 시간이 걸리고 있어요. 잠시만 기다려주세요.'],
+ ['중복 요청','요청을 처리할 수 없습니다.','이미 검색하고 있어요. 끝나면 바로 알려드릴게요.'],
+ ['결과 없음','No results found','조건에 맞는 문서를 찾지 못했어요. 조건을 바꿔 다시 검색해주세요.'],
+ ['반복 실패','오류가 계속 발생합니다.','이번에도 반영하지 못했어요. 다른 방법으로 진행해주세요.']];
+const rows=$('rows');let mode='new';
+const draw=()=>{rows.innerHTML=C.map(r=>`<div class="row"><div class="k">${r[0]}</div><div class="v ${mode}">${mode==='old'?r[1]:r[2]}</div></div>`).join('');
+  $('tOld').setAttribute('aria-pressed',mode==='old');$('tNew').setAttribute('aria-pressed',mode==='new')};
+const swap=m=>{if(m===mode)return;rows.querySelectorAll('.v').forEach(v=>v.style.opacity=0);setTimeout(()=>{mode=m;draw()},220)};
+$('tOld').onclick=()=>{stopFlip();swap('old')};$('tNew').onclick=()=>{stopFlip();swap('new')};
+draw();
+let flip=null;const stopFlip=()=>{clearInterval(flip);flip=null};
+
+/* 녹화 모드 */
+const route=()=>{const h=location.hash.slice(1),map={'rec-states':'states','rec-flow':'flow','rec-copy':'copy'};
+  document.body.classList.toggle('rec',!!map[h]);
+  document.querySelectorAll('body > section').forEach(s=>s.classList.toggle('show',s.id===map[h]));
+  stopFlip();
+  if(h==='rec-flow'){started=true;go('ok')}
+  if(h==='rec-copy'){flip=setInterval(()=>swap(mode==='old'?'new':'old'),2600)}
+  if(h==='rec-states'){show(0);play(true)}
+  if(map[h])scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+$('exit').onclick=()=>{location.hash='states'};
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TBL Design Studio</title>
+<meta name="description" content="브랜드와 사용자 경험을 함께 설계하는 디자인 스튜디오. Brand Identity · UX/UI · Service Design.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TBL Design Studio">
+<meta property="og:title" content="TBL Design Studio">
+<meta property="og:description" content="Brand Identity · UX/UI · Service Design — Seoul">
+<meta property="og:url" content="https://studio-tbl.netlify.app/">
+<meta property="og:image" content="https://studio-tbl.netlify.app/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-120 -120 1360 1360'%3E%3Crect x='-120' y='-120' width='1360' height='1360' fill='%23000'/%3E%3Crect x='165' width='793' height='102' fill='%23fff'/%3E%3Crect x='1018' y='162' width='102' height='793' fill='%23fff'/%3E%3Crect x='163' y='1016' width='794' height='102' fill='%23333'/%3E%3Crect y='162' width='103' height='793' fill='%23333'/%3E%3Cpolygon points='173,875 876,172 948,243 245,946' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;500;600;700;800&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE: 스위스 타이포그래피. 크고 단단한 글자, 군더더기 없음.
+   IDEA: 명함과 포스터. 검정 바탕 위 굵은 산세리프, 긴 화살표, 여백으로 밀려난 @.
+   PICTURE: 첫 화면 전체를 채우는 타이포 포스터 + 로고 막대가 조립되는 마크.
+   COLOUR and TYPE: 블랙·화이트 + 명함 색면 세 개(샌드, 오렌지, 클라인 블루). 42dot Sans 한 서체.
+   LAYOUT: 포스터형 첫 화면 → 작업 인덱스(행 목록, 호버 시 색면) → 색면 카드 → 큰 타이포 이력. */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--mute:#a8a8a8;--line:#222;--sand:#a99f92;--orange:#f4a43c;--blue:#2a36d6;--f:"42dot Sans","Apple SD Gothic Neo",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);letter-spacing:-.005em;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus{outline:none}:focus-visible{outline:1px solid #666;outline-offset:4px;border-radius:4px}
+.pad{padding-inline:max(4vw,20px)}
+.max{max-width:1600px;margin-inline:auto}
+.big{font-weight:700;letter-spacing:-.045em;line-height:.92;text-transform:uppercase;margin:0}
+.k{font-family:var(--f);font-weight:500;letter-spacing:-.02em}
+.sm{font-size:14px;color:var(--mute)}
+
+/* 긴 화살표 */
+.arr{flex:1;display:flex;align-items:center;min-width:40px;height:1em;position:relative}
+.arr::before{content:"";flex:1;height:.09em;background:currentColor}
+.arr::after{content:"";width:.42em;height:.42em;border-top:.09em solid currentColor;border-right:.09em solid currentColor;transform:rotate(45deg);margin-left:-.42em}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.86);backdrop-filter:blur(8px)}
+header .max{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+header nav{justify-self:end}
+.hd-t{display:none}
+header .max{grid-template-columns:1fr auto}
+.logo{gap:14px}
+.lw{font:800 16px/1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.lw i{font-style:normal;font-weight:500;color:#7a7a7a;margin-left:.15em}
+.logo .lw{max-width:0;overflow:hidden;opacity:0;transform:translateX(-6px);transition:max-width .5s cubic-bezier(.2,.8,.2,1),opacity .35s,transform .45s}
+.logo:hover .lw,.logo:focus-visible .lw{max-width:220px;opacity:1;transform:none}
+.logo{gap:0}.logo:hover{gap:14px}.logo{transition:gap .45s cubic-bezier(.2,.8,.2,1)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:.01em}
+.logo svg{width:22px;height:22px}
+nav{display:flex;gap:28px;font:600 15px/1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+nav a{color:var(--mute);padding:10px 0;transition:color .2s}
+nav .ig{display:inline-flex;align-items:center;gap:3px;margin-left:clamp(4px,1vw,14px);color:#fff}
+nav .ig b{font-weight:inherit}nav .ig .igs{display:none}
+nav .ig span{font-size:.85em;transition:transform .3s}
+nav .ig:hover span{transform:translate(2px,-2px)}
+nav a:focus{outline:none}nav a:focus-visible{outline:1px solid #555;outline-offset:4px;border-radius:4px}
+nav a:hover,nav a.on{color:var(--ink)}
+
+.view{display:none;animation:fade .5s ease both}.view.on{display:block}
+@keyframes fade{from{opacity:0}}
+
+/* hero 포스터 */
+.hero{display:flex;flex-direction:column;padding-block:clamp(28px,3.5vw,56px) 0}
+.hero .top,.hero h1{font-family:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif}
+.hero .top{display:flex;align-items:center;gap:.4em;font-size:clamp(24px,2.9vw,42px);font-weight:700;line-height:.92}
+.hero .mid{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:clamp(24px,3vw,44px)}
+.hero h1{font-size:clamp(52px,7.6vw,128px);font-weight:700;line-height:.94;padding-left:.92em}
+.hero h1 .ln{display:block;position:relative}
+.hero h1 .at{position:absolute;right:100%;top:50%;transform:translateY(-50%);margin-right:.2em;font-size:.82em;font-weight:700;line-height:1}
+.hero .lede{max-width:22em;font-size:clamp(16px,1.4vw,19px);margin:0 0 .4em}
+.mark{width:clamp(88px,11vw,170px);height:auto;flex:none;overflow:visible}
+.mark rect,.mark polygon{transform-box:fill-box;transform-origin:center;animation:bar .9s cubic-bezier(.2,.8,.2,1) both}
+.mark .b1{--x:-60%;animation-delay:.1s}.mark .b2{--y:-60%;animation-delay:.2s}.mark .b3{--x:60%;animation-delay:.3s}.mark .b4{--y:60%;animation-delay:.4s}
+.mark .d{animation:diag 1s cubic-bezier(.2,.8,.2,1) .6s both}
+@keyframes bar{from{opacity:0;transform:translate(var(--x,0),var(--y,0))}}
+@keyframes diag{from{opacity:0;transform:scale(0)}}
+
+.appr{width:min(100%,400px);flex:none;margin-bottom:.4em}
+.appr .lab{font-size:13px;font-weight:600;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+.appr .lead{font-size:clamp(17px,1.6vw,23px);font-weight:600;line-height:1.68;letter-spacing:-.01em;margin:0}
+.appr dl{margin:0;border-top:3px solid var(--ink)}
+.appr dl div{padding:12px 0;border-bottom:1px solid var(--line)}
+.appr dt{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+.appr dd{margin:4px 0 0;font-size:14px;color:var(--mute);line-height:1.5}
+/* 첫 화면 키네틱: 단어 + 로고 시스템 */
+.kin{display:flex;align-items:stretch;justify-content:space-between;gap:clamp(20px,3vw,48px);margin-top:clamp(64px,9vw,140px)}
+.kin-t{display:flex;flex-direction:column;justify-content:space-between;min-width:0;flex:1}
+.kin-lead{margin:0;font-size:clamp(18px,2.4vw,34px);font-weight:500;color:#9a9a9a;letter-spacing:-.01em}
+.hero .kin-words{padding-left:0;margin:clamp(10px,1.2vw,18px) 0;font:700 var(--kfs,120px)/.9 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;text-transform:uppercase}
+.kin-w{display:block;width:max-content;transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.kin-words.hov .kin-w{color:#4a4a4a}
+.kin-words.hov .kin-w.on{color:var(--ink);transform:translateX(.06em)}
+.kin-ko{margin:0;font-size:clamp(16px,1.6vw,23px);font-weight:600;color:#e6e6e6;transition:opacity .3s}
+.kin-mk{flex:none;width:clamp(96px,26.4vw,400px);height:auto;aspect-ratio:1;cursor:pointer}
+.kin-mk .s{fill:#333;transition:fill .7s}
+.kin-mk .s.w{fill:#fff}
+.kin-mk .dg{fill:#fff;transform-box:fill-box;transform-origin:center;transition:transform 1.1s cubic-bezier(.65,0,.2,1)}
+@media(max-width:720px){.pl-opts.two{grid-template-columns:1fr}}
+@media(max-width:640px){.kin{flex-direction:column-reverse;align-items:flex-start}.kin-mk{width:96px}.kin-t{gap:10px}}
+/* 홈: 플러스엑스형 — 왼쪽 큰 분야 글자, 오른쪽 작업 그리드 */
+.px{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:clamp(24px,2.6vw,44px);padding-top:clamp(28px,3vw,48px);align-items:start}
+.px-side{position:sticky;top:108px}
+.px-lead{display:flex;justify-content:space-between;gap:24px;margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.px-cats{display:flex;flex-direction:column;align-items:flex-start}
+.px-cats button{display:flex;align-items:center;gap:.16em;font:800 clamp(52px,6.4vw,116px)/.84 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.06em;gap:.08em;align-items:flex-start;text-transform:uppercase;color:#3a3a3a;transition:color .25s;text-align:left;min-height:44px}
+.px-cats button:hover{color:#8a8a8a}
+.px-n{font-variant-numeric:tabular-nums;color:var(--ink)}
+.px-top{padding-block:clamp(8px,1vw,16px) 0}
+.px-top .top{font:800 clamp(15px,1.25vw,18px)/1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;gap:16px;color:var(--ink);text-transform:uppercase}
+.px-top .py{font-size:clamp(20px,1.8vw,26px);letter-spacing:-.04em}
+.px-top .ploc{color:var(--ink)}
+.px-top .pclk{color:var(--ink);font-variant-numeric:tabular-nums;min-width:5.6em;text-align:right}
+.px-top .pclk::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3dff7a;margin-right:10px;vertical-align:middle;animation:pBlink 2s infinite}
+@keyframes pBlink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.px-top .pclk::before{animation:none}}
+.px-top .arr{height:18px}
+.px-top .arr::before{height:2px}
+.px-top .arr::after{border-width:2px;width:9px;height:9px;margin-left:-9px}
+.px-cats sup{font:600 13px/1 "42dot Sans",sans-serif;letter-spacing:0;margin-top:.5em;color:inherit}
+.px-cats button[aria-pressed=true]{color:#fff}
+.px-mk{width:.42em;height:.42em;flex:none;opacity:0;transform:translateX(-.15em);transition:opacity .3s,transform .3s}
+.px-cats button[aria-pressed=true] .px-mk{opacity:1;transform:none}
+.px-note{margin-top:clamp(18px,2vw,28px);max-width:20em}
+.px-note p{margin:0;font-size:13px;font-weight:400;line-height:1.6;letter-spacing:-.01em;color:#8a8a8a}
+.px-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1vw,16px) clamp(10px,1vw,16px)}
+.px-grid .wk .th{aspect-ratio:3/4}
+.px-grid .wk .tt{font-size:clamp(16px,1.3vw,20px);margin-top:10px}
+.px-grid .wk .tt .arr{display:none}
+.px-grid .wk .mt{font-size:13px;margin-top:4px}
+.lm .s{fill:#333;transition:fill .5s}.lm .s.w{fill:#fff}
+.lm .dg{fill:#fff;transform-box:fill-box;transform-origin:center;transform:rotate(-45deg);transition:transform .8s cubic-bezier(.65,0,.2,1)}
+.logo .lm{width:32px;height:32px}
+@media(max-width:900px){.px-top .ploc{display:none}.px{grid-template-columns:minmax(0,1fr)}.px-n{font-variant-numeric:tabular-nums;color:var(--ink)}
+.px-top{padding-block:clamp(8px,1vw,16px) 0}
+.px-top .top{font:800 clamp(15px,1.25vw,18px)/1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;gap:16px;color:var(--ink);text-transform:uppercase}
+.px-top .py{font-size:clamp(20px,1.8vw,26px);letter-spacing:-.04em}
+.px-top .ploc{color:var(--ink)}
+.px-top .pclk{color:var(--ink);font-variant-numeric:tabular-nums;min-width:5.6em;text-align:right}
+.px-top .pclk::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3dff7a;margin-right:10px;vertical-align:middle;animation:pBlink 2s infinite}
+@keyframes pBlink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.px-top .pclk::before{animation:none}}
+.px-top .arr{height:18px}
+.px-top .arr::before{height:2px}
+.px-top .arr::after{border-width:2px;width:9px;height:9px;margin-left:-9px}
+.px-cats sup{font-size:11px}.px-side{position:static}.px-cats{flex-direction:row;flex-wrap:wrap;gap:0 .3em}.px-cats button{font-size:clamp(34px,10vw,64px)}.px-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 섹션 머리 */
+.sec{padding-top:clamp(80px,10vw,160px)}
+.sh{display:flex;align-items:center;gap:.3em;font-size:clamp(32px,5vw,80px);margin-bottom:clamp(28px,3vw,48px)}
+
+/* 작업 목록: 이미지 먼저, 제목은 아래 */
+.idx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,96px) clamp(16px,2vw,32px);border-top:3px solid var(--ink);padding-top:clamp(20px,2vw,32px)}
+#feat{border-top:0;padding-top:0}
+/* 홈 v3: 플러스엑스형 — 왼쪽 세로 대형 분야(아웃라인), 오른쪽 세로형 작업 그리드 */
+.px{grid-template-columns:max-content minmax(0,1fr);gap:0;padding-top:clamp(48px,5vw,88px)}
+.px-side{position:sticky;top:112px;display:block;z-index:3;margin-right:clamp(24px,2.6vw,48px);margin-top:-.08em}
+.px-side button{pointer-events:auto}
+.px-grid{position:relative;z-index:1}
+.px-cats{flex-direction:column;gap:0}
+.px-cats button{font-size:clamp(60px,6.6vw,120px);line-height:.9;letter-spacing:-.045em;color:#2e2e2e;-webkit-text-stroke:0;transition:color .35s;padding-block:.02em}
+.px-cats button:hover{color:#5a5a5a}
+.px-cats button[aria-pressed=true]{color:#fff}
+.px-cats sup{font:700 13px/1 "Hanken Grotesk",sans-serif;margin-top:.55em;margin-left:.3em;letter-spacing:0;color:inherit}
+.px-ko{margin:clamp(20px,2vw,32px) 0 0;max-width:22em;font-size:12px;line-height:1.8;color:#8a8a8a}
+.px-ko b{display:block;margin-bottom:6px;font:800 13px/1.2 "Hanken Grotesk",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.px-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.px-grid .wk{position:relative;container-type:inline-size}
+.px-grid .wk .th{aspect-ratio:3/4}
+.px-grid .wk .th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78));opacity:0;transition:opacity .45s cubic-bezier(.2,.7,.2,1)}
+.px-grid .wk .tt,.px-grid .wk .mt{position:absolute;left:clamp(12px,6cqi,24px);right:clamp(12px,6cqi,24px);margin:0;color:#fff;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.px-grid .wk .tt{--p:clamp(12px,6cqi,24px);bottom:calc(var(--p) + clamp(11px,3.6cqi,13px)*1.3 + 8px);font-size:clamp(14px,7.2cqi,24px);line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.px-grid .wk .mt{bottom:clamp(12px,6cqi,24px);font-size:clamp(11px,3.6cqi,13px);line-height:1.3;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;color:rgba(255,255,255,.72);transition-delay:.05s}
+.px-grid .wk .mt .yr{color:#fff}
+@container (max-width:300px){.px-grid .wk .mt .yr{display:none}}
+.px-grid .wk:hover .th::after,.px-grid .wk:focus-visible .th::after{opacity:1}
+.px-grid .wk:hover .tt,.px-grid .wk:hover .mt,.px-grid .wk:focus-visible .tt,.px-grid .wk:focus-visible .mt{opacity:1;transform:none}
+@media(hover:hover){.px-grid .wk .th img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .45s}.px-grid:hover .wk:not(:hover) .th img{filter:brightness(.55) saturate(.7)}}
+@media(hover:none){.px-grid .wk .th::after{opacity:1}.px-grid .wk .tt,.px-grid .wk .mt{opacity:1;transform:none}}
+@media(max-width:900px){.px{grid-template-columns:minmax(0,1fr)}.px-side{position:static}.px-cats{flex-direction:row;flex-wrap:wrap;gap:0 12px}.px-cats button{font-size:clamp(30px,8.4vw,56px);}.px-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.px-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.px-grid .wk .tt{font-size:14px;bottom:14px;left:14px;right:14px}.px-grid .wk .mt{display:none}}
+
+.wk{display:block}
+.wk .th{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--c,#111)}
+.wk .th img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.wk:hover .th img{transform:scale(1.04)}
+.wk .th svg{position:absolute;left:50%;top:50%;width:18%;height:auto;transform:translate(-50%,-50%);opacity:.9}
+.wk .tt{display:flex;align-items:center;gap:.3em;font-size:clamp(22px,2.3vw,36px);font-weight:700;letter-spacing:-.035em;line-height:1;text-transform:uppercase;margin-top:16px}
+.wk .tt .arr{opacity:0;transform:translateX(-12px);transition:.3s}
+.wk:hover .tt .arr{opacity:1;transform:none}
+.wk .mt{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:15px;font-weight:500;color:var(--mute)}
+.wk .mt .yr{font-variant-numeric:tabular-nums;margin-left:auto;color:var(--ink)}
+.wk.soon{pointer-events:none}
+.wk.soon .tt{color:#8a8a8a}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{font-size:14px;font-weight:600;text-transform:uppercase;padding:8px 16px;border:1.5px solid #333;min-height:40px;color:var(--mute)}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#000}
+.wk.hide{display:none}
+
+/* Work index */
+.pi{margin:clamp(40px,5vw,72px) 0 18px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.cats{display:flex;flex-wrap:wrap;gap:clamp(8px,1vw,14px) clamp(20px,3vw,48px);padding-bottom:clamp(18px,2vw,28px);border-bottom:2px solid var(--ink);margin-bottom:clamp(28px,3vw,44px)}
+.cats button{display:flex;align-items:center;gap:.28em;color:#7a7a7a;transition:color .25s;font:700 clamp(28px,3.6vw,58px)/1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em;text-transform:uppercase;min-height:44px}
+.cats .mm{width:.62em;height:.62em;opacity:.45;transition:opacity .25s}
+.cats .ct{font:500 14px/1 var(--f);letter-spacing:0;color:var(--mute);align-self:flex-start;margin-top:.2em}
+.cats button:hover,.cats button[aria-pressed=true]{color:var(--ink)}
+#all{border-top:0;padding-top:0}
+.cats button:hover .mm,.cats button[aria-pressed=true] .mm{opacity:1}
+/* 색면 카드 */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,48px)}
+.cd{aspect-ratio:1.42;padding:clamp(18px,2.4vw,36px);display:flex;flex-direction:column;justify-content:space-between;color:#000}
+.cd h3{font-size:clamp(36px,5.6vw,96px)}
+.cd p{margin:0;font-size:clamp(15px,1.3vw,19px);max-width:24em}
+.cd.w{background:#fff}.cd.s{background:var(--sand)}.cd.o{background:var(--orange)}.cd.b{background:var(--blue);color:#fff}
+.cd.w .ct{font-size:clamp(20px,2.4vw,38px);font-weight:600;letter-spacing:-.03em;line-height:1.15}
+
+/* 이력 (큰 타이포) */
+.cv{border-top:3px solid var(--ink)}
+.cv li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cv ul{margin:0;padding:0}
+.cv .y{font-size:clamp(26px,3.4vw,54px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.cv .r{font-size:clamp(18px,2vw,30px);font-weight:600;letter-spacing:-.03em;line-height:1.15;text-transform:uppercase}
+.cv .r small{display:block;font-family:var(--f);font-size:15px;font-weight:400;color:var(--mute);text-transform:none;letter-spacing:0;margin-top:6px}
+
+/* 상세 */
+.dh{padding-block:clamp(48px,7vw,110px) clamp(32px,4vw,56px)}
+.dh .big{font-size:clamp(56px,11vw,190px)}
+.dh .sub{font-size:clamp(16px,1.4vw,21px);font-weight:600;margin-top:18px;max-width:24em;line-height:1.5;letter-spacing:-.02em}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:3px solid var(--ink);padding-top:18px;margin-top:clamp(40px,5vw,72px)}
+.facts dt{font-size:12px;font-weight:600;text-transform:uppercase;color:var(--mute)}
+.facts dd{margin:6px 0 0;font-size:13px;font-weight:500;line-height:1.5}
+.body{display:grid;gap:clamp(12px,1.6vw,24px)}
+.body figure{margin:0}
+.body figcaption{font-size:12px;font-weight:600;text-transform:uppercase;color:var(--mute);margin-top:10px}
+.txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding-block:clamp(56px,6vw,96px) clamp(28px,3vw,44px)}
+.txt h4{margin:0;font:800 clamp(18px,1.5vw,22px)/1.3 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.txt h4::before{content:"("}.txt h4::after{content:")"}
+.txt p{margin:0;max-width:36em;font-size:12px;line-height:1.8;letter-spacing:-.005em;color:#a8a8a8}
+.flow{background:#111;padding:clamp(28px,3.4vw,56px)}
+.flow-h{margin:0 0 clamp(28px,3vw,48px);font-size:clamp(24px,2.6vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.2}
+.flow-h span{display:block;margin-bottom:10px;font:600 13px/1 "42dot Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#FF4100}
+.flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);counter-reset:f}
+.flow li{position:relative;padding-top:18px;border-top:2px solid #fff;font-size:14px;line-height:1.5;color:var(--mute);counter-increment:f}
+.flow li b{display:block;margin-bottom:6px;font-size:clamp(17px,1.4vw,20px);color:var(--ink);letter-spacing:-.02em}
+.flow li b::before{content:"0" counter(f) " ";color:#FF4100}
+@media(max-width:700px){.flow ol{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.bub{display:grid;gap:18px;margin-top:clamp(28px,3vw,40px);max-width:520px}
+.bub figure{margin:0}
+.bub blockquote{position:relative;margin:0;padding:16px 20px;background:#FCECD9;color:#181919;border-radius:18px;font-size:13px;line-height:1.7;font-weight:500}
+.bub blockquote::after{content:"";position:absolute;left:28px;bottom:-9px;border:10px solid transparent;border-top-color:#FCECD9;border-bottom:0}
+.bub figcaption{margin:14px 0 0 20px;font-size:12px;font-weight:600;color:var(--mute)}
+.bub .r{margin-left:clamp(24px,6vw,80px)}
+.bub .r blockquote{background:#FF4100;color:#fff}
+.bub .r blockquote::after{left:auto;right:28px;border-top-color:#FF4100}
+.bub .r figcaption{text-align:right;margin:14px 20px 0 0}
+.lead{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(12px,1.6vw,24px);align-items:end}
+.lead img{width:100%;display:block}
+.lead .lg img{aspect-ratio:1/1;object-fit:cover}
+.lead .sk img{aspect-ratio:1/1;object-fit:cover;filter:grayscale(.3)}
+@media(max-width:700px){.lead{grid-template-columns:minmax(0,1fr)}}
+.parts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:clamp(28px,3vw,44px)}
+.parts button{font:800 clamp(18px,1.5vw,22px)/1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em;text-transform:uppercase;color:#555;padding:8px 0;min-height:40px;transition:color .2s}
+.parts button:hover{color:var(--ink)}
+.parts span,.part span{display:block;margin-bottom:6px;font:600 12px/1 "42dot Sans",sans-serif;letter-spacing:.04em;color:var(--mute)}
+.part{margin:clamp(72px,8vw,128px) 0 clamp(8px,1vw,16px);font:800 clamp(28px,3.4vw,52px)/1.05 "Hanken Grotesk","42dot Sans",sans-serif;letter-spacing:-.04em;scroll-margin-top:100px}
+.body>.part:first-child{margin-top:0}
+.kpi{list-style:none;margin:0 0 clamp(28px,3vw,40px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+.kpi span{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.kpi b{display:block;margin:8px 0;font-size:clamp(20px,2vw,30px);font-weight:800;letter-spacing:-.04em}
+.kpi i{font-style:normal;color:#3b82f6}
+.kpi p{margin:0;font-size:12px;line-height:1.7;color:#a8a8a8}
+.bridge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,3vw,48px);align-items:center;margin-top:clamp(120px,12vw,200px);padding:clamp(28px,3.4vw,56px);border-radius:28px;background:#111;transition:background .3s}
+.bridge:hover{background:#161616}
+.br-t>span{display:block;font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.br-t p{margin:14px 0 16px;font-size:clamp(24px,2.6vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.25}
+.br-t small{display:block;max-width:34em;font-size:12px;line-height:1.8;color:#a8a8a8}
+.br-v{position:relative;aspect-ratio:16/10}
+.br-v img{position:absolute;left:8%;top:8%;width:84%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;clip-path:inset(3px round 12px);box-shadow:0 20px 40px rgba(0,0,0,.55);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.br-v .t1{transform:translate(0,6%) rotate(0deg);z-index:3}
+.br-v .t2{transform:translate(-7%,-4%) rotate(-5deg) scale(.94);z-index:2;filter:brightness(.7)}
+.br-v .t3{transform:translate(8%,-8%) rotate(5deg) scale(.9);z-index:1;filter:brightness(.5)}
+.bridge:hover .br-v .t1{transform:translate(0,2%) scale(1.03)}
+.bridge:hover .br-v .t2{transform:translate(-16%,-8%) rotate(-8deg) scale(.94)}
+.bridge:hover .br-v .t3{transform:translate(17%,-12%) rotate(8deg) scale(.9)}
+.br-tag{position:absolute;right:6%;bottom:2%;z-index:4;padding:7px 12px;border-radius:99px;background:#fff;color:#000;font-size:11.5px;font-weight:700}
+a.bridge em{grid-column:1/-1;display:flex;align-items:center;gap:14px;font:800 clamp(16px,1.4vw,20px)/1 "Hanken Grotesk","42dot Sans",sans-serif;font-style:normal;letter-spacing:-.02em;color:var(--ink)}
+a.bridge em .arr{flex:0 1 56px;min-width:0;height:20px;transition:flex-grow .8s cubic-bezier(.2,.8,.2,1)}
+a.bridge em .arr::before{height:2px}a.bridge em .arr::after{border-width:2px;width:10px;height:10px;margin-left:-10px}
+a.bridge:hover em .arr,a.bridge:focus-visible em .arr{flex-grow:1}
+@media(max-width:700px){.kpi{grid-template-columns:minmax(0,1fr)}}
+/* 플러스엑스형 케이스: 큰 비주얼 + 오른쪽 좁은 설명 */
+.cs-hero{margin:0 calc(-1*var(--pad,0px));}
+.cs-hero img{width:100%;display:block}
+.cs-ov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding-block:clamp(56px,6vw,96px) clamp(40px,4vw,64px)}
+.cs-name{margin:0;font:700 14px/1.4 "Hanken Grotesk","42dot Sans",sans-serif;letter-spacing:-.01em}
+.cs-lead{margin:0;max-width:40em;font-size:15px;line-height:1.85;color:#cfcfcf}
+.cs-ov .facts{grid-column:2;margin-top:36px;border-top:0;padding-top:0}
+.sx{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:clamp(32px,4vw,72px);align-items:start;padding-block:clamp(56px,6vw,104px)}
+.sx-v{margin:0}
+.sx-v img{width:100%;display:block}
+.sx-t{position:sticky;top:110px}
+.sx-t h4{margin:0 0 18px;font:800 15px/1.3 "Hanken Grotesk","42dot Sans",sans-serif;letter-spacing:-.02em}
+.sx-t p{margin:0;font-size:12.5px;line-height:2;letter-spacing:-.01em;color:#9a9a9a}
+.req{margin-top:22px!important;gap:10px!important}
+.show{margin-top:clamp(64px,7vw,120px)}
+.show-h{margin:0 0 clamp(20px,2vw,32px);font-size:clamp(24px,2.6vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.2}
+.show-h span{display:block;margin-bottom:10px;font:800 15px/1 "Hanken Grotesk",sans-serif;letter-spacing:-.02em}
+.cs-hero{position:relative}
+.cs-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(transparent,#000)}
+.flowline{list-style:none;margin:0;padding:clamp(28px,3vw,48px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;background:#111;counter-reset:f}
+.flowline li{position:relative;padding:16px 10px;background:#1a1a1a;border-radius:10px;text-align:center;font-size:12px;line-height:1.45;color:#8a8a8a}
+.flowline li.on{color:#fff;background:#2f6bff}
+.flowline li:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:#555;font-size:11px}
+.stat{display:flex;align-items:flex-end;gap:20px;margin-bottom:28px}
+.stat b{font:800 clamp(72px,9vw,140px)/.8 "Hanken Grotesk",sans-serif;letter-spacing:-.06em}
+.stat b small{font-size:.35em;color:#666;letter-spacing:0}
+.stat span{font-size:13px;line-height:1.6;color:#cfcfcf;padding-bottom:6px}
+.req{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px}
+.req li{font-size:12px;color:#fff;padding-left:14px;position:relative}
+.req li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:2px;background:#2f6bff}
+.pb{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
+.pb li{background:#111;padding:clamp(18px,2vw,28px);min-height:200px;font-size:12px;line-height:1.7;color:#a8a8a8}
+.pb li span{display:block;font:800 13px/1 "Hanken Grotesk",sans-serif;color:#ff5a5a;margin-bottom:28px}
+.pb.sol li span{color:#4d8dff}
+.pb li b{display:block;margin-bottom:8px;font-size:clamp(16px,1.4vw,20px);color:#fff;letter-spacing:-.02em}
+.cap{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media(max-width:900px){.cs-ov,.sx{grid-template-columns:minmax(0,1fr)}.cs-ov .facts{grid-column:1}.sx-t{position:static;order:-1}.flowline{grid-template-columns:repeat(3,minmax(0,1fr))}.pb{grid-template-columns:minmax(0,1fr)}}
+.dh-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.ptabs{display:flex;gap:clamp(20px,2.4vw,36px)}
+.ptabs a{display:flex;align-items:flex-start;gap:6px;font:800 clamp(16px,1.4vw,20px)/1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em;text-transform:uppercase;color:#4a4a4a;transition:color .25s}
+.ptabs a span{font:700 11px/1 "Hanken Grotesk",sans-serif;letter-spacing:0;color:inherit;margin-top:-2px}
+.ptabs a em{display:none}
+.ptabs a:hover{color:#bbb}
+.ptabs a[aria-current=page]{color:#fff}
+/* 플러스엑스형 섹션 */
+.px-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:24px;row-gap:0;align-content:start;padding-top:clamp(72px,8vw,128px)}
+.px-sec h3{grid-row:1/span 9;margin:0;font:800 clamp(18px,1.5vw,22px)/1.3 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.px-sec h3::before{content:"("}.px-sec h3::after{content:")"}
+.px-sec>*:not(h3){grid-column:2}
+.px-sec p{margin:0 0 10px;max-width:36em;font-size:12px;line-height:1.8;letter-spacing:-.005em;color:#a8a8a8}
+.px-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);margin-top:clamp(32px,3.4vw,52px)}
+.pc{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1/1;padding:clamp(22px,2.2vw,32px);border-radius:22px;overflow:hidden;color:#fff;isolation:isolate}
+.pc::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--g)}
+.pc header,.pc footer{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;padding:0;margin:0;text-align:left;z-index:auto}
+.pc header span{display:block;font-size:13px;font-weight:600;opacity:.8;margin-bottom:8px}
+.pc header b{display:block;font-size:clamp(22px,2.2vw,32px);font-weight:800;letter-spacing:-.04em;line-height:1.2}
+.pc footer{font-size:13.5px;line-height:1.75;opacity:.9;max-width:24em}
+.c1{--g:radial-gradient(120% 80% at 20% 0%,#3b6dff 0%,#1a2a6b 55%,#0b0f22 100%)}
+.c2{--g:radial-gradient(120% 80% at 80% 0%,#6a5cff 0%,#2a1f6b 55%,#0d0b22 100%)}
+.c3{--g:radial-gradient(120% 80% at 50% 100%,#8a3cff 0%,#3a1a6b 50%,#0f0b1f 100%)}
+.d1,.d2,.d3{--g:linear-gradient(160deg,#1c1c20 0%,#111114 100%);aspect-ratio:4/3}
+.r1,.r2,.r3{aspect-ratio:4/3}
+.d1 header span,.d2 header span,.d3 header span{color:#ff6b6b;opacity:1}
+.r1{--g:linear-gradient(160deg,#2f6bff 0%,#1b3fb3 100%)}
+.r2{--g:linear-gradient(160deg,#5b4dff 0%,#3424b8 100%)}
+.r3{--g:linear-gradient(160deg,#8a3cff 0%,#4d1fa8 100%)}
+.px-prin{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px}
+.px-prin li{display:grid;grid-template-columns:32px 130px 1fr;align-items:baseline;gap:8px;font-size:12px;line-height:1.7;color:#a8a8a8}
+.px-prin span{font:800 13px/1 "Hanken Grotesk",sans-serif;color:#4d8dff}
+.px-prin b{color:#fff;font-size:13px}
+.px-stage{margin-top:clamp(32px,3.4vw,52px);padding:clamp(20px,3vw,48px) clamp(16px,3vw,48px) clamp(8px,1vw,16px);border-radius:28px;background:radial-gradient(90% 70% at 50% 0%,#1d2a66 0%,#0b0d18 60%,#050507 100%)}
+.px-stage .proto{background:transparent}
+.px-voice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin-top:clamp(40px,4vw,64px)}
+.px-voice blockquote{margin:0;font-size:15px;font-weight:600;line-height:1.7;letter-spacing:-.02em}
+.px-voice cite{display:block;margin-top:12px;font-size:12px;font-style:normal;font-weight:600;color:var(--mute)}
+@media(max-width:900px){.bridge{grid-template-columns:minmax(0,1fr)}.px-sec{grid-template-columns:minmax(0,1fr)}.px-sec>*:not(h3){grid-column:1}.px-sec h3{grid-row:auto;margin-bottom:12px}.px-cards,.px-voice{grid-template-columns:minmax(0,1fr)}.pc{aspect-ratio:auto;min-height:260px}.px-prin li{grid-template-columns:32px 1fr}.px-prin li b{grid-column:2}.px-prin li{row-gap:2px}.ptabs{margin-top:4px}}
+.ccards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.cc{aspect-ratio:3/4;border-radius:20px;background:var(--c);color:var(--t);padding:clamp(18px,1.8vw,26px);display:flex;flex-direction:column;justify-content:space-between;font-size:13px;line-height:1.5}
+.cc:first-child{box-shadow:inset 0 0 0 1px #2a2a2a}
+.cc span{font-weight:700}
+.cc p{margin:0;font-variant-numeric:tabular-nums;opacity:.85}
+.cc.ty{background:#FCECD9;color:#181919}
+.cc.ty b{font-size:clamp(36px,4vw,64px);line-height:1.05;letter-spacing:-.03em;font-weight:900}
+.look{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,4fr) minmax(0,1.5fr);gap:clamp(10px,1.2vw,18px);padding:clamp(16px,2vw,32px);border-radius:28px;background:#e7e4e5;align-items:stretch}
+.look figure{margin:0}
+.look img{display:block;width:100%}
+.lk-man{display:flex;align-items:flex-end;justify-content:center}
+.lk-man img{max-height:100%;width:auto;max-width:100%;object-fit:contain}
+.lk-mid{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.lk-det{display:flex;flex-direction:column;gap:8px}
+.lk-det img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;object-position:50% 100%}
+.asym{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);align-items:start}
+.asym .a1{grid-column:1/8}
+.asym .a2{grid-column:9/13;margin-top:clamp(80px,12vw,200px)}
+.asym.rev .a1{grid-column:6/13}
+.asym.rev .a2{grid-column:1/5;grid-row:1;margin-top:clamp(60px,10vw,160px)}
+.asym img,.bleed img{display:block;width:100%;border-radius:20px}
+.bleed{margin:0}
+.note{font-size:12px;line-height:1.8;color:#a8a8a8}
+.note b{display:block;margin-bottom:10px;font-size:15px;color:#fff;letter-spacing:-.02em}
+@media(max-width:900px){.ccards{grid-template-columns:repeat(2,minmax(0,1fr))}.look{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lk-det{grid-column:1/-1;flex-direction:row;overflow-x:auto}.lk-det img{width:40%;flex:none}.asym .a1,.asym .a2,.asym.rev .a1,.asym.rev .a2{grid-column:1/-1;grid-row:auto;margin-top:0}}
+/* 프로젝트 플래너 (컨택트) */
+.pl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;margin-top:clamp(96px,10vw,160px)}
+.pl-head h2{margin:0 0 14px;font:800 clamp(18px,1.5vw,22px)/1.3 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.pl-head p{margin:0;font-size:12px;line-height:1.8;color:#a8a8a8}
+.pl-box{background:#111;border-radius:24px;padding:clamp(24px,3vw,44px)}
+.pl-top{display:flex;align-items:center;gap:14px;font:700 12px/1 "Hanken Grotesk",sans-serif;color:var(--mute)}
+.pl-bar{flex:1;height:3px;border-radius:3px;background:#262626;overflow:hidden}
+.pl-bar i{display:block;height:100%;width:20%;background:#fff;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.pl-body{min-height:340px;padding-block:clamp(24px,3vw,40px)}
+.pl-q{margin:0 0 6px;font-size:clamp(22px,2.2vw,32px);font-weight:800;letter-spacing:-.04em;line-height:1.3}
+.pl-d{margin:0 0 24px;font-size:12px;color:#8a8a8a;line-height:1.7}
+.pl-opts{display:grid;gap:8px}
+.pl-o{display:flex;align-items:flex-start;gap:16px;width:100%;padding:16px 18px;border-radius:14px;background:#1a1a1a;text-align:left;transition:background .2s,color .2s;font-size:15px;font-weight:600}
+.pl-o span{font:700 12px/1 "Hanken Grotesk",sans-serif;color:#666;width:22px;padding-top:4px;flex:none}
+.pl-l{display:flex;flex-direction:column;gap:5px;font-weight:inherit}
+.pl-o small{font-size:11px;font-weight:500;color:#707070;line-height:1.5;letter-spacing:-.01em}
+.pl-opts.two{grid-template-columns:1fr 1fr}
+.pl-o:hover{background:#222}
+.pl-o[aria-pressed=true]{background:#fff;color:#000}
+.pl-o[aria-pressed=true] span,.pl-o[aria-pressed=true] small{color:#666}
+.pl-f{display:grid;gap:10px}
+.pl-f label{font-size:12px;color:#8a8a8a}
+.pl-f input,.pl-f textarea{width:100%;padding:14px 16px;border-radius:12px;border:0;background:#1a1a1a;color:#fff;font:inherit;font-size:14px;resize:vertical}
+.pl-f input:focus,.pl-f textarea:focus{outline:2px solid #fff;outline-offset:0}
+.pl-sum{display:grid;gap:2px;margin:0 0 24px;font-size:14px}
+.pl-sum div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:12px 0}
+.pl-sum dt{color:#777;font-size:12px;padding-top:2px}.pl-sum dd{margin:0;font-weight:600}
+.pl-nav{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:8px}
+.pl-nav button{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:700 12px/1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#555;transition:color .25s}
+.pl-nav button i{display:block;height:1px;width:24px;background:currentColor;position:relative;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.pl-nav button i::after{content:"";position:absolute;top:50%;right:0;width:5px;height:5px;border:solid currentColor;border-width:1px 1px 0 0;transform:translateY(-50%) rotate(45deg)}
+#plBack i::after{left:0;right:auto;transform:translateY(-50%) rotate(-135deg)}
+.pl-nav button:hover{color:#fff}.pl-nav button:hover i{width:36px}
+.pl-nav .pri{margin-left:auto;color:#fff}
+.pl-nav .pri:disabled{color:#333;cursor:not-allowed}.pl-nav .pri:disabled i{width:24px}
+.pl-nav [hidden]{display:none}
+.pl-nav button:focus{outline:none}.pl-nav button:focus-visible{outline:1px solid #555;outline-offset:6px;border-radius:6px}
+.pl-est{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 20px;padding:18px 20px;border-radius:14px;background:#181818}
+.pl-est b{font:800 clamp(20px,1.8vw,26px)/1.1 "Hanken Grotesk",sans-serif;letter-spacing:-.03em}
+.pl-est b em{font:700 14px/1 "42dot Sans",sans-serif;font-style:normal;margin-left:2px}
+.pl-est span{font-size:12px;color:#8a8a8a}
+.pl-info{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#8a8a8a;min-height:32px}
+.pl-info::before{content:"i";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#2a2a2a;color:#fff;font:700 11px/1 "Hanken Grotesk",serif;font-style:italic}
+.pl-info:hover,.pl-info[aria-expanded=true]{color:#fff}
+.pl-tip{flex-basis:100%;margin-top:10px;font-size:12px;color:#a8a8a8;line-height:1.7}
+.pl-tip[hidden]{display:none}
+.pl-tip table{width:100%;border-collapse:collapse;margin:4px 0 12px}
+.pl-tip th{font-weight:500;color:#666;text-align:left;padding:8px 8px 8px 0;font-size:11.5px}
+.pl-tip td{padding:9px 8px 9px 0;vertical-align:top}
+.pl-tip td:first-child{color:#fff;font-weight:600;white-space:nowrap}
+.pl-tip tbody tr:nth-child(odd) td{background:rgba(255,255,255,.02)}
+.pl-tip p{margin:0;font-size:11.5px;color:#6f6f6f}
+.pl-tip a{color:#a8a8a8;text-decoration:underline;text-underline-offset:2px}
+.pl-o .tag{margin-left:10px;padding:4px 8px;border-radius:99px;background:#2a2a2a;color:#cfcfcf;font-size:11px;font-weight:600}
+.pl-o[aria-pressed=true] .tag{background:#e8e8e8;color:#333}
+.pl-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.pl-acts a,.pl-acts button{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:800 13px/1 "Hanken Grotesk","42dot Sans",sans-serif;letter-spacing:.02em;color:#5a5a5a;transition:color .25s}
+.pl-acts a:hover,.pl-acts button:hover{color:#fff}
+.pl-acts a{color:#fff;font-size:16px;margin-right:auto}
+.pl-acts a i{display:block;width:36px;height:1.5px;background:currentColor;position:relative;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.pl-acts a i::after{content:"";position:absolute;right:0;top:50%;width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:translateY(-50%) rotate(45deg)}
+.pl-acts a:hover i{width:64px}
+.pl-note{margin-top:14px;font-size:11.5px;color:#777}
+
+/* 플래너 v2: 왼쪽 단계 목차, 오른쪽 패널은 가볍게 */
+.pl-head{position:sticky;top:112px;align-self:start}
+.pl-steps{list-style:none;margin:clamp(36px,3.6vw,56px) 0 0;padding:0;display:grid;gap:2px;counter-reset:st}
+.pl-steps li{counter-increment:st}
+.pl-steps button{display:flex;align-items:center;gap:14px;width:100%;padding:9px 0;font-size:13px;font-weight:600;color:#3e3e3e;text-align:left;transition:color .25s}
+.pl-steps button::before{content:counter(st,decimal-leading-zero);font:700 12px/1 "Hanken Grotesk",sans-serif;width:20px}
+.pl-steps button i{flex:1;height:1px;background:currentColor;opacity:0;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.pl-steps .done button{color:#8a8a8a}.pl-steps .done button:hover{color:#fff}
+.pl-steps .now button{color:#fff}.pl-steps .now button i{opacity:.5;transform:none}
+.pl-steps button:disabled{cursor:default}
+.pl-box{background:none;border-radius:0;padding:0}
+.pl-top{margin-bottom:clamp(28px,3vw,44px)}
+.pl-body{min-height:0;padding-block:0 clamp(28px,3vw,44px)}
+.pl-q{font-size:clamp(24px,2.4vw,36px)}
+.pl-o{background:#141414;padding:18px 20px}
+.pl-o:hover{background:#1c1c1c}
+.pl-o[aria-pressed=true],.pl-o[aria-pressed=true]:hover{background:#fff;color:#000}
+.pl-o[aria-pressed=true] small{color:#666}
+@media(max-width:900px){.pl-head{position:static}}
+.pl{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px}
+.pl-head{position:sticky;top:112px;align-self:start}
+.pl-head .pl-num{display:flex;align-items:baseline;gap:6px;margin:clamp(28px,3vw,44px) 0 0;font:800 clamp(40px,3.6vw,56px)/1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
+.pl-head .pl-num span{font:700 14px/1 "Hanken Grotesk",sans-serif;letter-spacing:0;color:#555}
+.pl-head .pl-num.fin b{font-size:.7em}
+.pl-top{display:none}
+@media(max-width:900px){.pl{grid-template-columns:minmax(0,1fr)}.pl-head{position:static}.pl-num{display:none}.pl-top{display:flex;margin-bottom:24px}}
+
+#v-contact .ct-dh h1.big{font-size:clamp(44px,6.4vw,112px);line-height:.92}#v-contact .ct-dh .wink{font-size:clamp(40px,5vw,88px)}
+/* 컨택트 위계: 인사(1) > 이메일(2) > 안내문(3) */
+.ct-meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:end;margin-top:clamp(36px,4vw,64px)}
+.ct-meta .sub{margin:0;font-size:13px;line-height:1.7;color:#8a8a8a;max-width:16em}
+#v-contact .ct-meta .mail{display:flex;align-items:center;gap:.35em;padding:0;font:800 clamp(28px,3.6vw,60px)/1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em}
+@media(max-width:900px){.ct-meta{grid-template-columns:minmax(0,1fr)}}
+#planner.pl{margin-top:clamp(120px,12vw,208px)}
+
+/* 클라이언트 로고 월: 평소엔 흰 실루엣, 호버하면 흰 칩 위 원래 색으로 */
+.ab-logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ab-logos li{position:relative;display:grid;place-items:center;aspect-ratio:2/1;border-radius:18px;background:#0e0e0e;overflow:hidden;transition:background .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.ab-logos li>*{grid-area:1/1}
+.ab-logos a{position:absolute;inset:0;display:grid;place-items:center}
+.ab-logos img{display:block;width:auto;height:auto;max-width:62%;max-height:28%;object-fit:contain;filter:brightness(0) invert(1);opacity:.5;transition:filter .35s,opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.ab-logos img.tall{max-height:62%;max-width:40%}
+.ab-logos span{font:600 clamp(13px,1.1vw,16px)/1.2 "Hanken Grotesk","42dot Sans",sans-serif;letter-spacing:-.01em;text-align:center;color:#5a5a5a;transition:color .3s;word-break:keep-all;padding:0 12%}
+.ab-logos li:hover{background:#fff;transform:translateY(-3px)}
+.ab-logos li:hover img{filter:none;opacity:1;transform:scale(1.04)}
+.ab-logos li:hover span{color:#111}
+.ab-logos a i{position:absolute;right:14px;top:12px;font-style:normal;font-size:13px;color:#111;opacity:0;transform:translate(-4px,4px);transition:.3s}
+.ab-logos li:hover a i{opacity:.7;transform:none}
+@media(max-width:700px){.ab-logos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 당구장: 결과물 목록 + 왜 카드 3장 */
+.dlv{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:20px 0 0;font:600 clamp(15px,1.3vw,19px)/1.4 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.015em;color:#fff}
+.dlv span{font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--mute)}
+.bil-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);margin:clamp(28px,3vw,44px) 0 clamp(20px,2vw,32px)}
+.bil-cards .pc{aspect-ratio:5/4}
+.pc.b1{--g:#1b1c1c}
+.pc.b2{--g:#FF4100}
+.pc.b3{--g:#FCECD9;color:#181919}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}.duo figure{margin:0}.duo img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#fff}.duo.web img{aspect-ratio:auto;object-fit:initial;background:none}.duo.web{row-gap:clamp(16px,1.6vw,24px)}
+.duo img.ct{object-fit:contain;background:#f8f7fd}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}}
+.pc.l1{--g:#872340}.pc.l2{--g:#FFFCEF;color:#3a1020}.pc.l3{--g:#FFE591;color:#3a1020}
+.pc.k1{--g:#7650E5}.pc.k2{--g:#FF0080}.pc.k3{--g:#F0EAFF;color:#1D1532}
+#v-billiard .bub{margin-top:0}
+@media(max-width:900px){.bil-cards{grid-template-columns:minmax(0,1fr)}.bil-cards .pc{aspect-ratio:auto;min-height:260px}}
+
+/* 코행 컬러 시스템 */
+.khc{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,clamp(180px,16vw,260px));gap:clamp(8px,1vw,14px);margin-top:clamp(28px,3vw,44px)}
+.kc{position:relative;overflow:hidden;border-radius:22px;padding:clamp(18px,1.8vw,26px);display:flex;flex-direction:column;justify-content:space-between;font-size:12px;line-height:1.6;font-variant-numeric:tabular-nums}
+.kc span{font:700 12px/1 "Hanken Grotesk",sans-serif;letter-spacing:.02em;text-transform:uppercase;opacity:.75}
+.kc p{margin:0;position:relative;z-index:1}
+.kc b{display:block;font:700 clamp(16px,1.4vw,20px)/1.2 "Hanken Grotesk",sans-serif;letter-spacing:-.02em;margin-bottom:4px}
+.kc i{font-style:normal;opacity:.8}
+.kc.main{grid-row:1/3;background:#7650E5;color:#fff}
+.kc.main img{position:absolute;right:-6%;bottom:-14%;height:92%;width:auto;pointer-events:none}
+.kc.pink{background:#FF0080;color:#fff}
+.kc.ink{background:#1D1532;color:#fff}
+.kc.lilac{background:#BBA7F2;color:#1D1532}
+.kc.mist{background:#F0EAFF;color:#1D1532}
+.khtype{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;margin:clamp(8px,1vw,14px) 0 clamp(40px,4vw,64px);padding:clamp(24px,2.6vw,40px);border-radius:22px;background:#F0EAFF;color:#1D1532}
+.khtype span{display:block;font:700 12px/1 "Hanken Grotesk",sans-serif;text-transform:uppercase;letter-spacing:.02em;opacity:.6;margin-bottom:10px}
+.khtype .kt-l b{display:block;font:700 clamp(24px,2.4vw,36px)/1 "Pretendard","42dot Sans",sans-serif;letter-spacing:-.03em}
+.khtype .kt-l p{margin:10px 0 0;font-size:12px;opacity:.7}
+.kt-a{font:700 clamp(72px,9vw,150px)/.9 "Pretendard","42dot Sans",sans-serif;letter-spacing:-.04em;color:#7650E5}
+.kt-r{text-align:right}.kt-r p{margin:0;font:700 clamp(15px,1.4vw,20px)/1.5 "Pretendard","42dot Sans",sans-serif;letter-spacing:-.02em}
+.kt-r p+p{font-weight:500;opacity:.7}
+@media(max-width:800px){.khc{grid-template-columns:1fr 1fr;grid-template-rows:auto}.kc{min-height:150px}.kc.main{grid-column:1/-1;grid-row:auto;min-height:260px}.khtype{grid-template-columns:1fr}.kt-r{text-align:left}}
+
+/* 홈 하단: 서비스 한 줄 + 문의 */
+.hcta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding-top:clamp(120px,12vw,200px)}
+.hcta h2{margin:0;font:700 clamp(18px,1.5vw,22px)/1.3 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.hsv{list-style:none;margin:0;padding:0;display:grid;gap:clamp(14px,1.4vw,22px)}
+.hsv li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:baseline;gap:24px;color:#4a4a4a;transition:color .3s}
+.hsv li:hover{color:#fff}
+.hsv b{font:700 clamp(28px,3.4vw,56px)/1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em}
+.hsv span{font-size:13px;color:#8a8a8a}
+.hgo{display:flex;align-items:center;gap:.35em;margin-top:clamp(48px,5vw,80px);font:700 clamp(22px,2.2vw,32px)/1 "Hanken Grotesk",sans-serif;letter-spacing:-.03em}
+.hgo .arr{flex:0 1 1.6em;transition:flex-grow .7s cubic-bezier(.2,.8,.2,1)}
+.hgo:hover .arr{flex-grow:1}
+@media(max-width:900px){.hcta{grid-template-columns:minmax(0,1fr)}.hsv li{grid-template-columns:minmax(0,1fr);gap:6px}.hsv li{color:#fff}}
+@media(max-width:900px){.pl{grid-template-columns:minmax(0,1fr)}}
+.qt{margin:0 0 28px;font-size:clamp(18px,1.6vw,24px);font-weight:600;line-height:1.5;letter-spacing:-.02em;max-width:30em}
+.qt cite{display:block;margin-top:10px;font-size:13px;font-style:normal;font-weight:600;color:var(--mute)}
+.txt b{color:var(--ink)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);align-items:start}
+.trio img,#v-billiard .pair img{aspect-ratio:4/5;object-fit:cover;width:100%}
+#v-billiard .pair.sq img{aspect-ratio:1/1}
+.dh .big.k{font-weight:800;letter-spacing:-.025em;font-size:clamp(48px,9.2vw,156px)}
+.bil-sys{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(12px,1.6vw,24px)}
+.chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:2fr 1fr 1fr;gap:clamp(8px,1vw,14px)}
+.chips li{background:var(--c);color:#fff;min-height:clamp(140px,14vw,220px);padding:16px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;font-variant-numeric:tabular-nums}
+.chips li:first-child{outline:1px solid #2a2a2a;outline-offset:-1px}
+.chips span{font-weight:700;font-size:14px;margin-bottom:2px}
+.bil-font{margin:0;background:#FCECD9;color:#181919;padding:16px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px}
+.bil-font span{font-weight:700;font-size:14px}
+.bil-font b{font-size:clamp(30px,3.4vw,56px);line-height:1.05;letter-spacing:-.03em;margin-top:24px}
+@media(max-width:700px){.trio{grid-template-columns:minmax(0,1fr)}.bil-sys{grid-template-columns:minmax(0,1fr)}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.proto{border:0;display:block;width:100%;aspect-ratio:1280/830;background:#000}
+.live{border:0;width:100%;height:clamp(560px,60vw,820px);display:block;background:#0b0f1b}
+.next{display:flex;align-items:center;gap:.3em;font-size:clamp(32px,5vw,80px);padding-block:clamp(40px,5vw,80px) clamp(60px,8vw,120px);margin-top:clamp(60px,8vw,120px)}
+.back{font-size:15px;font-weight:600;text-transform:uppercase;color:var(--mute);display:inline-block;margin-bottom:24px}
+.back:hover{color:var(--ink)}
+
+/* About */
+.ab .hk{font-family:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;font-weight:800;letter-spacing:-.05em;margin:0}
+.ab-top{padding-block:clamp(8px,1vw,16px) 0}
+.ab-intro{padding-block:clamp(24px,2.6vw,40px) clamp(48px,5vw,80px)}
+.ab-hero{padding:0}
+.ab-hero .mid{margin-top:0}
+.ab-hero h1{text-transform:uppercase;letter-spacing:-.035em}
+.ab-stat{margin:0;display:grid;gap:clamp(18px,2vw,28px);width:min(440px,38%)}
+.ab-stat>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:16px;padding:10px 0}
+.ab-stat dt{font:600 13px/1.3 "42dot Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);align-self:start}
+.ab-stat dd{grid-row:1/span 2;grid-column:2;margin:0;font:800 clamp(48px,5vw,80px)/.85 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.ab-stat sup{font-size:.4em;vertical-align:top;margin-left:2px}
+.ab-stat p{margin:6px 0 0;font-size:13px;color:var(--mute)}
+@media(max-width:900px){.ab-stat{width:100%}}
+.ab-hero .lede{font-size:15px;line-height:1.7;font-weight:600}
+.ab-in{margin-top:clamp(40px,4vw,64px)}
+
+
+.ab-st{margin:0 0 clamp(24px,2.4vw,36px);font-size:clamp(22px,2.2vw,34px);font-weight:700;line-height:1.35;letter-spacing:-.03em;color:var(--ink)}
+.ab-in .ab-2 p{font-size:15px;line-height:1.75;max-width:30em}
+.ab-intro{padding-bottom:0}
+.ab-lede{font-size:clamp(16px,1.3vw,19px);font-weight:600;margin:clamp(32px,3.4vw,52px) 0 clamp(20px,2vw,28px)}
+.ab-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.ab-2 p{margin:0;color:#8f8f8f;font-size:13px;line-height:1.85;letter-spacing:-.01em;max-width:30em;word-break:keep-all;text-wrap:pretty}
+.ab-intro .ab-2{max-width:980px}
+/* 연표형 섹션: 왼쪽 세로줄이 스크롤 따라 채워지고, 지금 보는 섹션의 라벨에서 가로 화살표가 뻗어나옴 */
+.ab-tl{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);column-gap:clamp(24px,3vw,48px);padding:clamp(44px,4.6vw,72px) 0}
+.ab-tl>*:not(.ab-lb){grid-column:2}
+
+.ab .ab-lb{position:relative;grid-column:1/-1;align-self:start;display:flex;align-items:center;gap:0;margin:0 0 clamp(28px,3vw,44px);font:700 clamp(18px,1.5vw,22px)/1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:#555;cursor:default;transition:color .4s}
+.ab-tl.on .ab-lb,.ab-lb:hover{color:var(--ink)}
+.ab-lb .arr{height:18px;min-width:0;flex:0 0 0;margin-left:0;opacity:0;transition:flex-grow .8s cubic-bezier(.2,.8,.2,1),opacity .3s,margin .5s}
+.ab-tl.on .ab-lb .arr,.ab-lb:hover .arr{flex-grow:1;opacity:1;margin-left:14px}
+.ab-lb .arr::before{height:2px}
+@media(hover:hover){.ab-tl.on .ab-lb{color:#555}.ab-tl.on .ab-lb .arr{flex-grow:0;opacity:0;margin-left:0}
+.ab-tl>*:not(.ab-lb){transition:opacity .45s}.ab-tl:not(:hover)>*:not(.ab-lb){opacity:.32}
+.ab-tl:hover .ab-lb{color:var(--ink)}.ab-tl:hover .ab-lb .arr{flex-grow:1;opacity:1;margin-left:14px}}
+.ab-lb .arr::after{border-width:2px;width:9px;height:9px;margin-left:-9px}
+.ab-sec h3{margin:0 0 10px;font:700 clamp(24px,2.4vw,38px)/1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em;text-transform:uppercase}
+.ab-sec .ab-2 p{font-size:13px}
+.ab-cl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,48px)}
+.ab-cl li{padding:6px 0;font:600 clamp(20px,2vw,30px)/1.1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.025em;text-transform:uppercase;color:#4a4a4a;transition:color .2s}
+.ab-cl li:hover{color:var(--ink)}
+.ab-txt{margin:0 0 clamp(24px,2.6vw,36px);color:#8f8f8f;font-size:13px;line-height:1.85;letter-spacing:-.01em;font-weight:400;max-width:34em;word-break:keep-all;text-wrap:pretty}
+.ab-cv{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.ab-cv h3{font:600 13px/1 "42dot Sans",sans-serif;letter-spacing:.04em;margin:0 0 12px;color:var(--mute)}
+.ab-list{list-style:none;margin:0;padding:0}
+.ab-list li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:6px 0;font-size:13px;letter-spacing:-.01em;word-break:keep-all}
+.ab-list li span{color:var(--mute);font-variant-numeric:tabular-nums}
+.ab-cta{display:flex;align-items:center;gap:.25em;font-size:clamp(48px,7.4vw,128px);line-height:.9;letter-spacing:-.06em;text-transform:uppercase;padding-block:clamp(56px,6vw,96px) 0}
+.ab-sub{margin:clamp(16px,1.6vw,24px) 0 0;font-size:15px;color:var(--mute)}
+.ab-cta .arr,.mail .arr{flex:0 1 1.6em;transition:flex-grow .7s cubic-bezier(.2,.8,.2,1)}
+.next .arr{flex:0 1 1.6em;transition:flex-grow .6s cubic-bezier(.2,.8,.2,1)}
+.next:hover .arr,.next:focus-visible .arr,.next.go .arr{flex-grow:1}
+.ab-cta:hover .arr,.ab-cta:focus-visible .arr,.mail:hover .arr,.mail:focus-visible .arr{flex-grow:1}
+@media(max-width:700px){.ab-tl{grid-template-columns:minmax(0,1fr)}.ab-tl>*:not(.ab-lb){grid-column:1}.ab .ab-lb{grid-row:auto;margin-bottom:24px}.ab-cv{grid-template-columns:minmax(0,1fr)}.ab-2{grid-template-columns:minmax(0,1fr)}.ab-cl{grid-template-columns:minmax(0,1fr)}.ab-list li{grid-template-columns:minmax(0,1fr);gap:2px}.ab-top .ploc{display:none}}
+/* contact */
+.hi{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.wink{font-size:clamp(80px,19vw,320px);line-height:.9;letter-spacing:-.02em;font-family:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;display:inline-block;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.wink{cursor:pointer;min-width:2.2ch;text-align:right;user-select:none}
+
+.mail{display:flex;align-items:center;gap:.3em;font-size:clamp(24px,5vw,84px);padding-top:clamp(24px,4vw,56px)}
+
+
+footer{margin-top:clamp(80px,10vw,160px)}
+footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;font:600 12px/1 "Hanken Grotesk",sans-serif;letter-spacing:.02em;color:#555}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+
+/* 커서: 지나가는 곳마다 색이 반전되는 원 */
+.cur{position:fixed;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);pointer-events:none;z-index:999;opacity:0;transition:opacity .2s}
+.cur.on{opacity:1}
+@media(max-width:900px){
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  nav{gap:14px;font-size:14px}nav .ig{margin-left:0}nav .ig .igl{display:none}nav .ig .igs{display:inline}.lw i{display:none}.logo .lm{width:34px;height:34px}.hd-t{display:none}header .max{height:68px;grid-template-columns:auto 1fr}
+  .hero .mid{flex-direction:column;align-items:flex-start}
+  .cards,.pair,.idx{grid-template-columns:minmax(0,1fr)}
+  .cv li,.txt{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tbl" viewBox="0 0 1120 1120"><rect x="165" y="0" width="793" height="102" fill="#fff"/><rect x="1018" y="162" width="102" height="793" fill="#fff"/><rect x="163" y="1016" width="794" height="102" fill="#333"/><rect x="0" y="162" width="103" height="793" fill="#333"/><polygon points="173,875 876,172 948,243 245,946" fill="#fff"/></symbol></svg>
+
+<header class="pad"><div class="max">
+  <a class="logo" href="#home" aria-label="TBL Design Studio 홈"><svg class="lm" viewBox="-60 -60 1240 1240" aria-hidden="true"><rect class="s w" data-k="0" x="165" y="0" width="793" height="102"/><rect class="s w" data-k="1" x="1018" y="162" width="102" height="793"/><rect class="s" data-k="2" x="163" y="1016" width="794" height="102"/><rect class="s" data-k="3" x="0" y="162" width="103" height="793"/><rect class="dg d1" x="63" y="509" width="994" height="102"/><rect class="dg d2" x="63" y="509" width="994" height="102"/></svg><span class="lw">TBL <i>Design Studio</i></span></a>
+  <nav aria-label="주 메뉴"><a href="#work" data-n="work">Work</a><a href="#about" data-n="about">About</a><a href="#contact" data-n="contact">Contact</a><a class="ig" id="igLink" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram (새 창)"><b class="igl">Instagram</b><b class="igs">IG</b><span aria-hidden="true">↗</span></a></nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="pad"><div class="max hero px-top"><div class="top"><span class="py">(2025—26)</span><span class="arr" aria-hidden="true"></span><span class="ploc">Seoul, KR</span><span class="pclk" id="pClk">00:00:00</span></div></div></div>
+  <div class="pad"><div class="max px">
+    <aside class="px-side">
+      <div class="px-cats" id="pxCats" role="group" aria-label="분야">
+        <button data-f="All" aria-pressed="true"><span>All</span></button><button data-f="Branding" aria-pressed="false"><span>BX</span></button><button data-f="UX/UI" aria-pressed="false"><span>UX/UI</span></button>
+      </div>
+    </aside>
+    <div class="px-grid" id="feat"></div>
+  </div></div>
+
+  <div class="pad"><div class="max hcta">
+    <h2>(Services)</h2>
+    <div>
+      <ul class="hsv">
+        <li><b>Brand Identity</b><span class="k">로고 · 브랜드 시스템 · 패키지 · 사인</span></li>
+        <li><b>UX/UI</b><span class="k">리서치 · 웹 · 앱 · AI 서비스</span></li>
+        <li><b>Service Design</b><span class="k">공공 · 법률 · 기업 서비스 흐름 설계</span></li>
+      </ul>
+      <a class="hgo" href="#contact">Start a project<span class="arr" aria-hidden="true"></span></a>
+    </div>
+  </div></div>
+</section>
+
+<!-- WORK -->
+<section class="view pad" id="v-work"><div class="max">
+  <div style="height:clamp(40px,5vw,72px)"></div>
+  <div class="cats" id="filters" role="group" aria-label="분야"></div>
+  <div class="idx" id="all"></div>
+</div></section>
+
+<!-- SOLA -->
+<section class="view pad" id="v-sola"><div class="max">
+  <div class="dh">
+    <a class="back" href="#work">← Work</a>
+    <div class="dh-row"><h1 class="big k">SOLA</h1>
+      <nav class="ptabs" aria-label="SOLA 파트">
+      <a href="#sola" aria-current="page"><span>01</span>UX/UI<em class="k">챗봇 서비스 설계</em></a>
+      <a href="#solab"><span>02</span>Branding<em class="k">챗봇 캐릭터 · 인터랙션</em></a>
+    </nav>
+    </div>
+    <p class="sub k">삼성중공업 사내 AI 챗봇.<br>검색부터 답변 초안까지 한 화면으로.</p>
+    <dl class="facts">
+      <div><dt>Client</dt><dd class="k">삼성중공업</dd></div>
+      <div><dt>Period</dt><dd>2025.06—07 (6주)</dd></div>
+      <div><dt>Team</dt><dd class="k">UX/UI 4 · 현업 담당자 1</dd></div>
+      <div><dt>Role</dt><dd class="k">UX/UI Design Lead · 문제 정의 · 정보 구조 · 일정 조율</dd></div>
+    </dl>
+  </div>
+  <div class="body">
+    <figure class="cs-hero"><img src="img/ux-main.jpg" alt="SOLA 첫 화면" loading="lazy"></figure>
+  </div>
+
+  <div class="px-sec rv">
+    <h3>Overview</h3>
+    <p class="k">SOLA는 삼성중공업 기술영업 조직이 해외 선주사 문의에 답할 때 쓰는 사내 AI 챗봇입니다. 과거에 주고받은 코멘트와 답변 이력을 찾아, 새 답변의 초안까지 만들어 줍니다.</p>
+    <p class="k">사내 LLM은 이미 도입돼 있었지만 실무자들은 중간에 멈췄습니다. 검색 결과를 생성에 쓰려면 화면을 옮겨 같은 내용을 다시 입력해야 했기 때문입니다. 실무자가 익숙하게 쓰던 표 형태는 그대로 두고, 검색부터 답변 초안까지 한 화면에서 이어지도록 다시 설계했습니다.</p>
+  </div>
+
+  <div class="px-sec rv">
+    <h3>User Research</h3>
+    <p class="k">4050 기술영업 실무자 10명을 인터뷰했습니다. 20년 넘게 엑셀로 일해 온 사람들이었고, 대부분 생성형 AI를 처음 써 봤습니다. 무엇을 입력해야 하는지, 나온 답이 맞는지 판단할 기준이 없었습니다.</p>
+  </div>
+  <div class="px-cards rv">
+    <article class="pc c1"><header><span>사용 장벽</span><b>10명 중 8명</b></header><footer class="k">생성형 AI를 처음 사용했습니다. 입력 방법도, 결과 확인 방법도 막막해했습니다.</footer></article>
+    <article class="pc c2"><header><span>업무 방식</span><b>엑셀 · 표 중심</b></header><footer class="k">“20년 넘게 엑셀 위주였지, 챗봇은 처음 써봐서요.” 익숙한 형태를 바꾸면 쓰지 않았습니다.</footer></article>
+    <article class="pc c3"><header><span>현업 요청</span><b>3가지</b></header><footer class="k">검색한 답을 생성에 바로 쓰기 · 결과를 확인하고 고치기 · 따로 배우지 않아도 쓰기</footer></article>
+  </div>
+
+  <div class="px-sec rv">
+    <h3>Problem</h3>
+    <p class="k">검색과 생성이 따로 움직였습니다. 실무자가 답변을 쓰는 흐름을 그대로 따라가 보니, 세 지점에서 흐름이 끊겼습니다.</p>
+  </div>
+  <div class="px-cards rv">
+    <article class="pc d1"><header><span>P1 · 검색을 시작할 때</span><b>드롭다운 속 모드</b></header><footer class="k">검색인지 생성인지 고르는 곳이 입력창 앞에 작게 숨어 있어, 무엇을 하는 화면인지 알기 어려웠습니다.</footer></article>
+    <article class="pc d2"><header><span>P2 · 쓸 답을 고를 때</span><b>같은 무게의 표</b></header><footer class="k">모든 열이 같은 무게라 표를 끝까지 읽어야 했고, 답의 근거는 별도 화면에서 찾아야 했습니다.</footer></article>
+    <article class="pc d3"><header><span>P3 · 생성으로 넘길 때</span><b>다시 입력</b></header><footer class="k">고른 답을 생성 화면에 다시 입력해야 했고, 비슷해 보이는 버튼 사이의 차이도 알 수 없었습니다.</footer></article>
+  </div>
+
+  <div class="px-sec rv">
+    <h3>UX Strategy</h3>
+    <p class="k">기능을 늘리기보다 첫 행동이 보이는 화면을 택했습니다. 1차 시안 세 방향 중 처음 쓰는 실무자에게 가장 잘 보이는 직관형을 고르고, 나머지 두 안의 장점을 합쳤습니다. 그리고 세 가지 원칙으로 흐름을 다시 이었습니다.</p>
+    <ol class="px-prin k">
+      <li><span>01</span><b>모드 구분</b>모드를 입력창 위에 붙여, 고르고 바로 입력합니다.</li>
+      <li><span>02</span><b>결과 위계와 근거</b>유사도 순으로 쓸 답과 출처를 먼저 보여줍니다.</li>
+      <li><span>03</span><b>끊김 없는 연결</b>고른 답이 그대로 초안의 재료가 됩니다.</li>
+    </ol>
+  </div>
+
+  <div class="px-sec rv">
+    <h3>Prototype</h3>
+    <p class="k">검색 시작부터 초안 저장, 관리자 데이터 수정까지 실제 흐름대로 움직입니다. 아래 챕터를 눌러 원하는 화면으로 넘어가거나, 화면을 눌러 직접 써 보세요.</p>
+  </div>
+  <div class="px-stage rv"><iframe class="proto" src="sola-ux.html" title="SOLA 검색에서 초안까지 프로토타입" loading="lazy"></iframe></div>
+
+  <div class="px-sec rv">
+    <h3>Result</h3>
+    <p class="k">현업 요청 3가지를 모두 반영하고, 네 차례 디자인 리뷰를 거쳐 실제 업무 시나리오에 맞게 다듬었습니다. 6주 안에 실사용 지표는 확인하지 못해, 화면에서 확인할 수 있는 변화만 정리했습니다.</p>
+  </div>
+  <div class="px-cards rv">
+    <article class="pc r1"><header><span>화면 전환</span><b>2화면 → 1화면</b></header><footer class="k">검색 결과에서 코멘트를 고르면, 페이지를 옮기지 않고 같은 화면에서 초안 작성으로 이어집니다.</footer></article>
+    <article class="pc r2"><header><span>반복 입력</span><b>2회 → 1회</b></header><footer class="k">검색한 코멘트가 생성 입력창에 그대로 남아, 생성 단계에서 다시 입력하지 않습니다.</footer></article>
+    <article class="pc r3"><header><span>근거 확인</span><b>별도 탐색 → 표 안</b></header><footer class="k">유사도와 문서 번호를 결과 표에 함께 보여줘, 다른 화면 없이 답변 근거를 확인합니다.</footer></article>
+  </div>
+  <div class="px-voice rv k">
+    <blockquote>“원래 하던 업무 흐름에서 바로 쓸 수 있으면, 굳이 따로 AI를 배울 필요는 없겠네요.”<cite>3차 리뷰 · 기술영업 실무자</cite></blockquote>
+    <blockquote>“결과를 바로 수정하고 이어서 작업할 수 있으니까, 다시 입력할 필요가 없겠네요.”<cite>최종 발표 · 현업 담당자</cite></blockquote>
+    <blockquote>“생성한 결과에서 바로 수정하고 문서화까지 할 수 있어서 편한 것 같아요.”<cite>3차 리뷰 · 기술영업 실무자</cite></blockquote>
+  </div>
+
+  <div class="body">
+    <a class="bridge k rv" href="#solab">
+      <div class="br-t"><span>Next · Part 02 Branding</span><p>AI가 일하는 중인지,<br>멈춘 건지 알 수 없었습니다.</p><small>답을 찾는 동안 화면이 그대로라, 실무자는 다시 누르거나 창을 닫았습니다. 그래서 캐릭터가 지금 하는 일을 알려주도록 만들었습니다.</small></div>
+      <div class="br-v" aria-hidden="true">
+        <img class="t3" src="img/sola-cover.jpg" alt="">
+        <img class="t2" src="img/sola-hero.jpg" alt="">
+        <img class="t1" src="img/sola-states.jpg" alt="">
+        <span class="br-tag">Preview · 7 states · Launch</span>
+      </div>
+      <em>챗봇 캐릭터 · 인터랙션 보기<span class="arr" aria-hidden="true"></span></em>
+    </a>
+  </div>
+</div></section>
+
+<section class="view pad" id="v-solab"><div class="max">
+  <div class="dh">
+    <a class="back" href="#work">← Work</a>
+    <div class="dh-row"><h1 class="big k">SOLA</h1>
+      <nav class="ptabs" aria-label="SOLA 파트">
+      <a href="#sola"><span>01</span>UX/UI<em class="k">챗봇 서비스 설계</em></a>
+      <a href="#solab" aria-current="page"><span>02</span>Branding<em class="k">챗봇 캐릭터 · 인터랙션</em></a>
+    </nav>
+    </div>
+    <p class="sub k">기다림을 안내하는 AI 캐릭터.<br>인터랙션과 브랜딩.</p>
+    <dl class="facts">
+      <div><dt>Client</dt><dd class="k">삼성중공업</dd></div>
+      <div><dt>Period</dt><dd>2025.07—08</dd></div>
+      <div><dt>Scope</dt><dd>Interaction · Branding</dd></div>
+      <div><dt>Role</dt><dd class="k">상태 인터랙션 · UX 라이팅 · 캐릭터 · 런칭</dd></div>
+    </dl>
+  </div>
+  <div class="body">
+    <h2 class="part"><span>Interaction</span>AI 처리 상태 안내</h2>
+    <div class="txt"><h4>States</h4><p class="k">진행률이나 텍스트 로그 대신, 캐릭터가 지금 무엇을 하는지 짧은 문장으로 알려줍니다. 처리 상태 7종, 예외 상황 4종, 상황별 안내 문구 8종을 만들었습니다. 아래에서 상태를 직접 눌러 보세요.</p></div>
+    <iframe class="live" src="sola.html" title="SOLA 상태 인터랙션" loading="lazy"></iframe>
+    <figure><img src="img/sola-flow.jpg" alt="AI 상태 흐름" loading="lazy"><figcaption>State flow</figcaption></figure>
+    <figure><img src="img/sola-writing.jpg" alt="UX 라이팅 규칙" loading="lazy"><figcaption>UX writing</figcaption></figure>
+
+    <h2 class="part"><span>Character</span>캐릭터와 런칭</h2>
+    <div class="txt"><h4>Character</h4><p class="k">상태 안내에 쓴 캐릭터를 SOLA의 얼굴로 키웠습니다. 표정 7가지를 하나의 시스템으로 정리하고, 사내 런칭 무대와 배너까지 같은 톤으로 이었습니다.</p></div>
+    <figure><img src="img/sola-states.jpg" alt="SOLA 캐릭터 상태 7종" loading="lazy"><figcaption>Character system</figcaption></figure>
+    <figure><img src="img/sola-hero.jpg" alt="SOLA 런칭 무대" loading="lazy"><figcaption>Launch stage</figcaption></figure>
+    <figure><img src="img/sola-cover.jpg" alt="SOLA 배너" loading="lazy"><figcaption>Banner</figcaption></figure>
+  </div>
+  <a class="next big" href="#hmachine">Next: H Machines<span class="arr" aria-hidden="true"></span></a>
+</div></section>
+
+<!-- H MACHINES -->
+<section class="view pad" id="v-hmachine"><div class="max">
+  <div class="dh">
+    <a class="back" href="#work">← Work</a>
+    <h1 class="big">H Machines</h1>
+    <p class="sub k">하나의 3D 스캐닝 기술을<br>여섯 의료 분야로 잇는 브랜드</p>
+    <dl class="facts">
+      <div><dt>Client</dt><dd>H Machines</dd></div>
+      <div><dt>Period</dt><dd>2023.09—12</dd></div>
+      <div><dt>Scope</dt><dd>Brand Identity · Leaflet</dd></div>
+      <div><dt>Role</dt><dd class="k">로고 · 브랜드 시스템 · 리플렛</dd></div>
+    </dl>
+  </div>
+  <div class="body">
+    <figure><img src="img/hm-scanner.jpg" alt="H Machines 3D 바디 스캐너와 스캔된 인체 이미지" loading="lazy"><figcaption>Product · Body 3D scanner</figcaption></figure>
+    <figure><img src="img/hm-logo.jpg" alt="H Machines 로고" loading="lazy"></figure>
+    <div class="txt"><h4>Logo</h4><p class="k">H Machines는 3D 인체 스캐닝으로 의료 서비스의 평등을 지향합니다. 장비 크기를 바꿔 여러 분야로 확장할 수 있다는 점을 픽셀 그리드로 표현했습니다.</p></div>
+    <figure><img src="img/hm-system.jpg" alt="6개 의료 분야 로고 확장" loading="lazy"></figure>
+    <div class="txt"><h4>System</h4><p class="k">산부인과, 소아과, 성형외과, 동물병원, 건강센터, 정형외과. 분야마다 픽셀 배열과 색을 달리해 하나의 시스템으로 묶었습니다.</p></div>
+    <div class="pair">
+      <figure><img src="img/hm-stationery.jpg" alt="스테이셔너리" loading="lazy"><figcaption>Stationery</figcaption></figure>
+      <figure><img src="img/hm-leaflet.jpg" alt="제품 리플렛" loading="lazy"><figcaption>Leaflet</figcaption></figure>
+    </div>
+  </div>
+  <a class="next big k" href="#billiard">Next: 둥글게 당구장<span class="arr" aria-hidden="true"></span></a>
+</div></section>
+
+<section class="view pad" id="v-billiard"><div class="max">
+  <div class="dh">
+    <a class="back" href="#work">← Work</a>
+    <h1 class="big k">둥글게 당구장</h1>
+    <p class="sub k">5060의 추억을 잇는<br>동네 당구장 브랜딩</p>
+    <dl class="facts">
+      <div><dt>Client</dt><dd class="k">관악구청</dd></div>
+      <div><dt>Period</dt><dd>2023.03—05</dd></div>
+      <div><dt>Scope</dt><dd>Social Branding · Business Design</dd></div>
+      <div><dt>Role</dt><dd class="k">아이덴티티 · 그래픽 시스템 · 행사 운영 · 홍보 콘텐츠</dd></div>
+    </dl>
+    <p class="dlv"><span>(Deliverables)</span>Identity · Uniform · Goods · Signage · SNS</p>
+  </div>
+  <div class="body">
+    <figure><img src="img/bil-cover.jpg" alt="둥글게 당구장 로고와 당구장 현장" loading="lazy"></figure>
+    <div class="txt"><h4>Overview</h4><p class="k">관악구 대학동 5060 주민을 위한 동네 당구장 브랜드입니다. 일자리와 동네 커뮤니티를 함께 살리는 게 목표였습니다.</p></div>
+    <div class="bil-cards">
+      <article class="pc b1"><header><span>Problem</span><b class="k">사라지는<br>동네 사랑방</b></header><footer class="k">은퇴 후 5060 주민이 모여 이야기 나눌 공간과 일자리가 함께 줄고 있었습니다.</footer></article>
+      <article class="pc b2"><header><span>Insight</span><b class="k">“하루를<br>나누던 곳”</b></header><footer class="k">주민 인터뷰에서 당구장은 게임보다 사람을 만나는 곳으로 기억되고 있었습니다.</footer></article>
+      <article class="pc b3"><header><span>Direction</span><b class="k">당구로 만나<br>관계로 잇다</b></header><footer class="k">주민이 그린 로고, 운영진 유니폼, 함께하는 행사까지 참여하는 브랜드로 풀었습니다.</footer></article>
+    </div>
+    <div class="bub k">
+        <figure><blockquote>예전에는 퇴근하고 동료들이랑 당구장에 가서 한 게임 치는 게 낙이었어요. 당구 치면서 하루 있었던 일도 이야기하고요.</blockquote><figcaption>60대 · 장기요양업 30년</figcaption></figure>
+        <figure class="r"><blockquote>당구만 치러 오는 곳이 아니에요. 아는 사람도 만나고, 처음 보는 사람과도 금방 친해져요.</blockquote><figcaption>50대 · 건설업</figcaption></figure>
+      </div>
+
+    <div class="txt"><h4>Identity</h4><p class="k">주민 워크숍의 손그림에서 시작해, 당구공과 웃는 입을 합친 심볼을 만들었습니다.</p></div>
+    <div class="lead">
+      <figure class="lg"><img src="img/bil-logo.jpg" alt="최종 로고" loading="lazy"><figcaption>Final logo</figcaption></figure>
+      <figure class="sk"><img src="img/bil-sketch.jpg" alt="주민이 그린 첫 스케치" loading="lazy"><figcaption class="k">Workshop sketch — 주민이 직접 그린 첫 아이디어</figcaption></figure>
+    </div>
+    <div class="ccards">
+      <div class="cc" style="--c:#181919;--t:#fff"><span>01<br>Base</span><p>Charcoal Black<br>HEX #181919<br>RGB 24 25 25</p></div>
+      <div class="cc" style="--c:#FF4100;--t:#fff"><span>02<br>Point</span><p>Bright Orange<br>HEX #FF4100<br>RGB 255 65 0</p></div>
+      <div class="cc" style="--c:#FCECD9;--t:#181919"><span>03<br>Sub</span><p>Cream Beige<br>HEX #FCECD9<br>RGB 252 236 217</p></div>
+      <div class="cc ty"><span>Typeface<br>Cafe24 Ssurround</span><b class="k">둥글게<br>당구장</b><p>Bold · Regular</p></div>
+    </div>
+
+    <div class="txt"><h4>Values</h4><p class="k"><b>나·너·우리 함께 둥글게.</b> 당구로 만나 관계로 이어지는 동네 사랑방을 그렸습니다. 브랜드의 세 가치는 참여, 친근함, 연결입니다.</p></div>
+    <figure><img src="img/bil-essence.jpg" alt="참여 · 친근함 · 연결" loading="lazy"><figcaption>Brand values — Participation · Friendliness · Connection</figcaption></figure>
+
+    <div class="txt"><h4>Uniform</h4><p class="k">운영진 조끼와 모자. 오래 입어도 편한 메시 원단과 안전 리플렉터를 더했습니다.</p></div>
+    <div class="look">
+      <figure class="lk-man"><img src="img/bil-u-man.jpg" alt="유니폼 착용 모습" loading="lazy"></figure>
+      <div class="lk-mid">
+        <figure><img src="img/bil-u-vests.jpg" alt="유니폼 앞뒤 디자인 · 메인 블루, 차콜 그레이" loading="lazy"></figure>
+        <figure><img src="img/bil-u-caps.jpg" alt="모자 디자인" loading="lazy"></figure>
+      </div>
+      <div class="lk-det">
+        <img src="img/bil-u-chest.jpg" alt="가슴 로고" loading="lazy">
+        <img src="img/bil-u-back.jpg" alt="후면 로고" loading="lazy">
+        <img src="img/bil-u-pocket.jpg" alt="포켓 디테일" loading="lazy">
+        <img src="img/bil-u-reflect.jpg" alt="리플렉터" loading="lazy">
+        <img src="img/bil-u-mesh.jpg" alt="메시 원단" loading="lazy">
+      </div>
+    </div>
+
+    <div class="txt"><h4>Goods</h4><p class="k">손목밴드, 포토 스트립, 명함까지 같은 톤으로 이어 참여하는 재미를 더했습니다.</p></div>
+    <div class="asym">
+      <figure class="a1"><img src="img/bil-band.jpg" alt="입장 손목밴드" loading="lazy"><figcaption>Wristband</figcaption></figure>
+      <figure class="a2"><img src="img/bil-strip.jpg" alt="포토 스트립" loading="lazy"><figcaption>Photo strip</figcaption></figure>
+    </div>
+    <figure class="bleed"><img src="img/bil-cards.jpg" alt="운영진 명함" loading="lazy"><figcaption>Business card</figcaption></figure>
+
+    <div class="txt"><h4>Space</h4><p class="k">출입문 사인과 입간판, 배너로 처음 온 주민도 쉽게 들어오게 했습니다.</p></div>
+    <figure class="bleed"><img src="img/bil-door2.jpg" alt="출입문 사인" loading="lazy"><figcaption>Entrance</figcaption></figure>
+    <div class="asym rev">
+      <figure class="a1"><img src="img/bil-signs.jpg" alt="입간판과 X배너" loading="lazy"><figcaption>Signage</figcaption></figure>
+      <div class="a2 note k"><b>윗마을협의회 × 둥글게 당구장</b>지역 주민이 함께하는 당구 커뮤니티 프로그램. 5천원의 행복 패스, 멘토-멘티 당구 메이트, 당구 컨테스트까지 현장 안내물을 한 시스템으로 만들었습니다.</div>
+    </div>
+
+    <div class="txt"><h4>SNS</h4><p class="k">회원 이야기와 프로그램 소식으로 온라인을 실제 방문으로 이었습니다.</p></div>
+    <figure><img src="img/bil-sns.jpg" alt="인스타그램 콘텐츠" loading="lazy"><figcaption>Instagram</figcaption></figure>
+  </div>
+  <a class="next big" href="#kohaeng">Next: 코행<span class="arr" aria-hidden="true"></span></a>
+</div></section>
+
+<!-- KOHAENG -->
+<section class="view pad" id="v-kohaeng"><div class="max">
+  <div class="dh">
+    <a class="back" href="#work">← Work</a>
+    <h1 class="big k">코행</h1>
+    <p class="sub k">같은 학교에서 묻다가 친구가 되는<br>유학생 캠퍼스 커뮤니티 브랜딩</p>
+    <dl class="facts">
+      <div><dt>Client</dt><dd class="k">코행 KOHAENG · 전북대학교</dd></div>
+      <div><dt>Period</dt><dd>2026.11</dd></div>
+      <div><dt>Scope</dt><dd>Brand Strategy · Naming · BX</dd></div>
+      <div><dt>Role</dt><dd class="k">리서치 · 포지셔닝 · 네이밍 · 아이덴티티 · 가이드라인</dd></div>
+    </dl>
+    <p class="dlv"><span>(Deliverables)</span>Strategy · Naming · Identity · Guideline · SNS · App · Campaign</p>
+  </div>
+  <div class="body">
+    <figure><img src="img/kh-cover.jpg" alt="코행 브랜드 아이덴티티 가이드라인 표지" loading="lazy"></figure>
+
+    <div class="txt"><h4>Overview</h4><p class="k">유학생과 한국 학생이 같은 학교 안에서 묻고, 만나고, 친구가 되는 캠퍼스 커뮤니티입니다. 전북대학교에서 시작한 서비스의 전략부터 이름, 아이덴티티, 가이드라인까지 만들었습니다.</p></div>
+
+    <div class="txt"><h4>Strategy</h4><p class="k">리서치에서 나온 한 문장이 방향이 됐습니다. 막히는 건 정보이고, 없는 건 물어볼 사람이었습니다.</p></div>
+    <div class="bil-cards">
+      <article class="pc k1"><header><span>Market</span><b>307,464명</b></header><footer class="k">2026년 국내 외국인 유학생 수. 3년 사이 1.7배로 늘었고, 열에 아홉은 아시아 출신입니다.</footer></article>
+      <article class="pc k2"><header><span>Problem</span><b>72%</b></header><footer class="k">설문 응답 유학생 중 한국에서 친구를 만들기 어렵다고 답한 비율. 문제가 생겨도 물어볼 사람이 없었습니다.</footer></article>
+      <article class="pc k3"><header><span>Position</span><b class="k">같은 학교 ×<br>막힌 순간</b></header><footer class="k">검색 대신 먼저 겪어본 선배, 낯선 사람 대신 같은 학교. 질문 하나가 만남이 되고 친구가 되는 자리입니다.</footer></article>
+    </div>
+
+    <div class="txt"><h4>Naming</h4><p class="k"><b>코리아 + 행복.</b> 한국 생활을 행복하게, 그리고 '서울행'처럼 한국으로 오는 길(行)을 함께 담았습니다. 슬로건은 "한국 생활을 더 행복하게"입니다.</p></div>
+
+    <div class="txt"><h4>Identity</h4><p class="k">심볼은 한글 'ㅎ'을 쌓아 만들었습니다. 서로 다른 조각이 겹치는 자리만 핑크로 칠해, 사람이 만나는 순간을 표현했습니다.</p></div>
+    <figure class="bleed"><img src="img/kh-symbol.jpg" alt="ㅎ을 쌓아 만든 코행 심볼과 워드마크" loading="lazy"><figcaption>Signature</figcaption></figure>
+    <div class="khc">
+      <div class="kc main"><span>01 · Main</span><img src="img/kh-sym.png" alt="" aria-hidden="true"><p><b>Koheng Purple</b>HEX #7650E5</p></div>
+      <div class="kc pink"><span>02 · Point</span><p><b>Blossom Pink</b>HEX #FF0080<br><i>겹치는 자리에만</i></p></div>
+      <div class="kc ink"><span>03 · Text</span><p><b>Koheng Ink</b>HEX #1D1532</p></div>
+      <div class="kc lilac"><span>04 · Sub</span><p><b>Koheng Lilac</b>HEX #BBA7F2</p></div>
+      <div class="kc mist"><span>05 · Background</span><p><b>Lavender Mist</b>HEX #F0EAFF</p></div>
+    </div>
+    <div class="khtype">
+      <div class="kt-l"><span>Typeface</span><b>Pretendard</b><p>Regular 400 · Medium 500 · SemiBold 600 · Bold 700</p></div>
+      <div class="kt-a" aria-hidden="true">Aa가</div>
+      <div class="kt-r"><p class="k">한국 생활을 더 행복하게</p><p>Make Life in Korea Happier.</p></div>
+    </div>
+    <figure><img src="img/kh-var.jpg" alt="가로형, 세로형, 심볼형 등 시그니처 베리에이션" loading="lazy"><figcaption>Variations</figcaption></figure>
+
+    <div class="txt"><h4>BX</h4><p class="k">심볼 조각을 그래픽 모티브로 풀어 SNS, 명함, 앱까지 하나의 톤으로 이었습니다.</p></div>
+    <figure class="bleed"><img src="img/kh-motif.jpg" alt="심볼 조각으로 만든 그래픽 모티브" loading="lazy"><figcaption>Graphic motif</figcaption></figure>
+    <figure><img src="img/kh-cards.jpg" alt="카드뉴스 4종 템플릿" loading="lazy"><figcaption>Card news</figcaption></figure>
+    <figure class="bleed"><img src="img/kh-bcard-mock.jpg" alt="코행 명함 앞면과 뒷면 목업" loading="lazy"><figcaption>Business card</figcaption></figure>
+    <figure><img src="img/kh-icon.jpg" alt="앱 아이콘과 인스타그램 프로필" loading="lazy"><figcaption>App icon · Profile</figcaption></figure>
+    <figure class="bleed"><img src="img/kh-intro.jpg" alt="앱 소개 이미지 3장" loading="lazy"><figcaption>App store images</figcaption></figure>
+
+    <div class="txt" style="margin-top:clamp(40px,4vw,64px)"><h4>Campaign</h4><p class="k">캠퍼스 홍보 부스용 X배너와 A4 포스터. 멀리서는 퍼플 한 색으로, 가까이서는 네 가지 기능과 앱 다운로드 QR로 읽히게 했습니다.</p></div>
+    <figure class="bleed"><img src="img/kh-booth.jpg" alt="캠퍼스 홍보 부스에 설치된 코행 X배너와 포스터" loading="lazy"><figcaption>Campus booth</figcaption></figure>
+    <div class="duo web">
+      <figure><img src="img/kh-xbanner.jpg" alt="코행 X배너 목업" loading="lazy"><figcaption>X-banner</figcaption></figure>
+      <figure><img src="img/kh-a4.jpg" alt="코행 A4 포스터 목업" loading="lazy"><figcaption>A4 poster</figcaption></figure>
+    </div>
+  </div>
+  <a class="next big" href="#roban">Next: 법무법인 로반<span class="arr" aria-hidden="true"></span></a>
+</div></section>
+
+<!-- ROBAN -->
+<section class="view pad" id="v-roban"><div class="max">
+  <div class="dh">
+    <a class="back" href="#work">← Work</a>
+    <h1 class="big k">법무법인 로반</h1>
+    <p class="sub k">법률의 길을 함께 걷는<br>로펌 브랜드 리뉴얼과 웹사이트</p>
+    <dl class="facts">
+      <div><dt>Client</dt><dd class="k">법무법인 로반 LawBahn</dd></div>
+      <div><dt>Period</dt><dd>2025.09</dd></div>
+      <div><dt>Scope</dt><dd>Brand Renewal · BX · Web</dd></div>
+      <div><dt>Role</dt><dd class="k">로고 · 컬러 · 명함 · 웹사이트 디자인</dd></div>
+    </dl>
+    <p class="dlv"><span>(Deliverables)</span>Logo · Color · Business Card · Website</p>
+  </div>
+  <div class="body">
+    <figure><img src="img/rb-cover.jpg" alt="와인 컬러 배경 위 법무법인 로반 로고" loading="lazy"></figure>
+
+    <div class="txt"><h4>Overview</h4><p class="k">서울과 파주에 사무소를 둔 로펌의 브랜드 리뉴얼입니다. '길을 아는 변호사, 그 길을 함께 걷는 법적 동반자'라는 태도를 로고와 명함에 담았습니다. <a href="https://www.lawbahn.com" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">lawbahn.com ↗</a></p></div>
+
+    <div class="bil-cards">
+      <article class="pc l1"><header><span>Concept</span><b class="k">법률의 길을<br>함께 찾는 안내자</b></header><footer class="k">로반(路伴)은 '길을 함께하는 동반자'라는 뜻입니다. 이름의 뜻을 그대로 브랜드의 태도로 삼았습니다.</footer></article>
+      <article class="pc l2"><header><span>Symbol</span><b class="k">이어지는<br>필기체 LB</b></header><footer class="k">L과 B를 한 획처럼 엮어 길, 흐름, 리본, 연결을 표현했습니다. 서명처럼 따뜻하면서도 전문적입니다.</footer></article>
+      <article class="pc l3"><header><span>Essence</span><b class="k">동행 · 부드러움<br>협력 · 길</b></header><footer class="k">딱딱한 로펌 대신 곁에 있는 법률 동반자. 네 가지 키워드로 형태와 컬러를 정했습니다.</footer></article>
+    </div>
+
+    <div class="txt"><h4>Logo</h4><p class="k">필기체 심볼에 국문, 영문, 한자 '路伴'을 함께 묶었습니다. 세로형과 가로형 두 가지로 씁니다.</p></div>
+    <figure class="bleed"><img src="img/rb-logo-v.jpg" alt="법무법인 로반 세로형 로고" loading="lazy"><figcaption>Signature · Vertical</figcaption></figure>
+    <div class="duo">
+      <figure><img src="img/rb-logo-h.jpg" alt="가로형 로고 컬러" loading="lazy"><figcaption>Horizontal · Color</figcaption></figure>
+      <figure><img src="img/rb-logo-h-w.jpg" alt="가로형 로고 반전" loading="lazy"><figcaption>Horizontal · Reverse</figcaption></figure>
+    </div>
+
+    <div class="txt"><h4>Color</h4><p class="k">따뜻한 동행과 고급스러운 전문성. 깊은 와인을 주색으로, 크림과 옐로를 보조로 썼습니다.</p></div>
+    <div class="khc rbc">
+      <div class="kc main" style="background:#872340;color:#fff"><span>01 · Main</span><p><b>LawBahn Wine</b>HEX #872340</p></div>
+      <div class="kc" style="background:#AF0025;color:#fff"><span>02 · Point</span><p><b>Signal Red</b>HEX #AF0025</p></div>
+      <div class="kc" style="background:#FFE591;color:#3a1020"><span>03 · Accent</span><p><b>Warm Yellow</b>HEX #FFE591</p></div>
+      <div class="kc" style="background:#FFFCEF;color:#3a1020;grid-column:2/4"><span>04 · Background</span><p><b>Paper Cream</b>HEX #FFFCEF</p></div>
+    </div>
+
+    <div class="txt" style="margin-top:clamp(40px,4vw,64px)"><h4>Business Card</h4><p class="k">앞면은 와인 바탕에 영문 이름을 크게, 뒷면은 흰 바탕에 정보를 정리했습니다. 구성원마다 같은 틀로 이어지는 명함 시스템입니다.</p></div>
+    <figure class="bleed"><img src="img/rb-bcard-mock.jpg" alt="법무법인 로반 명함 앞뒤 목업" loading="lazy"><figcaption>Business card</figcaption></figure>
+    <figure><img src="img/rb-series.jpg" alt="구성원별 명함 앞면 시리즈" loading="lazy"><figcaption>Card series</figcaption></figure>
+    <div class="txt" style="margin-top:clamp(40px,4vw,64px)"><h4>Website</h4><p class="k">와인 컬러와 필기체 로고의 톤을 웹사이트까지 이었습니다. 업무분야를 번호 카드로 정리하고, 장기요양 같은 대응센터는 판례를 바로 찾는 법률 포털로 따로 설계했습니다.</p></div>
+    <figure class="bleed"><img src="img/rb-web-main.jpg" alt="법무법인 로반 웹사이트 메인 화면" loading="lazy"><figcaption>Main</figcaption></figure>
+    <div class="duo web">
+      <figure><img src="img/rb-web-svc.jpg" alt="업무분야 8개 카드 화면" loading="lazy"><figcaption>Practice areas</figcaption></figure>
+      <figure><img src="img/rb-web-care.jpg" alt="장기요양대응센터 판례 검색 포털" loading="lazy"><figcaption>Legal center · Long-term care</figcaption></figure>
+      <figure><img src="img/rb-web-form.jpg" alt="상담 신청 화면" loading="lazy"><figcaption>Consultation</figcaption></figure>
+      <figure><img src="img/rb-web-loc.jpg" alt="서울·파주 사무소 오시는 길 화면" loading="lazy"><figcaption>Location</figcaption></figure>
+    </div>
+  </div>
+  <a class="next big" href="#sola">Next: SOLA<span class="arr" aria-hidden="true"></span></a>
+</div></section>
+
+<!-- ABOUT -->
+<section class="view pad" id="v-about"><div class="max ab">
+  <div class="hero px-top ab-top"><div class="top"><span class="py">(About)</span><span class="arr" aria-hidden="true"></span><span class="ploc">Seoul, KR</span><span class="ploc">Est. 2025</span></div></div>
+  <div class="ab-intro">
+    <div class="hero ab-hero"><div class="mid"><h1><span class="ln">Brand &amp;</span><span class="ln">UX/UI</span><span class="ln"><span class="at">@</span>Design</span><span class="ln">Seoul</span></h1>
+      <dl class="ab-stat">
+        <div><dt>Years of practice</dt><dd>07</dd><p class="k">2019년부터 브랜드와 UX 실무</p></div>
+        <div><dt>Disciplines</dt><dd>03</dd><p>Brand · UX/UI · Graphic</p></div>
+        <div><dt>Selected clients</dt><dd>06</dd><p>Samsung Heavy Industries 외</p></div>
+      </dl></div></div>
+    <div class="ab-in ab-tl">
+      <h2 class="ab-lb"><span class="py">(Studio)</span><span class="arr" aria-hidden="true"></span></h2>
+      <p class="ab-st k">비즈니스를 이해하고<br>브랜드와 사용자 경험을 디자인합니다.</p>
+      <div class="ab-2">
+      <p class="k">TBL은 서울을 기반으로 활동하는 독립 디자인 스튜디오입니다. 브랜드 전략과 아이덴티티부터 웹·앱 UX/UI 및 서비스 디자인까지, 비즈니스의 목적과 사용자의 요구를 고려한 디자인 솔루션을 제공합니다.</p>
+      <p>TBL is an independent design studio based in Seoul, specializing in brand identity, UX/UI, and digital experiences.</p>
+    </div>
+    </div>
+  </div>
+  <div class="ab-sec ab-tl">
+    <h2 class="ab-lb"><span class="py">(Services)</span><span class="arr" aria-hidden="true"></span></h2>
+    <div class="ab-2">
+      <div><h3>Brand Design</h3><p>Strategy · Identity · Graphic · Package</p></div>
+      <div><h3>Digital Experience</h3><p>Research · UX/UI · Web &amp; App · System</p></div>
+    </div>
+  </div>
+  <div class="ab-sec ab-tl">
+    <h2 class="ab-lb"><span class="py">(Selected Clients)</span><span class="arr" aria-hidden="true"></span></h2>
+    <ul class="ab-logos" id="abLogos"></ul>
+  </div>
+  <div class="ab-sec ab-tl">
+    <h2 class="ab-lb"><span class="py">(Director)</span><span class="arr" aria-hidden="true"></span></h2>
+    <p class="ab-txt k">브랜드 디자인 실무와 사용자 경험 연구를 기반으로 다양한 산업의 디자인 프로젝트를 수행하고 있습니다.</p>
+    <div class="ab-cv">
+      <div><h3>Professional Experience</h3><ul class="ab-list"><li><span>2025—</span><div class="k">TBL 디자인 스튜디오 대표</div></li><li><span>2023—2025</span><div class="k">서울대학교 인터미디어랩 UX/UI 디자이너</div></li><li><span>2019—2023</span><div class="k">아성HMP(다이소) BX 디자이너</div></li><li><span>2019</span><div class="k">Bread&amp;co. BX 디자이너</div></li></ul></div>
+      <div><h3>Education</h3><ul class="ab-list"><li><span>M.A.</span><div class="k">서울대학교 시각디자인 석사</div></li></ul>
+      <h3 style="margin-top:36px">Teaching</h3><ul class="ab-list"><li><span>Now</span><div class="k">홍익대학교 타이포그래피 출강</div></li></ul></div>
+    </div>
+  </div>
+  <a class="ab-cta hk" href="#contact">Say Hello.<span class="arr" aria-hidden="true"></span></a>
+  <p class="ab-sub k">새 프로젝트, 협업, 강의 문의 모두 편하게 연락 주세요.</p>
+</div></section>
+
+<!-- CONTACT -->
+<section class="view pad" id="v-contact"><div class="max">
+  <div class="dh ct-dh"><div class="hi"><h1 class="big">Let’s make it<br>a little better.</h1><span class="wink big" id="wink" aria-hidden="true">;)</span></div></div>
+  <div class="ct-meta">
+    <p class="sub k">작은 브리프도 괜찮아요.<br>새 프로젝트, 협업, 강의 문의 모두 편하게 연락 주세요.</p>
+    <a class="mail" href="mailto:tbl.design09@gmail.com" style="text-transform:none">tbl.design09@gmail.com<span class="arr" aria-hidden="true"></span></a>
+  </div>
+
+  <section class="pl" id="planner" aria-labelledby="plH">
+    <div class="pl-head">
+      <h2 id="plH">(Project Planner)</h2>
+      <p class="k">몇 가지만 고르면 프로젝트 문의서가 완성돼요.<br>무엇부터 시작할지 몰라도 괜찮아요.</p>
+      <p class="pl-num" aria-hidden="true"><b id="plNum">01</b><span id="plTot">/ 08</span></p>
+    </div>
+    <div class="pl-box">
+      <div class="pl-top"><span id="plStep">1 / 5</span><div class="pl-bar"><i id="plBar"></i></div></div>
+      <div class="pl-body" id="plBody" aria-live="polite"></div>
+      <div class="pl-nav"><button type="button" id="plBack"><i aria-hidden="true"></i>Back</button><button type="button" id="plNext" class="pri"><span id="plNx">Next</span><i aria-hidden="true"></i></button></div>
+    </div>
+  </section>
+</div></section>
+</main>
+
+<footer class="pad"><div class="max"><span>© 2026 TBL Design Studio</span><span>Seoul, KR</span></div></footer>
+
+<div class="cur" id="cur" aria-hidden="true"></div>
+<script>
+{
+const W=[
+ {id:'kohaeng',t:'Kohaeng',c:'코행 · 전북대학교',tg:['Branding'],y:'2026',img:'img/kh-card.jpg',col:'#7650E5',f:1},
+ {id:'sola',t:'SOLA',c:'삼성중공업',tg:['UX/UI'],y:'2025',img:'img/sola-card.jpg',pos:'50% 50%',col:'var(--blue)',f:1},
+ {id:'solab',t:'SOLA Branding',c:'삼성중공업',tg:['Branding','Graphic'],y:'2025',img:'img/sola-cover.jpg',pos:'78% 50%',col:'var(--blue)',f:1},
+ {id:'hmachine',t:'H Machines',c:'H Machines',tg:['Branding','Graphic'],y:'2023',img:'img/hm-card.jpg',col:'var(--sand)',f:1},
+ {id:'roban',t:'Roban',c:'법무법인 로반',tg:['Branding'],y:'2025',img:'img/rb-card.jpg',col:'#872340',f:1},
+ {id:'billiard',t:'둥글게 당구장',c:'관악구청',tg:['Branding','Graphic'],y:'2023',img:'img/bil-card.jpg',col:'#181919',f:1},
+ {id:null,t:'Mindcafe',c:'마인드카페',tg:['Branding'],y:'',col:'var(--sand)'}
+];
+const CL=[['삼성중공업','Samsung Heavy Industries'],['네이버','Naver'],['아모레퍼시픽','Amorepacific'],['관악구청','Gwanak-gu Office'],['법무법인 로반','Roban Law Firm'],['H Machines','H Machines'],['마인드카페','Mindcafe']];
+const $=id=>document.getElementById(id);
+const mark='<svg viewBox="0 0 1120 1120" aria-hidden="true"><rect x="165" y="0" width="793" height="102" fill="#000"/><rect x="1018" y="162" width="102" height="793" fill="#000"/><rect x="163" y="1016" width="794" height="102" fill="rgba(0,0,0,.3)"/><rect x="0" y="162" width="103" height="793" fill="rgba(0,0,0,.3)"/><polygon points="173,875 876,172 948,243 245,946" fill="#000"/></svg>';
+const row=w=>{const tag=w.id?'a':'div';return `<${tag} class="wk${w.id?'':' soon'}" ${w.id?`href="#${w.id}"`:''} style="--c:${w.col}" data-tg="${w.tg.join(',')}">
+ <div class="th">${w.img?`<img src="${w.img}" alt="${w.t}" loading="lazy" style="object-position:${w.pos||'50% 50%'}">`:mark}</div>
+ <div class="tt${/[가-힣]/.test(w.t)?' k':''}">${w.t}<span class="arr" aria-hidden="true"></span></div>
+ <div class="mt"><span class="k">${w.c}</span><span>${w.tg.join(' · ')}</span><span class="yr">${w.y||'—'}</span></div></${tag}>`};
+$('feat').innerHTML=W.map(row).join('');
+
+const F=[['All','All',[1,1,1,1],[-45,45]],['Branding','BX',[1,1,0,0],[-45,-45]],['UX/UI','UX/UI',[0,1,1,0],[45,45]]];
+const mini=(b,d)=>`<svg class="mm" viewBox="-60 -60 1240 1240" aria-hidden="true"><rect x="165" y="0" width="793" height="102" fill="${b[0]?'#fff':'#444'}"/><rect x="1018" y="162" width="102" height="793" fill="${b[1]?'#fff':'#444'}"/><rect x="163" y="1016" width="794" height="102" fill="${b[2]?'#fff':'#444'}"/><rect x="0" y="162" width="103" height="793" fill="${b[3]?'#fff':'#444'}"/><rect x="63" y="509" width="994" height="102" fill="#fff" transform="rotate(${d[0]} 560 560)"/><rect x="63" y="509" width="994" height="102" fill="#fff" transform="rotate(${d[1]} 560 560)"/></svg>`;
+$('filters').innerHTML=F.map((f,i)=>`<button aria-pressed="${i===0}" data-f="${f[0]}"><span class="nm">${f[1]}</span><span class="ct">${f[0]==='All'?W.length:W.filter(w=>w.tg.includes(f[0])).length}</span></button>`).join('');
+$('all').innerHTML=W.map(row).join('');
+const pick=f=>{if(window.setMark)setMark(f);$('filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));
+  $('all').querySelectorAll('.wk').forEach(c=>c.classList.toggle('hide',f!=='All'&&!c.dataset.tg.split(',').includes(f)))};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.f)});
+$('filters').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b&&window.setMark)setMark(b.dataset.f)});
+$('filters').addEventListener('pointerleave',()=>{const b=$('filters').querySelector('[aria-pressed=true]');if(b&&window.setMark)setMark(b.dataset.f)});
+
+
+const V=['home','work','sola','solab','hmachine','billiard','kohaeng','roban','about','contact'];
+const route=()=>{let h=location.hash.slice(1);if(!V.includes(h))h='home';
+  const vw=h==='work'?'home':h;if(vw!=='home'&&window.setMark)setMark('All');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+vw));
+  const sec=['sola','solab','hmachine','billiard','kohaeng','roban'].includes(h)?'work':h;
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===sec));
+  if(h==='work'){requestAnimationFrame(()=>{const g=document.querySelector('#feat');if(g)window.scrollTo(0,g.getBoundingClientRect().top+scrollY-108)})}else window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+/* 홈 분야 선택 + 로고 변형 (헤더 로고와 작은 마크가 같이 바뀜) */
+{const ST={All:[[1,1,1,1],[-45,45],'브랜드와 사용자 경험을 함께 설계합니다.'],Branding:[[1,1,0,0],[-45,-45],'브랜드 전략 · 아이덴티티 · 패키지 · 공간 그래픽'],'UX/UI':[[0,1,1,0],[45,45],'리서치 · 웹·앱 UX/UI · AI 서비스 설계'],Graphic:[[0,0,1,1],[-45,-45],'편집 · 리플렛 · 프로모션 그래픽']};
+ window.setMark=f=>{const [b,d]=ST[f]||ST.All;document.querySelectorAll('.lm').forEach(m=>{m.querySelectorAll('.s').forEach(r=>r.classList.toggle('w',!!b[+r.dataset.k]));m.querySelector('.d1').style.transform=`rotate(${d[0]}deg)`;m.querySelector('.d2').style.transform=`rotate(${d[1]}deg)`})};
+ const cats=$('pxCats'),ko=$('pxKo');let cur='All';
+ cats.querySelectorAll('button').forEach(b=>{const f=b.dataset.f,n=f==='All'?W.length:W.filter(w=>w.tg.includes(f)).length;b.insertAdjacentHTML('beforeend',`<sup>(${String(n).padStart(2,'0')})</sup>`)});
+ const apply=f=>{cur=f;cats.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));
+   $('feat').querySelectorAll('.wk').forEach(c=>c.classList.toggle('hide',f!=='All'&&!c.dataset.tg.split(',').includes(f)));
+   {const n=f==='All'?W.length:W.filter(w=>w.tg.includes(f)).length;$('feat').dataset.n=n>=3?3:n}setMark(f);if(ko)ko.innerHTML='<b>'+{All:'All Works',Branding:'Brand Experience','UX/UI':'UX/UI Design'}[f]+'</b>'+ST[f][2]};
+ cats.addEventListener('click',e=>{const b=e.target.closest('button');if(b)apply(b.dataset.f)});
+ cats.addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b)setMark(b.dataset.f)});
+ cats.addEventListener('pointerleave',()=>setMark(cur));
+ /* 클라이언트 로고: 파일을 img/에 넣고 f에 파일명만 적으면 로고로 바뀜 */
+ {const C=[{n:'삼성중공업',f:'logo-shi.png',h:'#sola'},{n:'한국집합건물관리단협회',f:'logo-kcba.png'},{n:'H Machines',f:'logo-hmachines-k.png',h:'#hmachine'},{n:'법무법인 로반',f:'logo-roban.png',h:'#roban'},{n:'관악구청',f:'logo-gwanak.png',h:'#billiard',t:1},{n:'Teresa AI',f:''},{n:'전북대학교',f:'logo-jbnu.png',h:'#kohaeng'},{n:'Meti',f:''},{n:'링크의원',f:''}];
+  const el=$('abLogos');if(el)el.innerHTML=C.map(c=>{const inner=c.f?`<img src="img/${c.f}" alt="${c.n}" loading="lazy"${c.t?' class="tall"':''}>`:`<span>${c.n}</span>`;return `<li title="${c.n}">${c.h?`<a href="${c.h}" aria-label="${c.n} 작업 보기">${inner}<i aria-hidden="true">↗</i></a>`:inner}</li>`}).join('')}
+ apply('All');
+ /* 프로젝트 플래너: 선택 → 요약 → 메일로 보내기 */
+ {const Q=[
+  {k:'svc',l:'분야',q:'무엇을 만들고 싶으세요?',d:'여러 개 골라도 돼요.',multi:true,o:[['브랜딩 (BX)','전략 · 로고 · 컬러 · 가이드북 한 세트'],['로고 디자인','심볼이나 로고타입만 필요할 때'],['명함 · 스테이셔너리','명함 · 봉투 · 레터헤드 · 서식'],['UX/UI','웹사이트 · 앱 · 서비스 화면 설계'],['편집 · 패키지','브로슈어 · 리플렛 · 제품 패키지'],['공간 · 사인 그래픽','간판 · 매장 안내 · 유니폼 · 굿즈'],['SNS 콘텐츠','피드 디자인 · 카드뉴스 · 계정 운영'],['아직 잘 모르겠어요','상담하며 같이 정해요']]},
+  {k:'kind',l:'유형',q:'어떤 프로젝트인가요?',d:'상황에 따라 작업 범위가 달라져요.',o:[['새로 시작해요','신규 브랜드 · 서비스 런칭'],['기존 걸 새로 바꿔요','리뉴얼 · 리브랜딩'],['있는 브랜드에 더해요','기존 톤에 맞춘 추가 제작'],['정기적으로 필요해요','월 단위 디자인 · 콘텐츠 운영']]},
+  {k:'have',l:'보유 자료',q:'지금 갖고 있는 게 있나요?',d:'해당하는 걸 모두 골라주세요.',multi:true,x:'아직 아무것도 없어요',o:[['브랜드 이름','상호 · 서비스명 확정'],['로고','원본 파일(AI · SVG) 보유'],['컬러 · 서체 규정','브랜드 가이드나 정해진 톤'],['웹사이트 · SNS 계정','운영 중인 채널'],['사진 · 문구 자료','촬영본 · 소개글 · 메뉴 등'],['아직 아무것도 없어요','처음부터 같이 만들어요']]},
+  {k:'ref',l:'방향 · 레퍼런스',q:'원하는 방향이 정해져 있나요?',d:'레퍼런스가 있으면 첫 미팅이 훨씬 빨라져요.',o:[['레퍼런스가 있어요','마지막 단계에서 링크를 남겨주세요'],['방향은 있는데 레퍼런스는 없어요','키워드나 분위기만 알려주세요'],['아직 막연해요','리서치부터 함께 잡아드려요']]},
+  {k:'market',l:'주요 고객',q:'주로 누구에게 보여줄 건가요?',d:'핵심 고객에 따라 톤과 채널이 달라져요. 여러 개 골라도 돼요.',multi:true,x:'아직 정하지 않았어요',o:[['동네 · 지역 손님','매장 · 오프라인 방문 고객'],['온라인 소비자','쇼핑몰 · 앱 · SNS 이용자'],['기업 고객 (B2B)','제안서 · 영업 · 파트너사'],['시민 · 공공 서비스 이용자','기관 · 지자체 · 공공 사업'],['해외 고객','외국인 · 글로벌 시장'],['아직 정하지 않았어요','타깃 설정부터 같이 해요']]},
+  {k:'when',l:'일정',q:'언제까지 필요하세요?',d:'정확하지 않아도 괜찮아요.',o:[['가능한 빨리','2주 안에 시작하고 싶어요'],['1개월 안에','오픈 · 런칭 날짜가 잡혀 있어요'],['1–3개월','차근차근 준비하고 있어요'],['3개월 이후','미리 알아보는 중이에요'],['아직 미정','상담하며 같이 맞춰요']]},
+  {k:'budget',l:'예산',q:'생각하시는 예산이 있나요?',d:'범위에 맞춰 진행 방식을 제안드려요.',o:[['50만 원 미만','',0,50],['50–100만 원','',50,100],['100–300만 원','',100,300],['300–1,000만 원','',300,1000],['아직 미정','']]},
+  {k:'msg',l:'연락처',q:'마지막으로, 간단히 알려주세요.',d:'한두 줄이면 충분해요.',form:true}
+ ];
+ /* 시장 단가 스냅샷 (2026.12 조사, 단위 만 원) */
+ const P={'브랜딩 (BX)':{lo:80,hi:400,sg:'평균 24 (12–100)<br><small>브랜딩·네이밍 컨설팅</small>',km:'평균 83 (17–190)<br><small>브랜드 가이드 · BI 실거래 100–400</small>'},
+  '로고 디자인':{lo:10,hi:90,sg:'평균 10 (5–30)',km:'평균 12 (3–24)<br><small>실거래 10–90</small>'},
+  '명함 · 스테이셔너리':{lo:5,hi:11,sg:'평균 4.9<br><small>명함 디자인</small>',km:'평균 6 (2–11)<br><small>명함 제작</small>'},
+  'UX/UI':{lo:50,hi:250,sg:'평균 50 (10–250)<br><small>웹 디자인</small>',km:'랜딩 20–160<br><small>실거래 기준</small>'},
+  '편집 · 패키지':{sg:'—',km:'—'},'공간 · 사인 그래픽':{sg:'—',km:'—'},'SNS 콘텐츠':{sg:'—',km:'—'}};
+ const won=n=>n>=1000?(n/1000).toLocaleString('ko',{maximumFractionDigits:1})+',000':String(n);
+ function est(){let lo=0,hi=0,miss=[];A.svc.forEach(v=>{const p=P[v];if(p&&p.lo){lo+=p.lo;hi+=p.hi}else if(p)miss.push(v)});return{lo,hi,miss}}
+ function estHTML(){const e=est();const rows=Object.entries(P).map(([k,v])=>`<tr><td>${k}</td><td>${v.sg}</td><td>${v.km}</td></tr>`).join('');
+  const head=e.hi?`<b>${won(e.lo)}–${won(e.hi)}<em>만 원</em></b><span>선택한 분야 기준 시장 예상 단가${e.miss.length?' · '+e.miss.join(', ')+'는 상담 후 산정':''}</span>`:`<b style="font-size:18px">상담 후 산정</b><span>선택한 분야는 시장 평균 데이터가 부족해요</span>`;
+  return `<div class="pl-est k">${head}<button type="button" class="pl-info" aria-expanded="false" aria-controls="plTip">단가 기준</button><div class="pl-tip" id="plTip" hidden><table><thead><tr><th>분야</th><th>숨고</th><th>크몽</th></tr></thead><tbody>${rows}</tbody></table><p>2026.12 숨고·크몽 공개 가격 정보를 직접 조사한 기준이에요. 실시간 값은 아니에요. 최종 견적은 범위와 일정을 듣고 따로 드려요.<br>출처 · <a href="https://soomgo.com/prices/%EB%A1%9C%EA%B3%A0-%EB%94%94%EC%9E%90%EC%9D%B8" target="_blank" rel="noopener">숨고 가격 정보</a> · <a href="https://kmong.com/article/3319" target="_blank" rel="noopener">크몽 2026 외주 단가 가이드</a></p></div></div>`}
+ function bindTip(){const b=body.querySelector('.pl-info');if(b)b.onclick=()=>{const t=$('plTip'),o=t.hidden;t.hidden=!o;b.setAttribute('aria-expanded',o)}}
+ const A={svc:[],have:[],market:[]},body=$('plBody'),nx=$('plNext'),bk=$('plBack');let i=0;
+ const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ function ok(){const q=Q[i];if(!q)return true;if(q.form)return true;return q.multi?A[q.k].length>0:!!A[q.k]}
+ function steps(){const el=$('plSteps');if(!el)return;el.innerHTML=Q.map((q,n)=>`<li class="${n<i?'done':n===i?'now':''}"><button type="button" data-s="${n}" ${n<i?'':'disabled'}>${q.l}<i></i></button></li>`).join('');el.querySelectorAll('button:not([disabled])').forEach(b=>b.onclick=()=>{i=+b.dataset.s;draw()})}
+ function draw(){steps();
+  const done=i>=Q.length;{const n=$('plNum');if(n){n.textContent=done?'Done':String(i+1).padStart(2,'0');n.parentNode.classList.toggle('fin',done);$('plTot').textContent=done?'':'/ '+String(Q.length).padStart(2,'0')}}$('plStep').textContent=done?'완료':(i+1)+' / '+Q.length;$('plBar').style.width=(done?100:(i+1)/Q.length*100)+'%';
+  bk.hidden=i===0;
+  if(done){nx.hidden=true;
+   const e=est(),rows=[['분야',A.svc.join(', ')],['유형',A.kind],['보유 자료',A.have.join(', ')],['방향',A.ref],['주요 고객',A.market.join(', ')],['일정',A.when],['예산',A.budget],['시장 단가',e.hi?won(e.lo)+'–'+won(e.hi)+'만 원 (숨고·크몽 2026.12 기준)':'상담 후 산정'],['이름',A.name||'—'],['연락처',A.contact||'—'],['레퍼런스',A.link||'—'],['내용',A.note||'—']];
+   const txt=rows.map(r=>r[0]+': '+r[1]).join('\n');
+   const href='mailto:tbl.design09@gmail.com?subject='+encodeURIComponent('[프로젝트 문의] '+(A.svc[0]||'')+(A.name?' · '+A.name:''))+'&body='+encodeURIComponent('안녕하세요, TBL 홈페이지 프로젝트 플래너로 문의드립니다.\n\n'+txt);
+   body.innerHTML=`<p class="pl-q k">문의서가 완성됐어요.</p><p class="pl-d k">아래 내용으로 메일을 보내주시면 확인 후 회신드려요.</p>${estHTML()}<dl class="pl-sum k">${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1]||'—')}</dd></div>`).join('')}</dl><div class="pl-acts"><a href="${href}">메일로 보내기<i aria-hidden="true"></i></a><button type="button" id="plCopy">내용 복사</button><button type="button" id="plRe">처음부터</button></div><p class="pl-note k">메일 앱이 열리지 않으면 내용을 복사해 tbl.design09@gmail.com 으로 보내주세요.</p>`;
+   bindTip();$('plCopy').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{e.target.textContent='복사했어요'})};
+   $('plRe').onclick=()=>{for(const k in A)delete A[k];A.svc=[];A.have=[];A.market=[];i=0;draw()};
+   return}
+  nx.hidden=false;const q=Q[i];$('plNx').textContent=i===Q.length-1?'Create Brief':'Next';
+  if(q.form){body.innerHTML=`<p class="pl-q k">${q.q}</p><p class="pl-d k">${q.d}</p><div class="pl-f k"><label for="plName">이름 · 회사</label><input id="plName" autocomplete="organization" value="${esc(A.name||'')}"><label for="plContact">회신받을 연락처</label><input id="plContact" autocomplete="email" value="${esc(A.contact||'')}"><label for="plLink">레퍼런스 링크 (있다면)</label><input id="plLink" inputmode="url" placeholder="인스타그램, 핀터레스트, 웹사이트 등" value="${esc(A.link||'')}"><label for="plNote">프로젝트 내용</label><textarea id="plNote" rows="3" placeholder="예: 동네 카페를 여는데 로고와 메뉴판이 필요해요.">${esc(A.note||'')}</textarea></div>`;
+   ['plName','plContact','plLink','plNote'].forEach(id=>$(id).oninput=e=>{A[{plName:'name',plContact:'contact',plLink:'link',plNote:'note'}[id]]=e.target.value});}
+  else{const e=est(),fit=o=>e.hi&&o[3]!==undefined&&o[2]<e.hi&&o[3]>e.lo;body.innerHTML=`<p class="pl-q k">${q.q}</p><p class="pl-d k">${q.d}</p>${q.k==='budget'?estHTML():''}<div class="pl-opts k${q.multi?' two':''}" role="group" aria-label="${q.q}">${q.o.map((o,n)=>{const on=q.multi?A[q.k].includes(o[0]):A[q.k]===o[0];return `<button type="button" class="pl-o" aria-pressed="${on}" data-v="${esc(o[0])}"><span>${String(n+1).padStart(2,'0')}</span><b class="pl-l">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</b>${q.k==='budget'&&fit(o)?'<em class="tag" style="font-style:normal">시장가 범위</em>':''}</button>`}).join('')}</div>`;bindTip();
+   body.querySelectorAll('.pl-o').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(q.multi){const L=A[q.k],k=L.indexOf(v);if(k<0){if(q.x){if(v===q.x)L.length=0;else{const j=L.indexOf(q.x);if(j>=0)L.splice(j,1)}}L.push(v)}else L.splice(k,1);body.querySelectorAll('.pl-o').forEach(x=>x.setAttribute('aria-pressed',L.includes(x.dataset.v)))}else{A[q.k]=v;body.querySelectorAll('.pl-o').forEach(x=>x.setAttribute('aria-pressed',x===b));setTimeout(()=>{if(Q[i]===q){i++;draw()}},260)}nx.disabled=!ok()});}
+  nx.disabled=!ok()}
+ nx.onclick=()=>{if(ok()){i++;draw()}};bk.onclick=()=>{if(i>0){i--;draw()}};draw()}
+ {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});const scan=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));scan();addEventListener('hashchange',()=>setTimeout(scan,50))}
+ document.addEventListener('click',e=>{const b=e.target.closest('.parts button');if(b){const t=document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+ document.addEventListener('click',e=>{const n=e.target.closest('a.next');if(!n||n.classList.contains('go'))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();n.classList.add('go');setTimeout(()=>{n.classList.remove('go');location.hash=n.getAttribute('href')},560)});
+ {const tl=()=>[...document.querySelectorAll('.ab-tl')];let raf=0;const up=()=>{raf=0;const vh=innerHeight,mid=vh*.55;let act=null;tl().forEach(el=>{const r=el.getBoundingClientRect();if(!r.height)return;const p=Math.min(1,Math.max(0,(mid-r.top)/r.height));el.style.setProperty('--p',p);if(r.top<mid&&r.bottom>mid)act=el});tl().forEach(el=>el.classList.toggle('on',el===act))};
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(up)},{passive:true});addEventListener('resize',up);addEventListener('hashchange',()=>setTimeout(up,60));setTimeout(up,60)}
+ {const el=$('pClk'),tick=()=>{el.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())};tick();setInterval(tick,1000)}
+}
+
+/* 표정: 사용자 행동에 따라 바뀜 */
+{const w=$('wink'),mail=document.querySelector('.mail');let lock=0;
+ const set=f=>{if(w.textContent!==f)w.textContent=f};
+ if(w){
+  addEventListener('pointermove',e=>{if(lock||!document.getElementById('v-contact').classList.contains('on'))return;
+   if(e.target.closest('.mail')){set('XD');return}
+   if(e.target.closest('#wink')){set(':P');return}
+   const r=w.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));
+   set(d<260?':)':d<700?';)':':|')});
+  document.documentElement.addEventListener('pointerleave',()=>{if(!lock)set(':(')});
+  if(mail)mail.addEventListener('click',()=>{mail.classList.add('on');lock=1;set('<3');setTimeout(()=>{lock=0;set(';)')},2200)});
+  const faces=[';)',':)','XD',':P',':O','<3'];let i=0;
+  w.addEventListener('click',()=>{i=(i+1)%faces.length;set(faces[i])});
+ }}
+
+/* 보조 커서: 진짜 커서는 그대로, 누를 수 있는 곳 위에서만 링이 나타남 */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const c=$('cur');let x=-100,y=-100,cx=x,cy=y;
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;c.classList.toggle('on',!!(e.target.closest('a,button,.wk')&&!e.target.closest('#pxCats')))});
+  document.addEventListener('pointerleave',()=>c.classList.remove('on'));
+  (function loop(){cx+=(x-cx)*.25;cy+=(y-cy)*.25;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
+}
+}
+</script>
+</body>
+</html>

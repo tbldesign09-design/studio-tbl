@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOLA UX 프로토타입</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* SOLA Part 01 화면을 실제처럼 움직이는 프로토타입.
+   1280×760 캔버스를 iframe 너비에 맞춰 축소. 자동 재생 + 직접 조작 둘 다 가능. */
+:root{--blue:#2f6bff;--violet:#7a3cff;--ink:#14161c;--mute:#7b8190;--line:#e7e9ef;--soft:#f5f6f9}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#000;overflow:hidden}
+body{font:14px/1.5 "42dot Sans","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.stage{position:relative;width:1280px;height:830px;transform-origin:0 0;background:#000}
+/* 상단 데모 컨트롤 */
+.ctl{position:absolute;left:0;right:0;top:0;height:44px;display:flex;align-items:center;gap:6px;padding:0 14px;background:#0c0d10;color:#cfd3dc;font-size:12px}
+.ctl .lbl{padding:6px 12px;border-radius:99px;background:#fff;color:#000;font-weight:700}
+.ctl .sp{flex:1}
+.ctl .play{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:1px solid #2a2d36;font-weight:600}
+.ctl .play i{width:7px;height:7px;border-radius:50%;background:#3dff7a;animation:bl 1.6s infinite}
+.ctl .play.off i{background:#555;animation:none}
+@keyframes bl{50%{opacity:.3}}
+.hint{color:#6b7080}
+/* 앱 */
+.app{position:absolute;left:24px;right:24px;top:58px;height:640px;border-radius:0 0 16px 16px;display:grid;grid-template-columns:216px 1fr;background:#fff;overflow:hidden}
+.side{background:linear-gradient(180deg,#2f6bff 0%,#3b74ff 60%,#6b5cff 100%);color:#fff;padding:18px 14px;display:flex;flex-direction:column;gap:4px}
+.side .org{font-size:12px;font-weight:700;line-height:1.3;margin:0 6px 14px}
+.side .it{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;font-size:13px;font-weight:600}
+.side .it.new{background:rgba(255,255,255,.18)}
+.side .grp{margin:14px 10px 6px;font-size:10px;opacity:.75}
+.side .h{padding:7px 10px;border-radius:7px;font-size:11.5px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side .h.on{background:rgba(255,255,255,.2);opacity:1;font-weight:700}
+.side .h.add{animation:inh .5s ease}
+@keyframes inh{from{opacity:0;transform:translateX(-8px)}}
+.rail{display:none;background:linear-gradient(180deg,#2f6bff,#6b5cff);color:#fff;flex-direction:column;align-items:center;gap:18px;padding-top:20px;font-size:15px}
+.isadm .app{grid-template-columns:52px 1fr}.isadm .side{display:none}.isadm .rail{display:flex}.isadm .top{display:none}
+.main{position:relative;background:#f7f8fb;overflow:hidden}
+.top{position:absolute;right:22px;top:16px;display:flex;align-items:center;gap:8px;font-size:11px;color:var(--mute)}
+.top b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e6ecff;color:var(--blue);font-size:12px}
+.top span{line-height:1.25}.top span strong{display:block;color:var(--ink);font-size:12px}
+.view{position:absolute;inset:0;transition:opacity .45s ease,transform .45s ease}
+.view.hide{opacity:0;pointer-events:none;transform:translateY(12px)}
+/* 홈 */
+.home{display:flex;flex-direction:column;align-items:center;padding-top:118px}
+.bot{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fb0ff,#2f6bff 70%);display:grid;place-items:center;box-shadow:0 6px 18px rgba(47,107,255,.35)}
+.bot i{width:18px;height:11px;border-radius:4px;background:#fff;display:flex;gap:3px;justify-content:center;align-items:center}
+.bot i::before,.bot i::after{content:"";width:2.5px;height:6px;border-radius:2px;background:var(--blue)}
+.bot.think{animation:th 1s ease-in-out infinite}
+@keyframes th{50%{transform:translateY(-4px)}}
+.hello{margin:10px 0 2px;font-size:15px;font-weight:600}
+.ttl{margin:0;font-size:32px;font-weight:800;letter-spacing:-.03em}
+.ttl em{font-style:normal;color:var(--blue);transition:color .3s}
+.gen .ttl em{color:var(--violet)}
+.tog{position:relative;display:flex;margin:18px 0 18px;padding:3px;border-radius:99px;background:#e3e5ea}
+.tog button{position:relative;z-index:1;padding:7px 17px;font-size:12.5px;font-weight:700;color:#fff;transition:color .3s}
+.tog button[aria-pressed=true]{color:#fff}
+.tog .pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:99px;background:linear-gradient(90deg,#1f55f0,#4d9dff);transition:transform .35s cubic-bezier(.3,.8,.3,1)}
+.tog .pill::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#7a12f5,#2f6bff);opacity:0;transition:opacity .35s}
+.gen .tog .pill{transform:translateX(100%)}
+.gen .tog .pill::after{opacity:1}
+.inp{width:620px;border:1.5px solid var(--blue);border-radius:14px;background:#fff;padding:14px 16px 10px;box-shadow:0 8px 24px rgba(47,107,255,.10);transition:border-color .3s,box-shadow .3s}
+.gen .inp{border-color:var(--violet);box-shadow:0 8px 24px rgba(122,60,255,.12)}
+.inp .tx{min-height:22px;font-size:13.5px;color:var(--ink)}
+.inp .tx:empty::before{content:"선주 코멘트를 붙여넣으세요 (예: Cargo Tank Shall Be Provided...)";color:#a6abb7}
+.inp .tx .cur{display:inline-block;width:1.5px;height:15px;background:var(--ink);vertical-align:-2px;margin-left:1px;animation:bl 1s steps(1) infinite}
+.inp .row{display:flex;align-items:center;gap:8px;margin-top:14px}
+.chip{position:relative;display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:99px;background:#f0f2f6;font-size:11.5px;color:#5a606d;font-weight:600}
+.chip.set{background:#e6ecff;color:var(--blue)}
+.dd{position:absolute;left:0;top:calc(100% + 6px);width:190px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.12);padding:6px;display:none;z-index:5}
+.dd.open{display:block;animation:pop .2s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}}
+.dd button{display:block;width:100%;text-align:left;padding:7px 9px;border-radius:7px;font-size:12px}
+.dd button:hover,.dd button.hl{background:#eef2ff}
+.clip{color:#a6abb7;font-size:14px}
+.send{margin-left:auto;width:28px;height:28px;border-radius:50%;background:#dfe3ec;color:#fff;display:grid;place-items:center;font-size:14px;transition:background .3s,transform .15s}
+.send.ready{background:var(--blue)}
+.gen .send.ready{background:var(--violet)}
+.send:active,.send.press{transform:scale(.88)}
+.cards{display:flex;gap:12px;margin-top:22px}
+.card{width:168px;padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line);text-align:left;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover,.card.hl{transform:translateY(-3px);box-shadow:0 10px 22px rgba(20,30,60,.08);border-color:#cfd8ff}
+.card b{display:block;font-size:13px;margin-bottom:4px}.card span{font-size:11px;color:var(--mute)}
+.card i{font-style:normal;margin-right:5px}
+/* 결과 */
+.res{padding:62px 26px 0 26px;display:flex;flex-direction:column}
+.say{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-bottom:12px}
+.say .bot{width:24px;height:24px;box-shadow:none}.say .bot i{width:13px;height:8px;gap:2px}.say .bot i::before,.say .bot i::after{width:2px;height:4px}
+.dots span{display:inline-block;width:4px;height:4px;margin-left:3px;border-radius:50%;background:var(--mute);animation:dt 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dt{50%{transform:translateY(-3px);opacity:.4}}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:11px}
+.tr{display:grid;grid-template-columns:34px 36px 50px 54px 150px 1fr 1fr;align-items:start;gap:8px;padding:9px 12px;border-top:1px solid #f0f1f5;transition:background .25s}
+.tr.hd{border-top:0;background:#fafbfd;color:var(--mute);font-weight:700;font-size:10.5px}
+.tr.row{opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s,background .25s;cursor:pointer}
+.tr.row.in{opacity:1;transform:none}
+.tr.row:hover{background:#f7f9ff}
+.tr.row.sel{background:#eef2ff}
+.cb{width:14px;height:14px;border:1.5px solid #c3c8d4;border-radius:4px;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.sel .cb{background:var(--blue);border-color:var(--blue)}
+.sel .cb::after{content:"";width:6px;height:3px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.sim{font-weight:800;color:var(--blue)}
+.ver{color:var(--mute)}
+.tr .t{color:#3a3f4b;line-height:1.45}
+.compose{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:640px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(20,30,60,.10);padding:12px 14px;transition:opacity .35s,transform .35s}
+.compose.hide{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+.compose .q{font-size:12.5px;font-weight:600}
+.compose .q small{margin-left:8px;font-weight:600;color:var(--blue);font-size:11px}
+.compose .row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.tk{display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:7px;background:var(--blue);color:#fff;font-size:11.5px;font-weight:700}
+.menu{position:absolute;left:14px;bottom:calc(100% + 8px);width:230px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.14);padding:6px;display:none}
+.menu.open{display:block;animation:pop .2s ease}
+.menu button{display:flex;gap:8px;width:100%;padding:9px 10px;border-radius:8px;font-size:12.5px;color:#4a4f5c;text-align:left}
+.menu button:hover,.menu button.hl{background:#f1f3f8;color:var(--ink)}
+/* 프롬프트 패널 */
+.panel{position:absolute;left:50%;bottom:22px;width:700px;transform:translate(-50%,24px);opacity:0;pointer-events:none;background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(10,20,50,.22);padding:16px 18px;transition:opacity .35s,transform .35s cubic-bezier(.3,.8,.3,1)}
+.panel.open{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.panel .pt{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:7px;background:var(--blue);color:#fff;font-size:12px;font-weight:700}
+.panel .tags{display:flex;gap:14px;align-items:center;margin:12px 0;font-size:11.5px;font-weight:700}
+.panel .tags span{padding:5px 10px;border:1px solid var(--line);border-radius:7px;font-weight:600;margin-left:6px}
+.panel .pr{border-top:1px solid var(--line);padding-top:10px;font-size:11.5px;line-height:1.65;color:#3a3f4b;height:78px;overflow:hidden}
+.panel .row{display:flex;justify-content:flex-end;margin-top:8px}
+.panel .go{width:34px;height:34px;border-radius:9px;background:#2a2d36;color:#fff;display:grid;place-items:center}
+/* 초안 */
+.draft{position:absolute;left:26px;right:26px;top:62px;bottom:22px;display:grid;grid-template-columns:1fr 250px;gap:16px}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;overflow:hidden}
+.dcard h4{margin:0 0 4px;font-size:12px;color:var(--violet)}
+.dcard .src{font-size:11px;color:var(--mute);margin-bottom:12px}
+.dcard p{margin:0 0 8px;font-size:13px;line-height:1.75}
+.ref{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:5px;background:#eef2ff;color:var(--blue);font-size:10px;font-weight:700;vertical-align:1px}
+.dside{display:flex;flex-direction:column;gap:10px}
+.dside .box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:11.5px}
+.dside .box b{display:block;font-size:12px;margin-bottom:6px}
+.acts{display:flex;gap:6px}
+.acts button{flex:1;padding:8px 0;border-radius:8px;background:#f1f3f8;font-size:11.5px;font-weight:700}
+.acts button.pri{background:var(--violet);color:#fff}
+.done{display:flex;align-items:center;gap:6px;color:#16a34a;font-weight:700;font-size:11.5px;opacity:0;transition:opacity .3s}
+.done.on{opacity:1}
+/* 관리자 */
+.adm{display:grid;grid-template-columns:200px 1fr;gap:18px;align-content:start;padding:22px 22px 0 22px;background:#e9eaee}
+.adm h3{grid-column:1/-1;margin:4px 0 0;font-size:18px}
+.cats{display:flex;flex-direction:column;gap:10px}
+.cat{padding:12px 14px;border-radius:12px;background:#f3f4f7;border:1.5px solid #dfe1e7;text-align:left;color:#9aa0ad;transition:all .25s}
+.cat b{display:block;font-size:13.5px;line-height:1.3;margin-bottom:6px}.cat span{font-size:10.5px}
+.cat.on{background:#dfe6fb;border-color:var(--blue);color:var(--ink);box-shadow:0 6px 16px rgba(47,107,255,.15)}
+.adt h4{margin:0 0 10px;font-size:16px}
+.flt{display:flex;gap:8px;margin-bottom:10px}
+.flt span{padding:6px 10px;border:1px solid #cfd2da;border-radius:6px;font-size:11px;background:#f6f7f9}
+.at{background:#f6f7f9;border-radius:10px;overflow:hidden;font-size:11px}
+.at .r{display:grid;grid-template-columns:40px 44px 1fr 80px 1fr;gap:8px;padding:9px 12px;border-top:1px solid #e3e5ea;cursor:pointer;transition:background .2s}
+.at .r.h{border-top:0;font-weight:700;color:#555;cursor:default}
+.at .r:not(.h):hover{background:#eef1f8}
+.at .r.on{background:#dfe6fb}
+.edit{position:absolute;top:0;right:0;bottom:0;width:360px;background:#fff;box-shadow:-12px 0 30px rgba(0,0,0,.08);padding:20px 20px;transform:translateX(100%);transition:transform .45s cubic-bezier(.3,.8,.3,1)}
+.edit.open{transform:none}
+.edit h5{margin:0 0 2px;font-size:16px}.edit small{color:var(--mute);font-size:10.5px}
+.etabs{display:grid;grid-template-columns:1fr 1fr;margin:14px 0 10px;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:11.5px;font-weight:700}
+.etabs span{padding:8px;text-align:center;background:#f4f5f8;color:#8a8f9c}.etabs span.on{background:#fff;color:var(--ink)}
+.f{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:start;margin-bottom:8px;font-size:11px}
+.f div{border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-height:28px;line-height:1.45}
+.f div.big{min-height:58px}
+.f div.flash{animation:fl 1s ease}
+@keyframes fl{0%{background:#eef2ff;border-color:var(--blue)}}
+.save{margin-top:6px;width:100%;padding:9px;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;font-size:12px}
+.win{position:absolute;left:24px;right:24px;top:20px;height:38px;border-radius:16px 16px 0 0;background:#e9ebf0;display:flex;align-items:center;gap:7px;padding:0 16px}
+.win i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.win i:nth-child(2){background:#febc2e}.win i:nth-child(3){background:#28c840}
+.win span{margin:0 auto;padding:4px 60px;border-radius:7px;background:#fff;font-size:11px;color:#8a8f9c;transform:translateX(-30px)}
+.app,.win{box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.chap{position:absolute;left:24px;right:24px;bottom:0;height:110px;display:grid;grid-template-columns:repeat(4,1fr) 56px;gap:12px;align-items:stretch}
+.chap button{position:relative;text-align:left;padding:24px 8px 0 0;color:#8b8f9a;transition:color .3s}
+.chap button span{display:block;font:700 13px/1 "42dot Sans",sans-serif;letter-spacing:.04em;margin-bottom:10px}
+.chap button b{display:block;font-size:22px;letter-spacing:-.03em;margin-bottom:6px}
+.chap button em{font-style:normal;font-size:15px;line-height:1.45}
+.chap button i{position:absolute;left:0;right:0;top:10px;height:3px;border-radius:3px;background:#2a2d35;overflow:hidden}
+.chap button i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);background:#fff}
+.chap button.on{color:#fff}
+.chap button.on em{color:#c9ccd4}
+.chap button:hover{color:#d0d3da}
+.chap .pp{display:grid;place-items:center;padding:0;color:#fff}
+.chap .pp svg{width:22px;height:22px}
+/* 손가락 커서 (자동 재생용) */
+.fake{position:absolute;z-index:50;width:22px;height:22px;margin:-4px 0 0 -4px;pointer-events:none;transition:left .7s cubic-bezier(.4,.1,.2,1),top .7s cubic-bezier(.4,.1,.2,1),opacity .3s;opacity:0}
+.fake.on{opacity:1}
+.fake svg{width:22px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.fake::after{content:"";position:absolute;left:0;top:0;width:18px;height:18px;margin:-5px 0 0 -5px;border-radius:50%;background:rgba(47,107,255,.35);transform:scale(0);opacity:0}
+.fake.tap::after{animation:tap .45s ease}
+@keyframes tap{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="win" aria-hidden="true"><i></i><i></i><i></i><span>SOLA · MOM Advisory</span></div>
+  <div class="app" id="app">
+    <nav class="rail" aria-hidden="true"><span>⇥</span><span>⊕</span><span>▥</span><span>⌕</span></nav>
+    <aside class="side">
+      <div class="org">조선기술영업<br>MOM ADVISORY</div>
+      <button class="it new" id="newChat">＋ 새 채팅</button>
+      <div class="it">▢ 라이브러리</div>
+      <div class="it">⌕ 검색기록</div>
+      <div class="grp">오늘</div>
+      <div id="hist">
+        <div class="h">SN2664 · 도장 사양 재확인</div>
+        <div class="h">SN2300 · 시운전 항목 문의</div>
+        <div class="h">SN2302 · 안전밸브 위치</div>
+      </div>
+      <div class="grp">어제</div>
+      <div class="h">SN2668 · Cargo pump 사양</div>
+      <div class="h">SN2310 · 계류 장비 문의</div>
+      <div class="h">SN2662 · 배관 도면 상이</div>
+    </aside>
+
+    <main class="main" id="main">
+      <div class="top"><b>김</b><span><strong>김삼성</strong>Senior Engineer</span></div>
+
+      <!-- 홈 -->
+      <section class="view home" id="vHome">
+        <div class="bot" id="homeBot"><i></i></div>
+        <p class="hello">안녕하세요! SOLA예요.</p>
+        <h1 class="ttl">필요한 <em id="word">코멘트</em><span id="tail">를 찾아보세요.</span></h1>
+        <div class="tog" role="group" aria-label="모드">
+          <span class="pill"></span>
+          <button id="mSearch" aria-pressed="true">검색하기</button>
+          <button id="mGen" aria-pressed="false">생성하기</button>
+        </div>
+        <div class="inp">
+          <div class="tx" id="tx"></div>
+          <div class="row">
+            <div style="position:relative"><button class="chip" id="chip"><span id="chipTx">호선 선택하기</span> ▾</button>
+              <div class="dd" id="dd">
+                <button data-v="SN2711">SN2711 · LNG 운반선</button>
+                <button data-v="SN2664">SN2664 · 컨테이너선</button>
+                <button data-v="SN2300">SN2300 · FLNG</button>
+              </div></div>
+            <span class="clip">⌇</span>
+            <button class="send" id="send" aria-label="보내기">→</button>
+          </div>
+        </div>
+        <div class="cards">
+          <button class="card" data-q="Each cargo tank shall be provided with a vent mast"><b><i>🔧</i>유지 보수</b><span>용접 및 선박 불량 확인</span></button>
+          <button class="card" data-q="Please confirm recessed bitts for 80mm towing hawser"><b><i>🛡</i>품질 승인</b><span>도면 대비 배관 위치 확인</span></button>
+          <button class="card" data-q="Cargo pump test procedure shall be submitted"><b><i>⚓</i>테스트/운전</b><span>테스트 항목 누락 여부</span></button>
+        </div>
+      </section>
+
+      <!-- 검색 결과 -->
+      <section class="view res hide" id="vRes">
+        <div class="say" id="say"><span class="bot think"><i></i></span><span id="sayTx">과거 답변을 찾고 있어요</span><span class="dots" id="dots"><span></span><span></span><span></span></span></div>
+        <div class="tbl" id="tbl">
+          <div class="tr hd"><span>선택</span><span>Simil</span><span>Ver.</span><span>호선</span><span>Item</span><span>Ship owner comment</span><span>Bidder's reply</span></div>
+        </div>
+        <div class="compose hide" id="compose">
+          <div class="q" id="cq">Cargo Tank Shall Be Provided<small id="cn">선택한 답변 0개</small></div>
+          <div class="row">
+            <button class="tk" id="tk">⚙ Prompt Toolkit</button>
+            <span class="sp" style="flex:1"></span>
+            <span class="send ready" style="width:26px;height:26px">→</span>
+          </div>
+          <div class="menu" id="menu">
+            <button data-p="Repeat style Prompt">↻ Repeat style Prompt</button>
+            <button data-p="Modified style Prompt">✎ Modified style Prompt</button>
+            <button data-p="N Build style Prompt">⧉ N Build style Prompt</button>
+          </div>
+        </div>
+        <div class="panel" id="panel">
+          <span class="pt" id="ptName">✎ Modified style Prompt</span>
+          <div class="tags">선주 코멘트<span>Shipowner comment</span>&nbsp; SHI 답변<span>Shipbuilder reply</span>&nbsp; SHI 답변<span>Question</span></div>
+          <div class="pr">The question is whether the shipowner asks or asks the shipbuilder.<br>Based on the content, please make a proper response from the shipbuilder to the needs of the shipbuilder.<br>According to the relationship between the shipowner comment and the shipbuilder comment, please write down the format of the answer.<br>I don't need an explanation of the principle of generating the answer, just generate the answer.</div>
+          <div class="row"><button class="go" id="go" aria-label="초안 생성">➤</button></div>
+        </div>
+      </section>
+
+      <!-- 초안 -->
+      <section class="view hide" id="vDraft">
+        <div class="draft">
+          <div class="dcard">
+            <h4>✎ Modified style · 답변 초안</h4>
+            <div class="src">선택한 과거 답변 2건을 근거로 작성했어요.</div>
+            <div id="dtx"></div>
+          </div>
+          <div class="dside">
+            <div class="box"><b>근거</b>SN2711 · Sec 3.0.0 · 유사도 89%<br>SN2664 · Sec 3.0.0 · 유사도 86%</div>
+            <div class="box"><b>입력한 코멘트</b>Each cargo tank shall be provided with a vent mast</div>
+            <div class="acts"><button id="redo">다시 생성</button><button class="pri" id="copy">문서로 저장</button></div>
+            <div class="done" id="done">✓ 초안을 저장했어요</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 관리자 -->
+      <section class="view adm hide" id="vAdm">
+        <h3>안녕하세요. 관리자님!</h3>
+        <div class="cats" id="cats">
+          <button class="cat on"><b>MOM<br>데이터 관리</b><span>내부 MOM Advisory 데이터를 관리합니다.</span></button>
+          <button class="cat"><b>Full Spec<br>데이터 관리</b><span>외부 Full Spec 데이터를 관리합니다.</span></button>
+          <button class="cat"><b>권한 관리</b><span>내부 사용자 데이터를 관리합니다.</span></button>
+          <button class="cat"><b>프롬프트 관리</b><span>생성 방식 프롬프트를 관리합니다.</span></button>
+        </div>
+        <div class="adt">
+          <h4 id="admT">MOM 데이터 관리</h4>
+          <div class="flt"><span>2025 9월 1일-30일 ▾</span><span>호선 선택 ▾</span></div>
+          <div class="at" id="at">
+            <div class="r h"><span>Select</span><span>Dis.</span><span>Item</span><span>Date</span><span>Ship owner comment</span></div>
+          </div>
+        </div>
+        <div class="edit" id="edit">
+          <h5>‹ 수정</h5><small>선택하신 내용의 데이터를 수정합니다.</small>
+          <div class="etabs"><span>카테고리 별 수정</span><span class="on">전체 내용 수정</span></div>
+          <div class="f"><span>Proj No.</span><div id="eP">SN2711</div></div>
+          <div class="f"><span>Dis.</span><div>CP</div></div>
+          <div class="f"><span>Item</span><div id="eI">Cargo tanks and Cargo area</div></div>
+          <div class="f"><span>Ship Owner Comment</span><div class="big" id="eC">Each cargo tank shall be provided with a vent mast</div></div>
+          <div class="f"><span>Bidder's reply</span><div class="big" id="eR">Each cargo tank shall be provided with a vent mast, which is connected to cargo tank safety valves at each tank.</div></div>
+          <button class="save" id="save">저장하기</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="chap" id="chap">
+    <button data-c="0"><span>01</span><b>첫 화면</b><em>모드는 입력창 위, 호선은 칩으로</em><i></i></button>
+    <button data-c="1"><span>02</span><b>검색 결과</b><em>익숙한 표에서 유사도와 근거 확인</em><i></i></button>
+    <button data-c="2"><span>03</span><b>초안 생성</b><em>고른 답 그대로 초안의 재료로</em><i></i></button>
+    <button data-c="3"><span>04</span><b>관리자</b><em>영역별 관리, 옆 패널에서 수정</em><i></i></button>
+    <button class="pp" id="play" aria-label="자동 재생 멈춤"><svg viewBox="0 0 24 24"><path id="ppi" d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg></button>
+  </div>
+  <div class="fake" id="fake"><svg viewBox="0 0 24 24"><path d="M5 2l14 8-6 1.6 3.4 6.4-2.6 1.4-3.4-6.4L6 16z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id), stage=$('stage');
+/* 크기: 1280×760 캔버스를 창 너비에 맞춤 */
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/830);stage.style.transform=`scale(${s})`;stage.style.marginLeft=((innerWidth-1280*s)/2)+'px';stage.style.marginTop=((innerHeight-830*s)/2)+'px'}
+addEventListener('resize',fit);fit();
+
+const ROWS=[
+ ['89%','3.0.0','SN2711','Cargo tanks and Cargo area','Each cargo tank shall be provided with a vent mast','Each cargo tank shall be provided with a vent mast, which is connected to safety valves at each tank'],
+ ['86%','3.0.0','SN2664','Cargo tanks and Cargo area','Vent mast shall be provided for each cargo tank','A vent mast is installed on each tank and linked to the tank safety valve'],
+ ['81%','2.4.1','SN2300','Cargo Pump','Cargo pump shall be of deepwell type','Deepwell type cargo pumps are applied to each cargo tank'],
+ ['77%','3.1.0','SN2302','Safety valve','Safety valves shall be located at tank dome','Safety valves are located on the tank dome per class rule'],
+ ['72%','2.0.3','SN2668','See trial','Vent system shall be tested during sea trial','Vent system function test is included in the sea trial agenda'],
+];
+const ADM=[['CP','Cargo tanks and Cargo area','2025.09.01','Each cargo tank shall be provided with a vent mast'],['CP','Cargo tanks and Cargo area','2025.09.01','Vent mast shall be provided for each cargo tank'],['CP','See trial','2025.09.05','Vent system shall be tested during sea trial'],['CP','Cargo Pump','2025.09.10','Cargo pump shall be of deepwell type'],['CP','Cargo tanks and Cargo area','2025.09.12','Please confirm recessed bitts for towing hawser']];
+const DRAFT=[
+ ['Noted. Each cargo tank will be provided with an independent vent mast.','SN2711'],
+ ['The vent mast will be connected to the cargo tank safety valves at each tank, following the arrangement applied in the reference vessel.','SN2711'],
+ ['Detailed arrangement will be submitted with the cargo piping diagram for owner\'s approval.','SN2664'],
+];
+
+/* 상태 */
+let mode='search', ship='', sel=new Set(), auto=true, run=0;
+const S=ms=>new Promise(r=>setTimeout(r,ms));
+function show(v){['vHome','vRes','vDraft','vAdm'].forEach(x=>$(x).classList.toggle('hide',x!==v))}
+function setMode(m){mode=m;$('main').classList.toggle('gen',m==='gen');$('mSearch').setAttribute('aria-pressed',m==='search');$('mGen').setAttribute('aria-pressed',m==='gen');$('word').textContent=m==='gen'?'답변':'코멘트';$('tail').textContent=m==='gen'?'을 만들어보세요.':'를 찾아보세요.';ready()}
+function ready(){$('send').classList.toggle('ready',$('tx').textContent.trim().length>0)}
+function setTx(t,cur){$('tx').innerHTML='';$('tx').append(t);if(cur){const c=document.createElement('span');c.className='cur';$('tx').append(c)}ready()}
+function setShip(v){ship=v;$('chipTx').textContent=v||'호선 선택하기';$('chip').classList.toggle('set',!!v);$('dd').classList.remove('open')}
+function reset(){setMode('search');setTx('');setShip('');sel.clear();$('compose').classList.add('hide');$('panel').classList.remove('open');$('menu').classList.remove('open');$('done').classList.remove('on');[...$('tbl').querySelectorAll('.row')].forEach(r=>r.remove());show('vHome')}
+
+/* 검색 실행 */
+async function search(id){
+  if(!$('tx').textContent.trim())return;
+  show('vRes');$('compose').classList.add('hide');$('panel').classList.remove('open');
+  $('sayTx').textContent=mode==='gen'?'답변 초안을 준비하고 있어요':'과거 답변을 찾고 있어요';$('dots').style.display='';$('say').querySelector('.bot').classList.add('think');
+  [...$('tbl').querySelectorAll('.row')].forEach(r=>r.remove());sel.clear();
+  const h=document.createElement('div');h.className='h on add';h.textContent=(ship||'SN2711')+' · '+$('tx').textContent.trim().slice(0,14);document.querySelectorAll('#hist .h').forEach(x=>x.classList.remove('on'));$('hist').prepend(h);
+  await S(1200);if(id!==run&&auto)return;
+  $('sayTx').textContent='비슷한 과거 답변 '+ROWS.length+'개를 찾았어요.';$('dots').style.display='none';$('say').querySelector('.bot').classList.remove('think');
+  ROWS.forEach((r,i)=>{const d=document.createElement('div');d.className='tr row';d.dataset.i=i;d.innerHTML=`<span class="cb"></span><span class="sim">${r[0]}</span><span class="ver">${r[1]}</span><span>${r[2]}</span><span class="t">${r[3]}</span><span class="t">${r[4]}</span><span class="t">${r[5]}</span>`;$('tbl').append(d);setTimeout(()=>d.classList.add('in'),90*i+40)});
+  await S(ROWS.length*90+300);
+  $('cq').firstChild.textContent=$('tx').textContent.trim().replace(/\b\w/g,c=>c.toUpperCase()).slice(0,48);
+  $('compose').classList.remove('hide');count();
+}
+function toggleRow(i){const r=$('tbl').querySelector(`.row[data-i="${i}"]`);if(!r)return;sel.has(i)?sel.delete(i):sel.add(i);r.classList.toggle('sel',sel.has(i));count()}
+function count(){$('cn').textContent='선택한 답변 '+sel.size+'개'}
+async function draft(){
+  $('panel').classList.remove('open');show('vDraft');$('done').classList.remove('on');
+  const box=$('dtx');box.innerHTML='';
+  for(const [t,ref] of DRAFT){const p=document.createElement('p');box.append(p);for(let i=0;i<=t.length;i+=3){p.textContent=t.slice(0,i);await S(14)}const r=document.createElement('span');r.className='ref';r.textContent=ref;p.append(r);await S(180)}
+}
+function buildAdm(){const at=$('at');at.querySelectorAll('.r:not(.h)').forEach(r=>r.remove());ADM.forEach((a,i)=>{const r=document.createElement('div');r.className='r';r.dataset.i=i;r.innerHTML=`<span class="cb"></span><span>${a[0]}</span><span>${a[1]}</span><span>${a[2]}</span><span>${a[3]}</span>`;at.append(r)});$('edit').classList.remove('open')}
+function openEdit(i){const a=ADM[i];$('at').querySelectorAll('.r').forEach(r=>r.classList.toggle('on',r.dataset.i==i));$('eI').textContent=a[1];$('eC').textContent=a[3];['eI','eC'].forEach(x=>{$(x).classList.remove('flash');void $(x).offsetWidth;$(x).classList.add('flash')});$('edit').classList.add('open')}
+
+/* 직접 조작 */
+let ADMIN=false;
+function setAdmin(v){ADMIN=v;document.body.classList.toggle('isadm',v)}
+const ICON_PAUSE='M7 5h3v14H7zM14 5h3v14h-3z',ICON_PLAY='M8 5l11 7-11 7z';
+function stopAuto(){if(auto){auto=false;run++;$('ppi').setAttribute('d',ICON_PLAY);$('play').setAttribute('aria-label','자동 재생');$('fake').classList.remove('on');bar(-1)}}
+document.addEventListener('pointerdown',e=>{if(e.isTrusted&&!e.target.closest('.chap'))stopAuto()},true);
+document.addEventListener('keydown',e=>{if(e.isTrusted)stopAuto()},true);
+$('mSearch').onclick=()=>setMode('search');$('mGen').onclick=()=>setMode('gen');
+$('chip').onclick=()=>$('dd').classList.toggle('open');
+$('dd').onclick=e=>{const b=e.target.closest('button');if(b)setShip(b.dataset.v)};
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>setTx(c.dataset.q));
+$('tx').setAttribute('contenteditable','plaintext-only');$('tx').oninput=ready;
+$('tx').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();search(run)}};
+$('send').onclick=()=>search(run);
+$('tbl').onclick=e=>{const r=e.target.closest('.row');if(r)toggleRow(+r.dataset.i)};
+$('tk').onclick=()=>$('menu').classList.toggle('open');
+$('menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('ptName').textContent=b.textContent;$('menu').classList.remove('open');$('panel').classList.add('open')};
+$('go').onclick=()=>draft();$('redo').onclick=()=>draft();
+$('copy').onclick=()=>$('done').classList.add('on');
+$('newChat').onclick=()=>{setAdmin(false);reset()};
+$('cats').onclick=e=>{const c=e.target.closest('.cat');if(!c)return;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===c));$('admT').textContent=c.querySelector('b').textContent.replace(/\s+/g,' ');$('edit').classList.remove('open')};
+$('at').onclick=e=>{const r=e.target.closest('.r:not(.h)');if(r)openEdit(+r.dataset.i)};
+$('save').onclick=()=>{$('edit').classList.remove('open');$('at').querySelectorAll('.r').forEach(r=>r.classList.remove('on'))};
+$('play').onclick=()=>{if(auto){stopAuto()}else{startAuto(cur)}};
+$('chap').onclick=e=>{const b=e.target.closest('button[data-c]');if(b)startAuto(+b.dataset.c)};
+
+/* 챕터 진행 표시 */
+const CH=[...document.querySelectorAll('.chap button[data-c]')];let cur=0,barT=0;
+function bar(c,ms){cancelAnimationFrame(barT);CH.forEach((b,i)=>{b.classList.toggle('on',i===c);b.style.setProperty('--w',i<c&&c>=0?'0%':'0%')});if(c<0)return;cur=c;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/ms);CH[c].style.setProperty('--w',(p*100)+'%');if(p<1)barT=requestAnimationFrame(f)};barT=requestAnimationFrame(f)}
+
+/* 자동 재생: 가짜 커서가 실제 화면을 조작 */
+const fake=$('fake');
+function at(el,dx=.5,dy=.5){const sr=stage.getBoundingClientRect(),k=sr.width/1280,r=el.getBoundingClientRect();fake.style.left=((r.left-sr.left)/k+r.width/k*dx)+'px';fake.style.top=((r.top-sr.top)/k+r.height/k*dy)+'px'}
+async function go(el,dx,dy,id){if(id!==run)throw 0;fake.classList.add('on');at(el,dx,dy);await S(780);if(id!==run)throw 0}
+async function tap(el,id,dx,dy){await go(el,dx,dy,id);fake.classList.remove('tap');void fake.offsetWidth;fake.classList.add('tap');await S(160);if(id!==run)throw 0}
+const Q='Each cargo tank shall be provided with a vent mast';
+async function ch1(id){setAdmin(false);reset();fake.style.left='640px';fake.style.top='560px';await S(700);
+  await tap($('mGen'),id);setMode('gen');await S(700);
+  await tap($('mSearch'),id);setMode('search');await S(400);
+  await tap($('chip'),id);$('dd').classList.add('open');await S(450);
+  const o=$('dd').querySelector('button');o.classList.add('hl');await tap(o,id);o.classList.remove('hl');setShip('SN2711');await S(250);
+  await go($('tx'),.1,.5,id);fake.classList.remove('on');
+  for(let i=1;i<=Q.length;i++){if(id!==run)throw 0;setTx(Q.slice(0,i),true);await S(26)}
+  setTx(Q);await S(300);
+  await tap($('send'),id);$('send').classList.add('press');setTimeout(()=>$('send').classList.remove('press'),150)}
+async function ch2(id){setAdmin(false);if(!$('tx').textContent.trim()){reset();setShip('SN2711');setTx(Q)}
+  await search(id);if(id!==run)throw 0;await S(400);
+  for(const i of [0,1]){const r=$('tbl').querySelector(`.row[data-i="${i}"]`);await tap(r,id,.03,.4);toggleRow(i);await S(300)}await S(500)}
+async function ch3(id){setAdmin(false);if(!$('tbl').querySelector('.row')||$('vRes').classList.contains('hide')){reset();setShip('SN2711');setTx(Q);await search(id);toggleRow(0);toggleRow(1)}
+  await tap($('tk'),id);$('menu').classList.add('open');await S(500);
+  const m=$('menu').querySelectorAll('button')[1];m.classList.add('hl');await tap(m,id);m.classList.remove('hl');
+  $('ptName').textContent=m.textContent;$('menu').classList.remove('open');$('panel').classList.add('open');await S(900);
+  await tap($('go'),id);fake.classList.remove('on');await draft();if(id!==run)throw 0;await S(600);
+  await tap($('copy'),id);$('done').classList.add('on');await S(1300)}
+async function ch4(id){setAdmin(true);show('vAdm');buildAdm();fake.style.left='700px';fake.style.top='560px';await S(800);
+  const cs=[...document.querySelectorAll('.cat')];
+  await tap(cs[1],id,.5,.4);cs.forEach(x=>x.classList.toggle('on',x===cs[1]));$('admT').textContent='Full Spec 데이터 관리';await S(800);
+  await tap(cs[0],id,.5,.4);cs.forEach(x=>x.classList.toggle('on',x===cs[0]));$('admT').textContent='MOM 데이터 관리';await S(600);
+  const row=$('at').querySelectorAll('.r:not(.h)')[1];await tap(row,id,.4);openEdit(1);await S(1500);
+  await tap($('eC'),id,.4,.5);$('eC').textContent='Vent mast shall be provided for each cargo tank (rev.)';$('eC').classList.remove('flash');void $('eC').offsetWidth;$('eC').classList.add('flash');await S(1100);
+  await tap($('save'),id);$('edit').classList.remove('open');row.classList.remove('on');await S(1300)}
+const CHS=[[ch1,9500],[ch2,5200],[ch3,9000],[ch4,9500]];
+async function startAuto(c){auto=true;$('ppi').setAttribute('d',ICON_PAUSE);$('play').setAttribute('aria-label','자동 재생 멈춤');const id=++run;
+  try{for(let k=c;;k=(k+1)%4){if(!auto||id!==run)break;bar(k,CHS[k][1]);await CHS[k][0](id);if(id!==run)break}}catch(e){fake.classList.remove('on')}}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){auto=false;$('ppi').setAttribute('d',ICON_PLAY);reset()}
+else setTimeout(()=>startAuto(0),600);
+</script>
+</body>
+</html>
