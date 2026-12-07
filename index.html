@@ -54,12 +54,11 @@ header .max{grid-template-columns:1fr auto}
 .logo{gap:0}.logo:hover{gap:14px}.logo{transition:gap .45s cubic-bezier(.2,.8,.2,1)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:.01em}
 .logo svg{width:22px;height:22px}
-nav{display:flex;gap:28px;font:600 15px/1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+nav{display:flex;align-items:center;gap:28px;font:600 15px/1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
 nav a{color:var(--mute);padding:10px 0;transition:color .2s}
-nav .ig{display:inline-flex;align-items:center;gap:3px;margin-left:clamp(4px,1vw,14px);color:#fff}
-nav .ig b{font-weight:inherit}nav .ig .igs{display:none}
-nav .ig span{font-size:.85em;transition:transform .3s}
-nav .ig:hover span{transform:translate(2px,-2px)}
+nav .ig{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;margin:0 -6px 0 clamp(2px,.8vw,10px);color:#fff;opacity:.85;transition:opacity .25s}
+nav .ig .igi{display:block;width:19px;height:19px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+nav .ig:hover{opacity:1}nav .ig:hover .igi{transform:scale(1.1)}
 nav a:focus{outline:none}nav a:focus-visible{outline:1px solid #555;outline-offset:4px;border-radius:4px}
 nav a:hover,nav a.on{color:var(--ink)}
 
@@ -662,7 +661,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:640px){
-  nav{gap:14px;font-size:14px}nav .ig{margin-left:0}nav .ig .igl{display:none}nav .ig .igs{display:inline}.lw i{display:none}.logo .lm{width:34px;height:34px}.hd-t{display:none}header .max{height:68px;grid-template-columns:auto 1fr}
+  nav{gap:14px;font-size:14px}nav .ig{margin-left:0}.lw i{display:none}.logo .lm{width:34px;height:34px}.hd-t{display:none}header .max{height:68px;grid-template-columns:auto 1fr}
   .hero .mid{flex-direction:column;align-items:flex-start}
   .cards,.pair,.idx{grid-template-columns:minmax(0,1fr)}
   .cv li,.txt{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -676,7 +675,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 
 <header class="pad"><div class="max">
   <a class="logo" href="#home" aria-label="TBL Design Studio 홈"><svg class="lm" viewBox="-60 -60 1240 1240" aria-hidden="true"><rect class="s w" data-k="0" x="165" y="0" width="793" height="102"/><rect class="s w" data-k="1" x="1018" y="162" width="102" height="793"/><rect class="s" data-k="2" x="163" y="1016" width="794" height="102"/><rect class="s" data-k="3" x="0" y="162" width="103" height="793"/><rect class="dg d1" x="63" y="509" width="994" height="102"/><rect class="dg d2" x="63" y="509" width="994" height="102"/></svg><span class="lw">TBL <i>Design Studio</i></span></a>
-  <nav aria-label="주 메뉴"><a href="#work" data-n="work">Work</a><a href="#about" data-n="about">About</a><a href="#contact" data-n="contact">Contact</a><a class="ig" id="igLink" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram (새 창)"><b class="igl">Instagram</b><b class="igs">IG</b><span aria-hidden="true">↗</span></a></nav>
+  <nav aria-label="주 메뉴"><a href="#work" data-n="work">Work</a><a href="#about" data-n="about">About</a><a href="#contact" data-n="contact">Contact</a><a class="ig" id="igLink" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram (새 창)"><img class="igi" src="img/ig.png" alt="" width="19" height="19"></a></nav>
 </div></header>
 
 <main>
