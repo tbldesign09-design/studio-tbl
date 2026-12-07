@@ -564,6 +564,8 @@ a.bridge:hover em .arr,a.bridge:focus-visible em .arr{flex-grow:1}
 @media(max-width:900px){.pl{grid-template-columns:minmax(0,1fr)}}
 .qt{margin:0 0 28px;font-size:clamp(18px,1.6vw,24px);font-weight:600;line-height:1.5;letter-spacing:-.02em;max-width:30em}
 .qt cite{display:block;margin-top:10px;font-size:13px;font-style:normal;font-weight:600;color:var(--mute)}
+.txt p.en{grid-column:2;margin-top:-10px;font:500 clamp(13px,.95vw,14.5px)/1.65 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.005em;color:#6f6f6f}
+.txt p.en b{color:#a8a8a8;font-weight:600}
 .txt b{color:var(--ink)}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);align-items:start}
 .trio img,#v-billiard .pair img{aspect-ratio:4/5;object-fit:cover;width:100%}
@@ -664,6 +666,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
   .hero .mid{flex-direction:column;align-items:flex-start}
   .cards,.pair,.idx{grid-template-columns:minmax(0,1fr)}
   .cv li,.txt{grid-template-columns:minmax(0,1fr);gap:8px}
+  .txt p.en{grid-column:auto;margin-top:6px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -821,13 +824,13 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
   </div>
   <div class="body">
     <h2 class="part"><span>Interaction</span>AI 처리 상태 안내</h2>
-    <div class="txt"><h4>States</h4><p class="k">진행률이나 텍스트 로그 대신, 캐릭터가 지금 무엇을 하는지 짧은 문장으로 알려줍니다. 처리 상태 7종, 예외 상황 4종, 상황별 안내 문구 8종을 만들었습니다. 아래에서 상태를 직접 눌러 보세요.</p></div>
+    <div class="txt"><h4>States</h4><p class="k">진행률이나 텍스트 로그 대신, 캐릭터가 지금 무엇을 하는지 짧은 문장으로 알려줍니다. 처리 상태 7종, 예외 상황 4종, 상황별 안내 문구 8종을 만들었습니다. 아래에서 상태를 직접 눌러 보세요.</p><p class="en" lang="en">Instead of progress bars or text logs, a character tells you in one short line what it’s doing right now. We designed 7 processing states, 4 exception states and 8 contextual messages. Tap a state below to try it.</p></div>
     <iframe class="live" src="sola.html" title="SOLA 상태 인터랙션" loading="lazy"></iframe>
     <figure><img src="img/sola-flow.jpg" alt="AI 상태 흐름" loading="lazy"><figcaption>State flow</figcaption></figure>
     <figure><img src="img/sola-writing.jpg" alt="UX 라이팅 규칙" loading="lazy"><figcaption>UX writing</figcaption></figure>
 
     <h2 class="part"><span>Character</span>캐릭터와 런칭</h2>
-    <div class="txt"><h4>Character</h4><p class="k">상태 안내에 쓴 캐릭터를 SOLA의 얼굴로 키웠습니다. 표정 7가지를 하나의 시스템으로 정리하고, 사내 런칭 무대와 배너까지 같은 톤으로 이었습니다.</p></div>
+    <div class="txt"><h4>Character</h4><p class="k">상태 안내에 쓴 캐릭터를 SOLA의 얼굴로 키웠습니다. 표정 7가지를 하나의 시스템으로 정리하고, 사내 런칭 무대와 배너까지 같은 톤으로 이었습니다.</p><p class="en" lang="en">The character from the status messages grew into the face of SOLA. Seven expressions became one system, carried through to the internal launch stage and banners.</p></div>
     <figure><img src="img/sola-states.jpg" alt="SOLA 캐릭터 상태 7종" loading="lazy"><figcaption>Character system</figcaption></figure>
     <figure><img src="img/sola-hero.jpg" alt="SOLA 런칭 무대" loading="lazy"><figcaption>Launch stage</figcaption></figure>
     <figure><img src="img/sola-cover.jpg" alt="SOLA 배너" loading="lazy"><figcaption>Banner</figcaption></figure>
@@ -851,9 +854,9 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
   <div class="body">
     <figure><img src="img/hm-scanner.jpg" alt="H Machines 3D 바디 스캐너와 스캔된 인체 이미지" loading="lazy"><figcaption>Product · Body 3D scanner</figcaption></figure>
     <figure><img src="img/hm-logo.jpg" alt="H Machines 로고" loading="lazy"></figure>
-    <div class="txt"><h4>Logo</h4><p class="k">H Machines는 3D 인체 스캐닝으로 의료 서비스의 평등을 지향합니다. 장비 크기를 바꿔 여러 분야로 확장할 수 있다는 점을 픽셀 그리드로 표현했습니다.</p></div>
+    <div class="txt"><h4>Logo</h4><p class="k">H Machines는 3D 인체 스캐닝으로 의료 서비스의 평등을 지향합니다. 장비 크기를 바꿔 여러 분야로 확장할 수 있다는 점을 픽셀 그리드로 표현했습니다.</p><p class="en" lang="en">H Machines pursues equal access to healthcare through 3D body scanning. A pixel grid expresses how the device scales across different fields.</p></div>
     <figure><img src="img/hm-system.jpg" alt="6개 의료 분야 로고 확장" loading="lazy"></figure>
-    <div class="txt"><h4>System</h4><p class="k">산부인과, 소아과, 성형외과, 동물병원, 건강센터, 정형외과. 분야마다 픽셀 배열과 색을 달리해 하나의 시스템으로 묶었습니다.</p></div>
+    <div class="txt"><h4>System</h4><p class="k">산부인과, 소아과, 성형외과, 동물병원, 건강센터, 정형외과. 분야마다 픽셀 배열과 색을 달리해 하나의 시스템으로 묶었습니다.</p><p class="en" lang="en">OB-GYN, pediatrics, plastic surgery, veterinary, wellness, orthopedics. Each field gets its own pixel pattern and color, tied together as one system.</p></div>
     <div class="pair">
       <figure><img src="img/hm-stationery.jpg" alt="스테이셔너리" loading="lazy"><figcaption>Stationery</figcaption></figure>
       <figure><img src="img/hm-leaflet.jpg" alt="제품 리플렛" loading="lazy"><figcaption>Leaflet</figcaption></figure>
@@ -877,7 +880,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
   </div>
   <div class="body">
     <figure><img src="img/bil-cover.jpg" alt="둥글게 당구장 로고와 당구장 현장" loading="lazy"></figure>
-    <div class="txt"><h4>Overview</h4><p class="k">관악구 대학동 5060 주민을 위한 동네 당구장 브랜드입니다. 일자리와 동네 커뮤니티를 함께 살리는 게 목표였습니다.</p></div>
+    <div class="txt"><h4>Overview</h4><p class="k">관악구 대학동 5060 주민을 위한 동네 당구장 브랜드입니다. 일자리와 동네 커뮤니티를 함께 살리는 게 목표였습니다.</p><p class="en" lang="en">A neighborhood billiard hall brand for residents in their 50s and 60s in Daehak-dong, Gwanak-gu. The goal was to revive local jobs and community at the same time.</p></div>
     <div class="bil-cards">
       <article class="pc b1"><header><span>Problem</span><b class="k">사라지는<br>동네 사랑방</b></header><footer class="k">은퇴 후 5060 주민이 모여 이야기 나눌 공간과 일자리가 함께 줄고 있었습니다.</footer></article>
       <article class="pc b2"><header><span>Insight</span><b class="k">“하루를<br>나누던 곳”</b></header><footer class="k">주민 인터뷰에서 당구장은 게임보다 사람을 만나는 곳으로 기억되고 있었습니다.</footer></article>
@@ -888,7 +891,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
         <figure class="r"><blockquote>당구만 치러 오는 곳이 아니에요. 아는 사람도 만나고, 처음 보는 사람과도 금방 친해져요.</blockquote><figcaption>50대 · 건설업</figcaption></figure>
       </div>
 
-    <div class="txt"><h4>Identity</h4><p class="k">주민 워크숍의 손그림에서 시작해, 당구공과 웃는 입을 합친 심볼을 만들었습니다.</p></div>
+    <div class="txt"><h4>Identity</h4><p class="k">주민 워크숍의 손그림에서 시작해, 당구공과 웃는 입을 합친 심볼을 만들었습니다.</p><p class="en" lang="en">Starting from residents’ hand drawings in a workshop, we merged a billiard ball and a smile into one symbol.</p></div>
     <div class="lead">
       <figure class="lg"><img src="img/bil-logo.jpg" alt="최종 로고" loading="lazy"><figcaption>Final logo</figcaption></figure>
       <figure class="sk"><img src="img/bil-sketch.jpg" alt="주민이 그린 첫 스케치" loading="lazy"><figcaption class="k">Workshop sketch — 주민이 직접 그린 첫 아이디어</figcaption></figure>
@@ -900,10 +903,10 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
       <div class="cc ty"><span>Typeface<br>Cafe24 Ssurround</span><b class="k">둥글게<br>당구장</b><p>Bold · Regular</p></div>
     </div>
 
-    <div class="txt"><h4>Values</h4><p class="k"><b>나·너·우리 함께 둥글게.</b> 당구로 만나 관계로 이어지는 동네 사랑방을 그렸습니다. 브랜드의 세 가치는 참여, 친근함, 연결입니다.</p></div>
+    <div class="txt"><h4>Values</h4><p class="k"><b>나·너·우리 함께 둥글게.</b> 당구로 만나 관계로 이어지는 동네 사랑방을 그렸습니다. 브랜드의 세 가치는 참여, 친근함, 연결입니다.</p><p class="en" lang="en"><b>Me, you, us — round together.</b> A neighborhood living room where billiards turns into relationships. The three brand values are participation, warmth and connection.</p></div>
     <figure><img src="img/bil-essence.jpg" alt="참여 · 친근함 · 연결" loading="lazy"><figcaption>Brand values — Participation · Friendliness · Connection</figcaption></figure>
 
-    <div class="txt"><h4>Uniform</h4><p class="k">운영진 조끼와 모자. 오래 입어도 편한 메시 원단과 안전 리플렉터를 더했습니다.</p></div>
+    <div class="txt"><h4>Uniform</h4><p class="k">운영진 조끼와 모자. 오래 입어도 편한 메시 원단과 안전 리플렉터를 더했습니다.</p><p class="en" lang="en">Vests and caps for the staff, in breathable mesh for long wear, with safety reflectors.</p></div>
     <div class="look">
       <figure class="lk-man"><img src="img/bil-u-man.jpg" alt="유니폼 착용 모습" loading="lazy"></figure>
       <div class="lk-mid">
@@ -919,21 +922,21 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
       </div>
     </div>
 
-    <div class="txt"><h4>Goods</h4><p class="k">손목밴드, 포토 스트립, 명함까지 같은 톤으로 이어 참여하는 재미를 더했습니다.</p></div>
+    <div class="txt"><h4>Goods</h4><p class="k">손목밴드, 포토 스트립, 명함까지 같은 톤으로 이어 참여하는 재미를 더했습니다.</p><p class="en" lang="en">Wristbands, photo strips and business cards in the same tone make taking part more fun.</p></div>
     <div class="asym">
       <figure class="a1"><img src="img/bil-band.jpg" alt="입장 손목밴드" loading="lazy"><figcaption>Wristband</figcaption></figure>
       <figure class="a2"><img src="img/bil-strip.jpg" alt="포토 스트립" loading="lazy"><figcaption>Photo strip</figcaption></figure>
     </div>
     <figure class="bleed"><img src="img/bil-cards.jpg" alt="운영진 명함" loading="lazy"><figcaption>Business card</figcaption></figure>
 
-    <div class="txt"><h4>Space</h4><p class="k">출입문 사인과 입간판, 배너로 처음 온 주민도 쉽게 들어오게 했습니다.</p></div>
+    <div class="txt"><h4>Space</h4><p class="k">출입문 사인과 입간판, 배너로 처음 온 주민도 쉽게 들어오게 했습니다.</p><p class="en" lang="en">Door signs, A-frame boards and banners help first-time residents walk right in.</p></div>
     <figure class="bleed"><img src="img/bil-door2.jpg" alt="출입문 사인" loading="lazy"><figcaption>Entrance</figcaption></figure>
     <div class="asym rev">
       <figure class="a1"><img src="img/bil-signs.jpg" alt="입간판과 X배너" loading="lazy"><figcaption>Signage</figcaption></figure>
       <div class="a2 note k"><b>윗마을협의회 × 둥글게 당구장</b>지역 주민이 함께하는 당구 커뮤니티 프로그램. 5천원의 행복 패스, 멘토-멘티 당구 메이트, 당구 컨테스트까지 현장 안내물을 한 시스템으로 만들었습니다.</div>
     </div>
 
-    <div class="txt"><h4>SNS</h4><p class="k">회원 이야기와 프로그램 소식으로 온라인을 실제 방문으로 이었습니다.</p></div>
+    <div class="txt"><h4>SNS</h4><p class="k">회원 이야기와 프로그램 소식으로 온라인을 실제 방문으로 이었습니다.</p><p class="en" lang="en">Member stories and program news turn online attention into real visits.</p></div>
     <figure><img src="img/bil-sns.jpg" alt="인스타그램 콘텐츠" loading="lazy"><figcaption>Instagram</figcaption></figure>
   </div>
   <a class="next big" href="#kohaeng">Next: 코행<span class="arr" aria-hidden="true"></span></a>
@@ -956,18 +959,18 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
   <div class="body">
     <figure><img src="img/kh-cover.jpg" alt="코행 브랜드 아이덴티티 가이드라인 표지" loading="lazy"></figure>
 
-    <div class="txt"><h4>Overview</h4><p class="k">유학생과 한국 학생이 같은 학교 안에서 묻고, 만나고, 친구가 되는 캠퍼스 커뮤니티입니다. 전북대학교에서 시작한 서비스의 전략부터 이름, 아이덴티티, 가이드라인까지 만들었습니다.</p></div>
+    <div class="txt"><h4>Overview</h4><p class="k">유학생과 한국 학생이 같은 학교 안에서 묻고, 만나고, 친구가 되는 캠퍼스 커뮤니티입니다. 전북대학교에서 시작한 서비스의 전략부터 이름, 아이덴티티, 가이드라인까지 만들었습니다.</p><p class="en" lang="en">A campus community where international and Korean students at the same school ask, meet and become friends. Starting at Jeonbuk National University, we built the strategy, name, identity and guidelines.</p></div>
 
-    <div class="txt"><h4>Strategy</h4><p class="k">리서치에서 나온 한 문장이 방향이 됐습니다. 막히는 건 정보이고, 없는 건 물어볼 사람이었습니다.</p></div>
+    <div class="txt"><h4>Strategy</h4><p class="k">리서치에서 나온 한 문장이 방향이 됐습니다. 막히는 건 정보이고, 없는 건 물어볼 사람이었습니다.</p><p class="en" lang="en">One line from the research set the direction: what blocks them is information, and what’s missing is someone to ask.</p></div>
     <div class="bil-cards">
       <article class="pc k1"><header><span>Market</span><b>307,464명</b></header><footer class="k">2026년 국내 외국인 유학생 수. 3년 사이 1.7배로 늘었고, 열에 아홉은 아시아 출신입니다.</footer></article>
       <article class="pc k2"><header><span>Problem</span><b>72%</b></header><footer class="k">설문 응답 유학생 중 한국에서 친구를 만들기 어렵다고 답한 비율. 문제가 생겨도 물어볼 사람이 없었습니다.</footer></article>
       <article class="pc k3"><header><span>Position</span><b class="k">같은 학교 ×<br>막힌 순간</b></header><footer class="k">검색 대신 먼저 겪어본 선배, 낯선 사람 대신 같은 학교. 질문 하나가 만남이 되고 친구가 되는 자리입니다.</footer></article>
     </div>
 
-    <div class="txt"><h4>Naming</h4><p class="k"><b>코리아 + 행복.</b> 한국 생활을 행복하게, 그리고 '서울행'처럼 한국으로 오는 길(行)을 함께 담았습니다. 슬로건은 "한국 생활을 더 행복하게"입니다.</p></div>
+    <div class="txt"><h4>Naming</h4><p class="k"><b>코리아 + 행복.</b> 한국 생활을 행복하게, 그리고 '서울행'처럼 한국으로 오는 길(行)을 함께 담았습니다. 슬로건은 "한국 생활을 더 행복하게"입니다.</p><p class="en" lang="en"><b>Korea + Haengbok (happiness).</b> Happier life in Korea, and also “haeng (行)”, the road to Korea, as in “bound for Seoul.” The slogan: “Make life in Korea happier.”</p></div>
 
-    <div class="txt"><h4>Identity</h4><p class="k">심볼은 한글 'ㅎ'을 쌓아 만들었습니다. 서로 다른 조각이 겹치는 자리만 핑크로 칠해, 사람이 만나는 순간을 표현했습니다.</p></div>
+    <div class="txt"><h4>Identity</h4><p class="k">심볼은 한글 'ㅎ'을 쌓아 만들었습니다. 서로 다른 조각이 겹치는 자리만 핑크로 칠해, 사람이 만나는 순간을 표현했습니다.</p><p class="en" lang="en">The symbol stacks the Korean letter ‘ㅎ’. Only where different pieces overlap is painted pink — the moment people meet.</p></div>
     <figure class="bleed"><img src="img/kh-symbol.jpg" alt="ㅎ을 쌓아 만든 코행 심볼과 워드마크" loading="lazy"><figcaption>Signature</figcaption></figure>
     <div class="khc">
       <div class="kc main"><span>01 · Main</span><img src="img/kh-sym.png" alt="" aria-hidden="true"><p><b>Koheng Purple</b>HEX #7650E5</p></div>
@@ -983,14 +986,14 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
     </div>
     <figure><img src="img/kh-var.jpg" alt="가로형, 세로형, 심볼형 등 시그니처 베리에이션" loading="lazy"><figcaption>Variations</figcaption></figure>
 
-    <div class="txt"><h4>BX</h4><p class="k">심볼 조각을 그래픽 모티브로 풀어 SNS, 명함, 앱까지 하나의 톤으로 이었습니다.</p></div>
+    <div class="txt"><h4>BX</h4><p class="k">심볼 조각을 그래픽 모티브로 풀어 SNS, 명함, 앱까지 하나의 톤으로 이었습니다.</p><p class="en" lang="en">Pieces of the symbol became a graphic motif, linking SNS, business cards and the app in one tone.</p></div>
     <figure class="bleed"><img src="img/kh-motif.jpg" alt="심볼 조각으로 만든 그래픽 모티브" loading="lazy"><figcaption>Graphic motif</figcaption></figure>
     <figure><img src="img/kh-cards.jpg" alt="카드뉴스 4종 템플릿" loading="lazy"><figcaption>Card news</figcaption></figure>
     <figure class="bleed"><img src="img/kh-bcard-mock.jpg" alt="코행 명함 앞면과 뒷면 목업" loading="lazy"><figcaption>Business card</figcaption></figure>
     <figure><img src="img/kh-icon.jpg" alt="앱 아이콘과 인스타그램 프로필" loading="lazy"><figcaption>App icon · Profile</figcaption></figure>
     <figure class="bleed"><img src="img/kh-intro.jpg" alt="앱 소개 이미지 3장" loading="lazy"><figcaption>App store images</figcaption></figure>
 
-    <div class="txt" style="margin-top:clamp(40px,4vw,64px)"><h4>Campaign</h4><p class="k">캠퍼스 홍보 부스용 X배너와 A4 포스터. 멀리서는 퍼플 한 색으로, 가까이서는 네 가지 기능과 앱 다운로드 QR로 읽히게 했습니다.</p></div>
+    <div class="txt" style="margin-top:clamp(40px,4vw,64px)"><h4>Campaign</h4><p class="k">캠퍼스 홍보 부스용 X배너와 A4 포스터. 멀리서는 퍼플 한 색으로, 가까이서는 네 가지 기능과 앱 다운로드 QR로 읽히게 했습니다.</p><p class="en" lang="en">An X-banner and A4 poster for the campus booth. From afar it reads as a single purple; up close, as four features and an app download QR.</p></div>
     <figure class="bleed"><img src="img/kh-booth.jpg" alt="캠퍼스 홍보 부스에 설치된 코행 X배너와 포스터" loading="lazy"><figcaption>Campus booth</figcaption></figure>
     <div class="duo web">
       <figure><img src="img/kh-xbanner.jpg" alt="코행 X배너 목업" loading="lazy"><figcaption>X-banner</figcaption></figure>
@@ -1017,7 +1020,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
   <div class="body">
     <figure><img src="img/rb-cover.jpg" alt="와인 컬러 배경 위 법무법인 로반 로고" loading="lazy"></figure>
 
-    <div class="txt"><h4>Overview</h4><p class="k">서울과 파주에 사무소를 둔 로펌의 브랜드 리뉴얼입니다. '길을 아는 변호사, 그 길을 함께 걷는 법적 동반자'라는 태도를 로고와 명함에 담았습니다. <a href="https://www.lawbahn.com" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">lawbahn.com ↗</a></p></div>
+    <div class="txt"><h4>Overview</h4><p class="k">서울과 파주에 사무소를 둔 로펌의 브랜드 리뉴얼입니다. '길을 아는 변호사, 그 길을 함께 걷는 법적 동반자'라는 태도를 로고와 명함에 담았습니다. <a href="https://www.lawbahn.com" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">lawbahn.com ↗</a></p><p class="en" lang="en">A brand renewal for a law firm with offices in Seoul and Paju. The logo and cards carry its stance: lawyers who know the way, and legal partners who walk it with you.</p></div>
 
     <div class="bil-cards">
       <article class="pc l1"><header><span>Concept</span><b class="k">법률의 길을<br>함께 찾는 안내자</b></header><footer class="k">로반(路伴)은 '길을 함께하는 동반자'라는 뜻입니다. 이름의 뜻을 그대로 브랜드의 태도로 삼았습니다.</footer></article>
@@ -1025,14 +1028,14 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
       <article class="pc l3"><header><span>Essence</span><b class="k">동행 · 부드러움<br>협력 · 길</b></header><footer class="k">딱딱한 로펌 대신 곁에 있는 법률 동반자. 네 가지 키워드로 형태와 컬러를 정했습니다.</footer></article>
     </div>
 
-    <div class="txt"><h4>Logo</h4><p class="k">필기체 심볼에 국문, 영문, 한자 '路伴'을 함께 묶었습니다. 세로형과 가로형 두 가지로 씁니다.</p></div>
+    <div class="txt"><h4>Logo</h4><p class="k">필기체 심볼에 국문, 영문, 한자 '路伴'을 함께 묶었습니다. 세로형과 가로형 두 가지로 씁니다.</p><p class="en" lang="en">A script symbol paired with Korean, English and the Hanja ‘路伴’ (companion on the road). Used in vertical and horizontal versions.</p></div>
     <figure class="bleed"><img src="img/rb-logo-v.jpg" alt="법무법인 로반 세로형 로고" loading="lazy"><figcaption>Signature · Vertical</figcaption></figure>
     <div class="duo">
       <figure><img src="img/rb-logo-h.jpg" alt="가로형 로고 컬러" loading="lazy"><figcaption>Horizontal · Color</figcaption></figure>
       <figure><img src="img/rb-logo-h-w.jpg" alt="가로형 로고 반전" loading="lazy"><figcaption>Horizontal · Reverse</figcaption></figure>
     </div>
 
-    <div class="txt"><h4>Color</h4><p class="k">따뜻한 동행과 고급스러운 전문성. 깊은 와인을 주색으로, 크림과 옐로를 보조로 썼습니다.</p></div>
+    <div class="txt"><h4>Color</h4><p class="k">따뜻한 동행과 고급스러운 전문성. 깊은 와인을 주색으로, 크림과 옐로를 보조로 썼습니다.</p><p class="en" lang="en">Warm companionship and refined expertise. Deep wine as the main color, with cream and yellow in support.</p></div>
     <div class="khc rbc">
       <div class="kc main" style="background:#872340;color:#fff"><span>01 · Main</span><p><b>LawBahn Wine</b>HEX #872340</p></div>
       <div class="kc" style="background:#AF0025;color:#fff"><span>02 · Point</span><p><b>Signal Red</b>HEX #AF0025</p></div>
@@ -1040,10 +1043,10 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
       <div class="kc" style="background:#FFFCEF;color:#3a1020;grid-column:2/4"><span>04 · Background</span><p><b>Paper Cream</b>HEX #FFFCEF</p></div>
     </div>
 
-    <div class="txt" style="margin-top:clamp(40px,4vw,64px)"><h4>Business Card</h4><p class="k">앞면은 와인 바탕에 영문 이름을 크게, 뒷면은 흰 바탕에 정보를 정리했습니다. 구성원마다 같은 틀로 이어지는 명함 시스템입니다.</p></div>
+    <div class="txt" style="margin-top:clamp(40px,4vw,64px)"><h4>Business Card</h4><p class="k">앞면은 와인 바탕에 영문 이름을 크게, 뒷면은 흰 바탕에 정보를 정리했습니다. 구성원마다 같은 틀로 이어지는 명함 시스템입니다.</p><p class="en" lang="en">The front sets the English name large on wine; the back organizes details on white. One template that carries across every member.</p></div>
     <figure class="bleed"><img src="img/rb-bcard-mock.jpg" alt="법무법인 로반 명함 앞뒤 목업" loading="lazy"><figcaption>Business card</figcaption></figure>
     <figure><img src="img/rb-series.jpg" alt="구성원별 명함 앞면 시리즈" loading="lazy"><figcaption>Card series</figcaption></figure>
-    <div class="txt" style="margin-top:clamp(40px,4vw,64px)"><h4>Website</h4><p class="k">와인 컬러와 필기체 로고의 톤을 웹사이트까지 이었습니다. 업무분야를 번호 카드로 정리하고, 장기요양 같은 대응센터는 판례를 바로 찾는 법률 포털로 따로 설계했습니다.</p></div>
+    <div class="txt" style="margin-top:clamp(40px,4vw,64px)"><h4>Website</h4><p class="k">와인 컬러와 필기체 로고의 톤을 웹사이트까지 이었습니다. 업무분야를 번호 카드로 정리하고, 장기요양 같은 대응센터는 판례를 바로 찾는 법률 포털로 따로 설계했습니다.</p><p class="en" lang="en">The wine color and script logo carry through to the website. Practice areas are organized as numbered cards, and response centers like long-term care got their own legal portal for finding case law fast.</p></div>
     <figure class="bleed"><img src="img/rb-web-main.jpg" alt="법무법인 로반 웹사이트 메인 화면" loading="lazy"><figcaption>Main</figcaption></figure>
     <div class="duo web">
       <figure><img src="img/rb-web-svc.jpg" alt="업무분야 8개 카드 화면" loading="lazy"><figcaption>Practice areas</figcaption></figure>
