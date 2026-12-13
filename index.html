@@ -668,6 +668,53 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
   .txt p.en{grid-column:auto;margin-top:6px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* SOLA Branding — 레퍼런스형: 인터랙티브 런칭 무대 → 짧은 문장 → 이미지 리듬 */
+.sbh-dh{padding-bottom:clamp(24px,3vw,40px)}
+.sbh{margin:0}
+.sbh-in{position:relative;aspect-ratio:1600/629;overflow:hidden;border-radius:20px;background:#000}
+.sbh-stage{position:relative;width:100%;aspect-ratio:1600/629;container-type:inline-size}
+.sbh-in>*{will-change:transform}
+.sbh-bg{position:absolute;inset:0;width:100%;height:100%;transform:scale(var(--z,1.08));transform-origin:58% 40%;transition:transform .2s linear}
+.sbh-layer{position:absolute;inset:0;transform:scale(var(--z,1.08));transform-origin:58% 40%;transition:transform .2s linear}
+.sbh-orb{position:absolute;left:64.906%;top:28.70%;width:13.5%;aspect-ratio:1;border-radius:50%;overflow:hidden;filter:hue-rotate(var(--hr,0deg)) saturate(var(--sat,1));transition:filter .6s ease}
+.sbh-orb img{position:absolute;width:740.74%;max-width:none;left:-480.79%;top:-83.56%}
+.sbh-halo{position:absolute;left:57.8%;top:10.6%;width:27.7%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--gc,#2f6bff) 30%,transparent 68%);mix-blend-mode:color;opacity:var(--ho,0);transition:opacity .6s,background .6s;pointer-events:none}
+.sbh-face{position:absolute;left:67.75%;top:39.27%;width:7.875%;height:11.92%;border-radius:.9cqi;background:#fff}
+.sbh-face i{position:absolute;top:20%;width:12.7%;height:60%;border-radius:1cqi;background:var(--ec,#1b4be0);transition:background .5s,height .3s,top .3s,width .3s,left .3s}
+.sbh-face i:first-child{left:28.6%}.sbh-face i:last-child{left:59.5%}
+.sbh[data-s=error] .sbh-face i:first-child{left:22%;width:56%;top:43%;height:14%}
+.sbh[data-s=error] .sbh-face i:last-child{opacity:0}
+.sbh[data-s=processing] .sbh-face i{animation:sbBlink 1.6s infinite}
+@keyframes sbBlink{0%,82%,100%{transform:scaleY(1)}88%{transform:scaleY(.15)}}
+.sbh-msg{position:absolute;left:14.375%;top:52.6%;margin:0;font:500 2.02cqi/1.2 "Pretendard","42dot Sans",sans-serif;letter-spacing:-.01em;color:#fff;white-space:nowrap;transition:opacity .35s,transform .35s}
+.sbh-msg.out{opacity:0;transform:translateY(.4cqi)}
+.sbh-cap{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;font:600 12px/1 "Hanken Grotesk",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--mute)}
+.sbh-states{display:flex;flex-wrap:wrap;gap:6px}
+.sbh-states button{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:99px;background:#141414;color:#8a8a8a;font:600 12px/1 "Hanken Grotesk",sans-serif;letter-spacing:0;text-transform:none;transition:background .25s,color .25s}
+.sbh-states button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.sbh-states button:hover{color:#fff}
+.sbh-states button[aria-pressed=true]{background:#fff;color:#000}
+.sb .st{max-width:620px;margin:clamp(96px,10vw,168px) auto clamp(48px,5vw,80px);text-align:center}
+.sb .st h3{margin:0 0 18px;font:700 clamp(24px,2.4vw,36px)/1.15 "Hanken Grotesk",sans-serif;letter-spacing:-.03em}
+.sb .st p{margin:0 auto;font-size:clamp(14px,1.05vw,16px);line-height:1.75;color:#b4b4b4}
+.sb .st p.en{margin-top:12px;font:500 clamp(13px,.95vw,14.5px)/1.65 "Hanken Grotesk",sans-serif;color:#6f6f6f}
+.sb .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);margin-top:clamp(10px,1.2vw,18px)}
+.sb .pair img,.sb .full img{display:block;width:100%;border-radius:20px}
+.sb .full{margin:clamp(10px,1.2vw,18px) 0 0}
+.sb .pair figcaption{margin-top:10px}
+.sb .live{margin-top:0;border-radius:20px}
+.sb .ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(96px,10vw,160px);padding-top:28px;border-top:1px solid #222}
+.sb .ov h4{margin:0 0 14px;font:700 13px/1.2 "Hanken Grotesk",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.sb .ov h4.k{font-family:var(--f)}
+.sb .ov p{margin:0;font-size:14px;line-height:1.75;color:#a8a8a8}
+.sb .ov p[lang=en]{font-family:"Hanken Grotesk",sans-serif;font-weight:500}
+.sb .ov dl{margin:0;display:grid;gap:14px}
+.sb .ov dt{font:700 11px/1 "Hanken Grotesk",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#666;margin-bottom:6px}
+.sb .ov dd{margin:0;font-size:14px;color:#ddd}
+@media(max-width:900px){.sb .ov{grid-template-columns:minmax(0,1fr)}.sbh-cap{flex-direction:column;align-items:flex-start}}
+@media(max-width:600px){.sb .pair{grid-template-columns:minmax(0,1fr)}.sbh-in{border-radius:12px;aspect-ratio:16/9}.sbh-stage{width:143%;margin-left:-14.5%}}
+@media(prefers-reduced-motion:reduce){.sbh-bg,.sbh-layer{transition:none}.sbh[data-s=processing] .sbh-face i{animation:none}}
 </style>
 </head>
 <body>
@@ -805,7 +852,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 </div></section>
 
 <section class="view pad" id="v-solab"><div class="max">
-  <div class="dh">
+  <div class="dh sbh-dh">
     <a class="back" href="#work">← Work</a>
     <div class="dh-row"><h1 class="big k">SOLA</h1>
       <nav class="ptabs" aria-label="SOLA 파트">
@@ -814,25 +861,69 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
     </nav>
     </div>
     <p class="sub k">기다림을 안내하는 AI 캐릭터.<br>인터랙션과 브랜딩.</p>
-    <dl class="facts">
-      <div><dt>Client</dt><dd class="k">삼성중공업</dd></div>
-      <div><dt>Period</dt><dd>2025.07—08</dd></div>
-      <div><dt>Scope</dt><dd>Interaction · Branding</dd></div>
-      <div><dt>Role</dt><dd class="k">상태 인터랙션 · UX 라이팅 · 캐릭터 · 런칭</dd></div>
-    </dl>
   </div>
-  <div class="body">
-    <h2 class="part"><span>Interaction</span>AI 처리 상태 안내</h2>
-    <div class="txt"><h4>States</h4><p class="k">진행률이나 텍스트 로그 대신, 캐릭터가 지금 무엇을 하는지 짧은 문장으로 알려줍니다. 처리 상태 7종, 예외 상황 4종, 상황별 안내 문구 8종을 만들었습니다. 아래에서 상태를 직접 눌러 보세요.</p><p class="en" lang="en">Instead of progress bars or text logs, a character tells you in one short line what it’s doing right now. We designed 7 processing states, 4 exception states and 8 contextual messages. Tap a state below to try it.</p></div>
-    <iframe class="live" src="sola.html" title="SOLA 상태 인터랙션" loading="lazy"></iframe>
-    <figure><img src="img/sola-flow.jpg" alt="AI 상태 흐름" loading="lazy"><figcaption>State flow</figcaption></figure>
-    <figure><img src="img/sola-writing.jpg" alt="UX 라이팅 규칙" loading="lazy"><figcaption>UX writing</figcaption></figure>
 
-    <h2 class="part"><span>Character</span>캐릭터와 런칭</h2>
-    <div class="txt"><h4>Character</h4><p class="k">상태 안내에 쓴 캐릭터를 SOLA의 얼굴로 키웠습니다. 표정 7가지를 하나의 시스템으로 정리하고, 사내 런칭 무대와 배너까지 같은 톤으로 이었습니다.</p><p class="en" lang="en">The character from the status messages grew into the face of SOLA. Seven expressions became one system, carried through to the internal launch stage and banners.</p></div>
-    <figure><img src="img/sola-states.jpg" alt="SOLA 캐릭터 상태 7종" loading="lazy"><figcaption>Character system</figcaption></figure>
-    <figure><img src="img/sola-hero.jpg" alt="SOLA 런칭 무대" loading="lazy"><figcaption>Launch stage</figcaption></figure>
-    <figure><img src="img/sola-cover.jpg" alt="SOLA 배너" loading="lazy"><figcaption>Banner</figcaption></figure>
+  <figure class="sbh" id="sbHero" aria-label="SOLA 런칭 무대. 화면 속 캐릭터와 문장이 상태에 따라 바뀝니다.">
+    <div class="sbh-in"><div class="sbh-stage">
+      <img class="sbh-bg" src="img/sola-stage.jpg" alt="">
+      <div class="sbh-halo" aria-hidden="true"></div>
+      <div class="sbh-orb" aria-hidden="true"><img src="img/sola-stage.jpg" alt=""></div>
+      <div class="sbh-face" aria-hidden="true"><i></i><i></i></div>
+      <p class="sbh-msg k" aria-live="polite">지금 무엇을 하는지 쉽게 안내해드릴게요.</p>
+    </div></div>
+    <figcaption class="sbh-cap">
+      <span>Launch stage</span>
+      <span class="sbh-states" role="group" aria-label="상태 바꿔 보기"></span>
+    </figcaption>
+  </figure>
+
+  <div class="body sb">
+    <div class="st">
+      <h3>An AI that tells you what it’s doing</h3>
+      <p class="k">SOLA는 삼성중공업의 사내 AI 챗봇입니다. 답을 기다리는 몇 초가 가장 불안한 순간이었습니다. 그래서 로딩 바 대신, 캐릭터가 지금 하는 일을 한 문장으로 알려주게 했습니다.</p>
+      <p class="en" lang="en">SOLA is Samsung Heavy Industries’ in-house AI chatbot. The few seconds spent waiting for an answer were the most uncertain moment. So instead of a loading bar, a character tells you in one line what it’s doing.</p>
+    </div>
+    <div class="pair">
+      <figure><img src="img/sola-card2.jpg" alt="SOLA 인사 알림이 뜬 휴대폰 화면 목업" loading="lazy"></figure>
+      <figure><img src="img/sola-orb.jpg" alt="SOLA 캐릭터 구슬" loading="lazy"></figure>
+    </div>
+
+    <div class="st">
+      <h3>One face, seven states</h3>
+      <p class="k">둥근 구슬과 두 눈만 남겼습니다. 표정을 과장하지 않고 색과 눈 모양만 바꿔, 업무 중에도 지금 상태를 한눈에 구분하게 했습니다.</p>
+      <p class="en" lang="en">We kept only a round orb and two eyes. Without exaggerated expressions, just color and eye shape change, so the current state reads at a glance even mid-task.</p>
+    </div>
+    <figure class="full"><img src="img/sola-states-c.jpg" alt="SOLA 캐릭터 상태 7종" loading="lazy"></figure>
+    <div class="pair">
+      <figure><img src="img/sola-ph-proc.jpg" alt="처리 중 상태 알림 목업" loading="lazy"><figcaption>Processing</figcaption></figure>
+      <figure><img src="img/sola-ph-warn.jpg" alt="정보 부족 상태 알림 목업" loading="lazy"><figcaption>Warning</figcaption></figure>
+    </div>
+
+    <div class="st">
+      <h3>Words that say what comes next</h3>
+      <p class="k">모든 문구를 ‘현재 상태 + 다음 행동’ 두 문장으로 썼습니다. Loading이나 Error 같은 시스템 말 대신, 지금 무슨 일이 일어나는지와 이어서 할 일을 일상어로 전합니다.</p>
+      <p class="en" lang="en">Every message is two sentences: what’s happening now, and what to do next. Instead of system words like “Loading” or “Error,” it speaks in everyday language.</p>
+    </div>
+    <figure class="full"><img src="img/sola-writing.jpg" alt="UX 라이팅 규칙과 문구 비교" loading="lazy"></figure>
+    <figure class="full"><img src="img/sola-flow.jpg" alt="정상 완료부터 오류 복구까지 AI 상태 흐름" loading="lazy"></figure>
+
+    <div class="st">
+      <h3>Try it</h3>
+      <p class="k">상태를 직접 눌러 보세요. 처리 상태 7종, 예외 상황 4종, 상황별 안내 문구 8종이 이어집니다.</p>
+      <p class="en" lang="en">Tap a state to try it: 7 processing states, 4 exceptions and 8 contextual messages.</p>
+    </div>
+    <iframe class="live" src="sola.html" title="SOLA 상태 인터랙션" loading="lazy"></iframe>
+
+    <div class="ov">
+      <div><h4>Project Overview</h4><p lang="en">SOLA is an in-house AI chatbot for Samsung Heavy Industries. We designed the character, the state interaction and the UX writing that tell employees what the AI is doing while they wait — and carried the same face onto the launch stage.</p></div>
+      <div><h4 class="k">프로젝트 소개</h4><p class="k">SOLA는 삼성중공업의 사내 AI 챗봇입니다. 기다리는 동안 AI가 무엇을 하는지 알려주는 캐릭터, 상태 인터랙션, UX 라이팅을 설계하고, 같은 얼굴을 사내 런칭 무대까지 이었습니다.</p></div>
+      <dl>
+        <div><dt>Client</dt><dd class="k">삼성중공업</dd></div>
+        <div><dt>Period</dt><dd>2025.07—08</dd></div>
+        <div><dt>Scope</dt><dd>Interaction · Branding</dd></div>
+        <div><dt>Role</dt><dd class="k">상태 인터랙션 · UX 라이팅 · 캐릭터 · 런칭</dd></div>
+      </dl>
+    </div>
   </div>
   <a class="next big" href="#hmachine">Next: H Machines<span class="arr" aria-hidden="true"></span></a>
 </div></section>
@@ -1178,6 +1269,33 @@ addEventListener('hashchange',route);route();
  /* 클라이언트 로고: 파일을 img/에 넣고 f에 파일명만 적으면 로고로 바뀜 */
  {const C=[{n:'삼성중공업',f:'logo-shi.png',h:'#sola'},{n:'한국집합건물관리단협회',f:'logo-kcba.png'},{n:'H Machines',f:'logo-hmachines-k.png',h:'#hmachine'},{n:'법무법인 로반',f:'logo-roban.png',h:'#roban'},{n:'관악구청',f:'logo-gwanak.png',h:'#billiard',t:1},{n:'Teresa AI',f:''},{n:'전북대학교',f:'logo-jbnu.png',h:'#kohaeng'},{n:'Meti',f:''},{n:'링크의원',f:''}];
   const el=$('abLogos');if(el)el.innerHTML=C.map(c=>{const inner=c.f?`<img src="img/${c.f}" alt="${c.n}" loading="lazy"${c.t?' class="tall"':''}>`:`<span>${c.n}</span>`;return `<li title="${c.n}">${c.h?`<a href="${c.h}" aria-label="${c.n} 작업 보기">${inner}<i aria-hidden="true">↗</i></a>`:inner}</li>`}).join('')}
+
+ /* SOLA 런칭 무대: 상태가 바뀌면 구슬 색, 눈, 문장이 같이 바뀐다 */
+ {const hero=document.getElementById('sbHero');if(hero){
+  const S=[
+   {k:'neutral',n:'Neutral',m:'지금 무엇을 하는지 쉽게 안내해드릴게요.',h:0,sat:1,e:'#1b4be0',c:'#2f6bff'},
+   {k:'processing',n:'Processing',m:'AI가 조건에 맞게 검색하고 있어요.',h:-18,sat:1.1,e:'#2b58e8',c:'#4aa0ff'},
+   {k:'positive',ho:.5,n:'Positive',m:'검색하신 조건에 대한 결과입니다.',h:32,sat:1,e:'#4a35d4',c:'#6b54e8'},
+   {k:'completed',ho:.6,n:'Completed',m:'수정된 결과가 준비됐어요. 확인해주세요.',h:48,sat:1.05,e:'#5a28c8',c:'#7a45e6'},
+   {k:'warning',ho:.65,n:'Warning',m:'조건에 맞는 문서를 찾지 못했어요.',h:172,sat:1.5,e:'#e07b10',c:'#f59a1e'},
+   {k:'error',ho:.65,n:'Error',m:'수정 내용을 반영하지 못했어요. 다시 시도해주세요.',h:142,sat:1.4,e:'#d23a26',c:'#e0442f'}];
+  const box=hero.querySelector('.sbh-states'),msg=hero.querySelector('.sbh-msg'),inn=hero.querySelector('.sbh-in');
+  ['.sbh-halo','.sbh-orb','.sbh-face','.sbh-msg'].forEach(q=>{const el=hero.querySelector(q);const w=document.createElement('div');w.className='sbh-layer';el.parentNode.insertBefore(w,el);w.appendChild(el)});
+  box.innerHTML=S.map((x,i)=>`<button type="button" style="--c:${x.c}" aria-pressed="${i?'false':'true'}" data-i="${i}">${x.n}</button>`).join('');
+  let cur=0,timer=null;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(i){cur=i;const x=S[i];hero.dataset.s=x.k;
+   hero.style.setProperty('--hr',x.h+'deg');hero.style.setProperty('--sat',x.sat);hero.style.setProperty('--ec',x.e);hero.style.setProperty('--gc',x.c);hero.style.setProperty('--ho',x.ho||0);
+   box.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+   msg.classList.add('out');setTimeout(()=>{msg.textContent=x.m;msg.classList.remove('out')},260)}
+  function play(){if(rm)return;clearInterval(timer);timer=setInterval(()=>set((cur+1)%S.length),2800)}
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.i);clearInterval(timer);setTimeout(play,8000)});
+  hero.addEventListener('pointerenter',()=>clearInterval(timer));hero.addEventListener('pointerleave',play);
+  new IntersectionObserver(es=>es.forEach(en=>en.isIntersecting?play():clearInterval(timer))).observe(hero);
+  // 스크롤하면 무대가 천천히 줌아웃
+  function zoom(){const r=inn.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;
+   const t=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height*.6)));hero.style.setProperty('--z',(1.1-0.1*t).toFixed(4))}
+  if(!rm){addEventListener('scroll',zoom,{passive:true});addEventListener('hashchange',()=>setTimeout(zoom,50));zoom()}
+ }}
  apply('All');
  /* 프로젝트 플래너: 선택 → 요약 → 메일로 보내기 */
  {const Q=[
