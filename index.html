@@ -808,32 +808,35 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .lbase::after{content:"";position:absolute;left:50%;top:0;width:14%;height:40%;margin-left:-7%;border-radius:0 0 10px 10px;background:#b9bbc0}
 .sb.rb .ftr-t span{color:#e0779a}
 /* H Machines 케이스 */
-.hm-hero{position:relative;margin:0;padding:clamp(28px,4vw,72px) 0 0;border-radius:20px;background:radial-gradient(45% 55% at 58% 40%,rgba(30,110,200,.28),transparent 70%),radial-gradient(120% 90% at 50% 0%,#12151c,#050608 70%);overflow:hidden;display:flex;justify-content:center}
-.hmx-w{position:relative;width:min(72%,800px);aspect-ratio:2430/2280}
+.hm-hero{position:relative;margin:0;padding:clamp(28px,4vw,64px) 0 0;border-radius:20px;background:#fff;overflow:hidden}
+.hmx-w{position:relative;width:min(54%,860px);margin-left:3%;aspect-ratio:1}
 .hmx-w img{position:absolute;inset:0;width:100%;height:100%}
 .hmx-w img.t{transform:translateX(-7.4%);transition:transform 1.4s cubic-bezier(.65,0,.25,1)}
 .hmx.ext img.t{transform:none}
-.hmx .cone{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s;mix-blend-mode:screen}
+.hmx .pole{position:absolute;left:4.4%;width:2.1%;top:6%;bottom:0;background:linear-gradient(90deg,#aeb3ba,#dfe2e6 45%,#b3b8bf)}
+.hmx .brk{position:absolute;left:6.4%;width:7.4%;top:25.4%;height:6.4%;background:linear-gradient(#eceef1,#c9cdd3);box-shadow:inset 0 -3px 0 rgba(0,0,0,.06)}
+.hmx .cone{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
 .hmx.on .cone{opacity:1}
-.hmh-l{position:absolute;left:51.5%;top:16.5%;width:15%;height:30%;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .4s}
+.hmh-l{position:absolute;left:50.4%;top:19.7%;width:16.2%;height:32.7%;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .4s}
 .hmx.on .hmh-l{opacity:1}
-.hmh-l::after{content:"";position:absolute;left:-10%;right:-10%;top:0;height:3px;background:#5fd4ff;box-shadow:0 0 12px 3px rgba(47,196,255,.8),0 0 40px 12px rgba(47,196,255,.3);animation:hmScan 2.4s cubic-bezier(.45,0,.55,1) infinite}
+.hmh-l::after{content:"";position:absolute;left:-10%;right:-10%;top:0;height:3px;background:#18a9f2;box-shadow:0 0 10px 2px rgba(24,169,242,.7),0 0 30px 8px rgba(24,169,242,.25);animation:hmScan 2.4s cubic-bezier(.45,0,.55,1) infinite}
 @keyframes hmScan{0%{top:0;opacity:0}10%{opacity:1}70%{top:100%;opacity:1}80%,100%{top:100%;opacity:0}}
-.hmx .rg{position:absolute;width:5.2%;aspect-ratio:1;margin:-2.6% 0 0 -2.6%;border-radius:50%;pointer-events:none}
-.hmx .rg::before,.hmx .rg::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #4fb6ff;opacity:0}
-.hmx.s1 .r1::before,.hmx.s2 .r2::before,.hmx.s3 .r3::before{animation:hmRing 1.4s ease-out infinite}
-.hmx.s1 .r1::after,.hmx.s2 .r2::after,.hmx.s3 .r3::after{animation:hmRing 1.4s ease-out .5s infinite}
-@keyframes hmRing{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
-.hmx .tg{position:absolute;margin:0;display:grid;gap:3px;padding:10px 14px;border-radius:12px;background:rgba(14,18,26,.78);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-.hmx .tg b{font:700 11px/1 "Hanken Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5fbfff}
-.hmx .tg span{font-size:13px;line-height:1.3;color:#e8eaee}
+.hmx .rg{position:absolute;width:4.2%;aspect-ratio:1;margin:-2.1% 0 0 -2.1%;border-radius:50%;background:rgba(30,120,255,.18);pointer-events:none}
+.hmx .rg::before{content:"";position:absolute;inset:32%;border-radius:50%;background:#1e78ff}
+.hmx .rg::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #1e78ff;opacity:0}
+.hmx.s1 .r1::after,.hmx.s2 .r2::after,.hmx.s3 .r3::after{animation:hmRing 1.3s ease-out infinite}
+@keyframes hmRing{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.hmx .tg{position:absolute;margin:0;display:grid;gap:4px;padding:11px 15px;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(20,30,60,.14),0 0 0 1px rgba(20,30,60,.06);white-space:nowrap;opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.hmx .tg b{font:700 11px/1 "Hanken Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1e78ff}
+.hmx .tg span{font-size:13px;line-height:1.3;color:#1a1c22}
 .hmx .t1{transform:translate(-50%,-150%) translateY(8px)}.hmx.s1 .t1{opacity:1;transform:translate(-50%,-150%)}
-.hmx .t2{transform:translate(-108%,30%) translateY(8px)}.hmx.s2 .t2{opacity:1;transform:translate(-108%,30%)}
-.hmx .t3{transform:translate(22%,60%) translateY(8px)}.hmx.s3 .t3{opacity:1;transform:translate(22%,60%)}
-.hm-hero figcaption{position:absolute;right:clamp(18px,2.4vw,40px);bottom:clamp(16px,2vw,32px);display:grid;justify-items:end;gap:6px;text-align:right;color:#fff;max-width:40%}
-.hm-hero figcaption span:first-child{font:700 12px/1 "Hanken Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5fbfff}
-.hm-hero figcaption span:last-child{font-size:14px;color:#9aa0aa}
-@media(max-width:700px){.hmx-w{width:92%}.hmx .tg{padding:6px 9px}.hmx .tg span{font-size:11px}.hm-hero figcaption span:last-child{font-size:12px}}
+.hmx .t2{transform:translate(-30%,70%) translateY(8px)}.hmx.s2 .t2{opacity:1;transform:translate(-30%,70%)}
+.hmx .t3{transform:translate(24%,70%) translateY(8px)}.hmx.s3 .t3{opacity:1;transform:translate(24%,70%)}
+.hm-hero figcaption{position:absolute;left:62%;right:5%;top:34%;display:grid;gap:clamp(12px,1.4vw,20px);color:#0c0e13}
+.hm-hero figcaption b{font:800 clamp(30px,4.2vw,68px)/.95 "Hanken Grotesk",sans-serif;letter-spacing:-.04em}
+.hm-hero figcaption span{font-size:clamp(14px,1.3vw,20px);line-height:1.55;color:#4b4f58}
+@media(max-width:700px){.hm-hero{display:flex;flex-direction:column-reverse}.hmx-w{width:94%}.hm-hero figcaption{position:static;padding:0 20px 8px}.hmx .tg{padding:6px 9px}.hmx .tg span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.hmh-l{display:none}}
 .hmp figure{margin:0;border-radius:20px;overflow:hidden;background:#fff}
 .hmp img{aspect-ratio:1380/1960;object-fit:cover}
 .hmr img{background:#fff}
@@ -1171,18 +1174,19 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 
   <figure class="hm-hero hmx" id="hmScan">
     <div class="hmx-w">
+      <i class="pole" aria-hidden="true"></i><i class="brk" aria-hidden="true"></i>
       <img class="b" src="img/hm-scan-base.webp" alt="벽에 고정된 성형외과용 얼굴 3D 스캐너가 측면에서 얼굴을 스캔하는 모습">
       <img class="t" src="img/hm-scan-tip.webp" alt="" aria-hidden="true">
-      <svg class="cone" viewBox="0 0 2430 2280" aria-hidden="true"><defs><linearGradient id="hmCone" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#2fc4ff" stop-opacity=".75"/><stop offset="1" stop-color="#2fc4ff" stop-opacity="0"/></linearGradient></defs><polygon points="2222,512 1440,380 1585,1010" fill="url(#hmCone)"/></svg>
+      <svg class="cone" viewBox="0 0 916 916" aria-hidden="true"><defs><linearGradient id="hmCone" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#18a9f2" stop-opacity=".55"/><stop offset="1" stop-color="#18a9f2" stop-opacity="0"/></linearGradient></defs><polygon points="858,222 540,185 605,420" fill="url(#hmCone)"/></svg>
       <i class="hmh-l" aria-hidden="true"></i>
-      <span class="rg r1" style="left:56.17%;top:8.16%"></span>
-      <span class="rg r2" style="left:23.70%;top:51.05%"></span>
-      <span class="rg r3" style="left:2.22%;top:27.24%"></span>
-      <p class="tg t1" style="left:56.17%;top:8.16%"><b>Arm</b><span class="k">얼굴 길이에 맞춰 늘어나요</span></p>
-      <p class="tg t2" style="left:23.70%;top:51.05%"><b>Fixing screw</b><span class="k">얼굴을 흔들림 없이 고정해요</span></p>
-      <p class="tg t3" style="left:2.22%;top:27.24%"><b>Height</b><span class="k">키에 맞춰 위아래로</span></p>
+      <span class="rg r1" style="left:57.64%;top:10.92%"></span>
+      <span class="rg r2" style="left:23.14%;top:51.31%"></span>
+      <span class="rg r3" style="left:5.35%;top:28.60%"></span>
+      <p class="tg t1" style="left:57.64%;top:10.92%"><b>Arm</b><span class="k">얼굴 길이에 맞춰 늘어나요</span></p>
+      <p class="tg t2" style="left:23.14%;top:51.31%"><b>Fixing screw</b><span class="k">얼굴을 흔들림 없이 고정해요</span></p>
+      <p class="tg t3" style="left:5.35%;top:28.60%"><b>Height</b><span class="k">키에 맞춰 위아래로</span></p>
     </div>
-    <figcaption><span>Facial 3D Scanner</span><span class="k">사람마다 다른 얼굴에 맞춰 조절되는 성형외과용 스캐너 컨셉</span></figcaption></figure>
+    <figcaption><b>Facial 3D Scanner</b><span class="k">사용자 얼굴에 맞춰 조절되는<br>성형외과용 3D 스캐너 브랜딩</span></figcaption></figure>
 
   <div class="body sb hm">
     <div class="ov ov-top">
