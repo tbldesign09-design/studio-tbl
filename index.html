@@ -157,12 +157,12 @@ nav a:hover,nav a.on{color:var(--ink)}
 .idx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,96px) clamp(16px,2vw,32px);border-top:3px solid var(--ink);padding-top:clamp(20px,2vw,32px)}
 #feat{border-top:0;padding-top:0}
 /* 홈 v3: 플러스엑스형 — 왼쪽 세로 대형 분야(아웃라인), 오른쪽 세로형 작업 그리드 */
-.px{grid-template-columns:clamp(230px,21.5vw,380px) minmax(0,1fr);gap:0;padding-top:clamp(48px,5vw,88px)}
+.px{grid-template-columns:clamp(190px,17.5vw,310px) minmax(0,1fr);gap:0;padding-top:clamp(48px,5vw,88px)}
 .px-side{position:sticky;top:112px;display:block;z-index:1;margin-right:0;margin-top:-.08em;white-space:nowrap}
 .px-side button{pointer-events:auto}
 .px-grid{position:relative;z-index:2}
 .px-cats{flex-direction:column;gap:0}
-.px-cats button{font-size:clamp(52px,5.6vw,102px);line-height:.9;letter-spacing:-.045em;color:#2e2e2e;-webkit-text-stroke:0;transition:color .35s;padding-block:.02em}
+.px-cats button{font-size:clamp(46px,5vw,92px);line-height:.9;letter-spacing:-.045em;color:#2e2e2e;-webkit-text-stroke:0;transition:color .35s;padding-block:.02em}
 .px-cats button:hover{color:#5a5a5a}
 .px-cats button[aria-pressed=true]{color:#fff}
 .px-cats sup{font:700 13px/1 "Hanken Grotesk",sans-serif;margin-top:.55em;margin-left:.3em;letter-spacing:0;color:inherit}
@@ -685,7 +685,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
   <div class="pad"><div class="max px">
     <aside class="px-side">
       <div class="px-cats" id="pxCats" role="group" aria-label="분야">
-        <button data-f="All" aria-pressed="true"><span>All</span></button><button data-f="Branding" aria-pressed="false"><span>Brand</span></button><button data-f="UX/UI" aria-pressed="false"><span>UX/UI</span></button>
+        <button data-f="All" aria-pressed="true"><span>All</span></button><button data-f="Branding" aria-pressed="false"><span>BX</span></button><button data-f="UX/UI" aria-pressed="false"><span>UX/UI</span></button>
       </div>
     </aside>
     <div class="px-grid" id="feat"></div>
@@ -1146,7 +1146,7 @@ const row=w=>{const tag=w.id?'a':'div';return `<${tag} class="wk${w.id?'':' soon
  <div class="mt"><span class="k">${w.c}</span><span>${w.tg.join(' · ')}</span><span class="yr">${w.y||'—'}</span></div></${tag}>`};
 $('feat').innerHTML=W.map(row).join('');
 
-const F=[['All','All',[1,1,1,1],[-45,45]],['Branding','Brand',[1,1,0,0],[-45,-45]],['UX/UI','UX/UI',[0,1,1,0],[45,45]]];
+const F=[['All','All',[1,1,1,1],[-45,45]],['Branding','BX',[1,1,0,0],[-45,-45]],['UX/UI','UX/UI',[0,1,1,0],[45,45]]];
 const mini=(b,d)=>`<svg class="mm" viewBox="-60 -60 1240 1240" aria-hidden="true"><rect x="165" y="0" width="793" height="102" fill="${b[0]?'#fff':'#444'}"/><rect x="1018" y="162" width="102" height="793" fill="${b[1]?'#fff':'#444'}"/><rect x="163" y="1016" width="794" height="102" fill="${b[2]?'#fff':'#444'}"/><rect x="0" y="162" width="103" height="793" fill="${b[3]?'#fff':'#444'}"/><rect x="63" y="509" width="994" height="102" fill="#fff" transform="rotate(${d[0]} 560 560)"/><rect x="63" y="509" width="994" height="102" fill="#fff" transform="rotate(${d[1]} 560 560)"/></svg>`;
 $('filters').innerHTML=F.map((f,i)=>`<button aria-pressed="${i===0}" data-f="${f[0]}"><span class="nm">${f[1]}</span><span class="ct">${f[0]==='All'?W.length:W.filter(w=>w.tg.includes(f[0])).length}</span></button>`).join('');
 $('all').innerHTML=W.map(row).join('');
