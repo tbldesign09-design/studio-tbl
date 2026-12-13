@@ -157,12 +157,12 @@ nav a:hover,nav a.on{color:var(--ink)}
 .idx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,96px) clamp(16px,2vw,32px);border-top:3px solid var(--ink);padding-top:clamp(20px,2vw,32px)}
 #feat{border-top:0;padding-top:0}
 /* 홈 v3: 플러스엑스형 — 왼쪽 세로 대형 분야(아웃라인), 오른쪽 세로형 작업 그리드 */
-.px{grid-template-columns:max-content minmax(0,1fr);gap:0;padding-top:clamp(48px,5vw,88px)}
-.px-side{position:sticky;top:112px;display:block;z-index:3;margin-right:clamp(24px,2.6vw,48px);margin-top:-.08em}
+.px{grid-template-columns:clamp(230px,21.5vw,380px) minmax(0,1fr);gap:0;padding-top:clamp(48px,5vw,88px)}
+.px-side{position:sticky;top:112px;display:block;z-index:1;margin-right:0;margin-top:-.08em;white-space:nowrap}
 .px-side button{pointer-events:auto}
-.px-grid{position:relative;z-index:1}
+.px-grid{position:relative;z-index:2}
 .px-cats{flex-direction:column;gap:0}
-.px-cats button{font-size:clamp(60px,6.6vw,120px);line-height:.9;letter-spacing:-.045em;color:#2e2e2e;-webkit-text-stroke:0;transition:color .35s;padding-block:.02em}
+.px-cats button{font-size:clamp(52px,5.6vw,102px);line-height:.9;letter-spacing:-.045em;color:#2e2e2e;-webkit-text-stroke:0;transition:color .35s;padding-block:.02em}
 .px-cats button:hover{color:#5a5a5a}
 .px-cats button[aria-pressed=true]{color:#fff}
 .px-cats sup{font:700 13px/1 "Hanken Grotesk",sans-serif;margin-top:.55em;margin-left:.3em;letter-spacing:0;color:inherit}
