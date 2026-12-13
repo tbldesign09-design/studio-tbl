@@ -707,7 +707,16 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .sb .full{margin:clamp(10px,1.2vw,18px) 0 0}
 .sb .pair figcaption{margin-top:10px}
 .sb .live{margin-top:0;border-radius:20px}
-.sb .ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(96px,10vw,160px);padding-top:28px;border-top:1px solid #222}
+.sb .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.sb .steps li{padding:clamp(22px,2.2vw,32px);border-radius:20px;background:#111}
+.sb .steps li.on{background:#1438d6}
+.sb .steps span{display:block;margin-bottom:28px;font:700 12px/1 "Hanken Grotesk",sans-serif;letter-spacing:.02em;color:#8a8a8a}
+.sb .steps li.on span{color:#c9d4ff}
+.sb .steps b{display:block;margin-bottom:10px;font-size:clamp(17px,1.4vw,21px);line-height:1.35;color:#fff}
+.sb .steps p{margin:0;font-size:13px;line-height:1.75;color:#9a9a9a}
+.sb .steps li.on p{color:#dfe5ff}
+@media(max-width:900px){.sb .steps{grid-template-columns:minmax(0,1fr)}}
+.sb .ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(96px,10vw,160px)}
 .sb .ov h4{margin:0 0 14px;font:700 13px/1.2 "Hanken Grotesk",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff}
 .sb .ov h4.k{font-family:var(--f)}
 .sb .ov p{margin:0;font-size:14px;line-height:1.75;color:#a8a8a8}
@@ -893,6 +902,17 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
     </div>
 
     <div class="st">
+      <h3>A wordmark that waits and answers</h3>
+      <p class="k">SOLA 로고는 AI와 사용자가 주고받는 순간을 담은 타이포그래피입니다. ‘O’는 사용자의 입력을 기다리는 대기를, ‘A’는 AI가 반응하는 응답을 뜻합니다.</p>
+      <p class="en" lang="en">The SOLA wordmark captures the exchange between AI and user. The ‘O’ waits for your input; the ‘A’ is the AI answering.</p>
+    </div>
+    <figure class="full"><img src="img/sola-logo.jpg" alt="SOLA 워드마크와 SHI On-Premise LLM-Based AI 태그라인" loading="lazy"></figure>
+    <div class="pair">
+      <figure><img src="img/sola-logo-o.jpg" alt="로고의 O, 입력을 기다리는 대기" loading="lazy"><figcaption>O — Waiting for input</figcaption></figure>
+      <figure><img src="img/sola-logo-a.jpg" alt="로고의 A, AI의 응답" loading="lazy"><figcaption>A — AI answering</figcaption></figure>
+    </div>
+
+    <div class="st">
       <h3>One face, seven states</h3>
       <p class="k">둥근 구슬과 두 눈만 남겼습니다. 표정을 과장하지 않고 색과 눈 모양만 바꿔, 업무 중에도 지금 상태를 한눈에 구분하게 했습니다.</p>
       <p class="en" lang="en">We kept only a round orb and two eyes. Without exaggerated expressions, just color and eye shape change, so the current state reads at a glance even mid-task.</p>
@@ -918,14 +938,36 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
     </div>
     <iframe class="live" src="sola.html" title="SOLA 상태 인터랙션" loading="lazy"></iframe>
 
+    <div class="st">
+      <h3>Beyond the screen</h3>
+      <p class="k">레터헤드, 봉투, 명함, 노트까지 딥 네이비와 SOLA의 지평선 곡선으로 이었습니다. 노트북 스티커로는 일곱 가지 표정을 책상 위로 옮겼습니다.</p>
+      <p class="en" lang="en">Letterhead, envelopes, business cards and notebooks share the deep navy and SOLA’s horizon curve. Laptop stickers bring the seven expressions onto the desk.</p>
+    </div>
+    <figure class="full"><img src="img/sola-stationery.jpg" alt="SOLA 레터헤드, 봉투, 명함, 노트, 펜 스테이셔너리 목업" loading="lazy"><figcaption>Stationery</figcaption></figure>
+    <div class="pair">
+      <figure><img src="img/sola-goods-pack.jpg" alt="SOLA 스티커 팩" loading="lazy"><figcaption>Sticker pack</figcaption></figure>
+      <figure><img src="img/sola-goods-laptop.jpg" alt="노트북에 붙인 SOLA 스티커" loading="lazy"><figcaption>On the desk</figcaption></figure>
+    </div>
+
+    <div class="st">
+      <h3>From one project to a brand</h3>
+      <p class="k">작은 프로젝트가 두 번의 추가 수주로 이어졌고, SOLA는 2026년 4월 삼성중공업 이름으로 상표 출원까지 됐습니다.</p>
+      <p class="en" lang="en">One project led to two follow-on contracts. In April 2026, SOLA was filed as a trademark under Samsung Heavy Industries.</p>
+    </div>
+    <ol class="steps">
+      <li><span>01 · 기존 프로젝트</span><b class="k">AI 물량 배정 시뮬레이션</b><p class="k">생산관리 워크플로우 개선. 흩어진 생산·물류 정보와 AI 툴을 한 화면으로 합쳤습니다.</p></li>
+      <li><span>02 · 추가 수주</span><b class="k">사내용 AI 챗봇 UX</b><p class="k">실무에 맞춘 워크플로우 UX. 가이드 캐릭터를 제안하고 인터랙션 시스템을 설계했습니다.</p></li>
+      <li class="on"><span>03 · 확장 수주</span><b class="k">SOLA 브랜드 아이덴티티</b><p class="k">캐릭터, 로고, 컬러 시스템, 랜딩 페이지, 스테이셔너리와 굿즈까지.</p></li>
+    </ol>
+
     <div class="ov">
-      <div><h4>Project Overview</h4><p lang="en">SOLA is an in-house AI chatbot for Samsung Heavy Industries. We designed the character, the state interaction and the UX writing that tell employees what the AI is doing while they wait — and carried the same face onto the launch stage.</p></div>
-      <div><h4 class="k">프로젝트 소개</h4><p class="k">SOLA는 삼성중공업의 사내 AI 챗봇입니다. 기다리는 동안 AI가 무엇을 하는지 알려주는 캐릭터, 상태 인터랙션, UX 라이팅을 설계하고, 같은 얼굴을 사내 런칭 무대까지 이었습니다.</p></div>
+      <div><h4>Project Overview</h4><p lang="en">SOLA is an in-house AI chatbot for Samsung Heavy Industries. The project covered the character, state interaction and UX writing that tell employees what the AI is doing while they wait, and grew into a full identity: wordmark, launch stage, stationery and goods. The name was filed as a trademark in 2026.</p></div>
+      <div><h4 class="k">프로젝트 소개</h4><p class="k">SOLA는 삼성중공업의 사내 AI 챗봇입니다. 기다리는 동안 AI가 무엇을 하는지 알려주는 캐릭터, 상태 인터랙션, UX 라이팅에서 시작해 로고, 런칭 무대, 스테이셔너리, 굿즈까지 하나의 아이덴티티로 이었습니다. 2026년 상표 출원까지 이어졌습니다.</p></div>
       <dl>
         <div><dt>Client</dt><dd class="k">삼성중공업</dd></div>
         <div><dt>Period</dt><dd>2025.07—08</dd></div>
-        <div><dt>Scope</dt><dd>Interaction · Branding</dd></div>
-        <div><dt>Role</dt><dd class="k">상태 인터랙션 · UX 라이팅 · 캐릭터 · 런칭</dd></div>
+        <div><dt>Scope</dt><dd>Character · Interaction · Logo · Stationery · Goods</dd></div>
+        <div><dt>Role</dt><dd class="k">캐릭터 · 상태 인터랙션 · UX 라이팅 · 로고 · 런칭 · 굿즈</dd></div>
       </dl>
     </div>
   </div>
