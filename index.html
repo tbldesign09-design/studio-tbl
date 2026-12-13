@@ -29,8 +29,8 @@ a{color:inherit;text-decoration:none}
 img{display:block;width:100%;height:auto}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 :focus{outline:none}:focus-visible{outline:1px solid #666;outline-offset:4px;border-radius:4px}
-.pad{padding-inline:max(4vw,20px)}
-.max{max-width:1600px;margin-inline:auto}
+.pad{padding-inline:clamp(20px,2.4vw,48px)}
+.max{max-width:none;margin-inline:auto}
 .big{font-weight:700;letter-spacing:-.045em;line-height:.92;text-transform:uppercase;margin:0}
 .k{font-family:var(--f);font-weight:500;letter-spacing:-.02em}
 .sm{font-size:14px;color:var(--mute)}
@@ -45,7 +45,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.86);backdrop-filt
 header .max{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
 header nav{justify-self:end}
 .hd-t{display:none}
-header .max{grid-template-columns:1fr auto}
+header .max{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.brand{justify-self:start;font:700 16px/1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.brand i{font-style:normal;font-weight:500;color:#7a7a7a;margin-left:.12em}
+header .logo{justify-self:center}
 .logo{gap:14px}
 .lw{font:800 16px/1 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;color:#fff;white-space:nowrap}
 .lw i{font-style:normal;font-weight:500;color:#7a7a7a;margin-left:.15em}
@@ -661,7 +664,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:640px){
-  nav{gap:14px;font-size:14px}nav .ig{margin-left:0}.lw i{display:none}.logo .lm{width:34px;height:34px}.hd-t{display:none}header .max{height:68px;grid-template-columns:auto 1fr}
+  nav{gap:14px;font-size:14px}nav .ig{margin-left:0}.brand{display:none}header .logo{justify-self:start}.logo .lm{width:30px;height:30px}.hd-t{display:none}header .max{height:64px;grid-template-columns:auto 1fr}
   .hero .mid{flex-direction:column;align-items:flex-start}
   .cards,.pair,.idx{grid-template-columns:minmax(0,1fr)}
   .cv li,.txt{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -721,7 +724,8 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tbl" viewBox="0 0 1120 1120"><rect x="165" y="0" width="793" height="102" fill="#fff"/><rect x="1018" y="162" width="102" height="793" fill="#fff"/><rect x="163" y="1016" width="794" height="102" fill="#333"/><rect x="0" y="162" width="103" height="793" fill="#333"/><polygon points="173,875 876,172 948,243 245,946" fill="#fff"/></symbol></svg>
 
 <header class="pad"><div class="max">
-  <a class="logo" href="#home" aria-label="TBL Design Studio 홈"><svg class="lm" viewBox="-60 -60 1240 1240" aria-hidden="true"><rect class="s w" data-k="0" x="165" y="0" width="793" height="102"/><rect class="s w" data-k="1" x="1018" y="162" width="102" height="793"/><rect class="s" data-k="2" x="163" y="1016" width="794" height="102"/><rect class="s" data-k="3" x="0" y="162" width="103" height="793"/><rect class="dg d1" x="63" y="509" width="994" height="102"/><rect class="dg d2" x="63" y="509" width="994" height="102"/></svg><span class="lw">TBL <i>Design Studio</i></span></a>
+  <a class="brand" href="#home">TBL <i>Design Studio</i></a>
+  <a class="logo" href="#home" aria-label="TBL Design Studio 홈"><svg class="lm" viewBox="-60 -60 1240 1240" aria-hidden="true"><rect class="s w" data-k="0" x="165" y="0" width="793" height="102"/><rect class="s w" data-k="1" x="1018" y="162" width="102" height="793"/><rect class="s" data-k="2" x="163" y="1016" width="794" height="102"/><rect class="s" data-k="3" x="0" y="162" width="103" height="793"/><rect class="dg d1" x="63" y="509" width="994" height="102"/><rect class="dg d2" x="63" y="509" width="994" height="102"/></svg></a>
   <nav aria-label="주 메뉴"><a href="#work" data-n="work">Work</a><a href="#about" data-n="about">About</a><a href="#contact" data-n="contact">Contact</a><a class="ig" id="igLink" href="https://www.instagram.com/studio.tbl/" target="_blank" rel="noopener" aria-label="Instagram (새 창)"><img class="igi" src="img/ig.png" alt="" width="19" height="19"></a></nav>
 </div></header>
 
