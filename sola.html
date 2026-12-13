@@ -312,7 +312,7 @@ const route=()=>{const h=location.hash.slice(1),map={'rec-states':'states','rec-
   document.body.classList.toggle('rec',!!map[h]);
   document.querySelectorAll('body > section').forEach(s=>s.classList.toggle('show',s.id===map[h]));
   stopFlip();
-  if(h==='rec-flow'){started=true;go('ok')}
+  if(h==='rec-flow'){started=true;if(window.top!==window){(async()=>{const ids=['ok','err','warn'];let k=0;for(;;){const my=run+1;await go(ids[k%3]);if(run!==my){await wait(9000);continue}await wait(2800);k++}})()}else go('ok')}
   if(h==='rec-copy'){flip=setInterval(()=>swap(mode==='old'?'new':'old'),2600)}
   if(h==='rec-states'){show(0);play(true)}
   if(map[h])scrollTo(0,0)};
