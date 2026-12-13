@@ -741,6 +741,24 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .sb .uxw-r p span.nx{background:#1438d6;color:#fff}
 @media(max-width:1000px){.sb .uxw{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.sb .uxw-h{display:none}.sb .uxw-r{grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 4px}}
+.ux-hero{margin:0;padding:clamp(16px,2.4vw,40px) clamp(12px,2.4vw,40px) clamp(6px,.8vw,12px);border-radius:20px;background:radial-gradient(90% 70% at 50% 0%,#1d2a66 0%,#0b0d18 60%,#000 100%)}
+.ux-hero .proto{border-radius:12px;background:transparent}
+.ux-hero .sbh-cap{margin-top:18px}
+.sb .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.sb .kpi article{padding:clamp(22px,2.2vw,32px);border-radius:20px;background:#111}
+.sb .kpi article.on{background:#1438d6}
+.sb .kpi span{display:block;margin-bottom:26px;font:700 12px/1.3 "Hanken Grotesk","42dot Sans",sans-serif;letter-spacing:.02em;color:#8a8a8a}
+.sb .kpi .on span{color:#c9d4ff}
+.sb .kpi b{display:block;margin-bottom:12px;font-size:clamp(22px,2vw,30px);font-weight:700;line-height:1.2;letter-spacing:-.02em;color:#fff}
+.sb .kpi p{margin:0;font-size:13.5px;line-height:1.75;color:#9a9a9a}
+.sb .kpi .on p{color:#dfe5ff}
+.sb .kpi+.full{margin-top:clamp(10px,1.2vw,18px)}
+.sb .ux-pair img{aspect-ratio:1/1;object-fit:cover;object-position:50% 0;background:#fff}
+.sb .quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);margin-top:clamp(10px,1.2vw,18px)}
+.sb .quotes blockquote{margin:0;padding:clamp(22px,2.2vw,32px);border-radius:20px;background:#111;font-size:clamp(15px,1.15vw,18px);line-height:1.65;color:#e8e8e8}
+.sb .quotes cite{display:block;margin-top:18px;font-style:normal;font-size:12px;color:#777}
+.sb .bridge{margin-top:clamp(96px,10vw,160px)}
+@media(max-width:900px){.sb .kpi,.sb .quotes{grid-template-columns:minmax(0,1fr)}}
 .sb .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
 .sb .steps li{padding:clamp(22px,2.2vw,32px);border-radius:20px;background:#111}
 .sb .steps li.on{background:#1438d6}
@@ -808,7 +826,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 
 <!-- SOLA -->
 <section class="view pad" id="v-sola"><div class="max">
-  <div class="dh">
+  <div class="dh sbh-dh">
     <a class="back" href="#work">← Work</a>
     <div class="dh-row"><h1 class="big k">SOLA</h1>
       <nav class="ptabs" aria-label="SOLA 파트">
@@ -817,81 +835,65 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
     </nav>
     </div>
     <p class="sub k">삼성중공업 사내 AI 챗봇.<br>검색부터 답변 초안까지 한 화면으로.</p>
-    <dl class="facts">
-      <div><dt>Client</dt><dd class="k">삼성중공업</dd></div>
-      <div><dt>Period</dt><dd>2025.06—07 (6주)</dd></div>
-      <div><dt>Team</dt><dd class="k">UX/UI 4 · 현업 담당자 1</dd></div>
-      <div><dt>Role</dt><dd class="k">UX/UI Design Lead · 문제 정의 · 정보 구조 · 일정 조율</dd></div>
-    </dl>
-  </div>
-  <div class="body">
-    <figure class="cs-hero"><img src="img/ux-main.jpg" alt="SOLA 첫 화면" loading="lazy"></figure>
   </div>
 
-  <div class="px-sec rv">
-    <h3>Overview</h3>
-    <p class="k">SOLA는 삼성중공업 기술영업 조직이 해외 선주사 문의에 답할 때 쓰는 사내 AI 챗봇입니다. 과거에 주고받은 코멘트와 답변 이력을 찾아, 새 답변의 초안까지 만들어 줍니다.</p>
-    <p class="k">사내 LLM은 이미 도입돼 있었지만 실무자들은 중간에 멈췄습니다. 검색 결과를 생성에 쓰려면 화면을 옮겨 같은 내용을 다시 입력해야 했기 때문입니다. 실무자가 익숙하게 쓰던 표 형태는 그대로 두고, 검색부터 답변 초안까지 한 화면에서 이어지도록 다시 설계했습니다.</p>
-  </div>
+  <figure class="ux-hero"><iframe class="proto" src="sola-ux.html" title="SOLA 검색에서 초안까지 프로토타입. 자동으로 재생되며 화면을 눌러 직접 써 볼 수 있습니다." loading="lazy"></iframe>
+    <figcaption class="sbh-cap"><span>Prototype</span><span class="k" style="text-transform:none;letter-spacing:0">검색 → 고르기 → 초안 → 관리자, 실제 흐름대로 재생돼요. 화면을 눌러 직접 써 보세요.</span></figcaption></figure>
 
-  <div class="px-sec rv">
-    <h3>User Research</h3>
-    <p class="k">4050 기술영업 실무자 10명을 인터뷰했습니다. 20년 넘게 엑셀로 일해 온 사람들이었고, 대부분 생성형 AI를 처음 써 봤습니다. 무엇을 입력해야 하는지, 나온 답이 맞는지 판단할 기준이 없었습니다.</p>
-  </div>
-  <div class="px-cards rv">
-    <article class="pc c1"><header><span>사용 장벽</span><b>10명 중 8명</b></header><footer class="k">생성형 AI를 처음 사용했습니다. 입력 방법도, 결과 확인 방법도 막막해했습니다.</footer></article>
-    <article class="pc c2"><header><span>업무 방식</span><b>엑셀 · 표 중심</b></header><footer class="k">“20년 넘게 엑셀 위주였지, 챗봇은 처음 써봐서요.” 익숙한 형태를 바꾸면 쓰지 않았습니다.</footer></article>
-    <article class="pc c3"><header><span>현업 요청</span><b>3가지</b></header><footer class="k">검색한 답을 생성에 바로 쓰기 · 결과를 확인하고 고치기 · 따로 배우지 않아도 쓰기</footer></article>
-  </div>
+  <div class="body sb">
+    <div class="ov ov-top">
+      <div><h4>Project Overview</h4><p lang="en">SOLA is the in-house AI chatbot Samsung Heavy Industries’ technical sales team uses to answer overseas shipowners. It finds past comments and replies, then drafts a new answer. The company LLM was already in place, but people stopped halfway: using a search result meant switching screens and typing it again. The redesign kept the table format they already knew and connected search to draft on one screen.</p></div>
+      <div><h4 class="k">프로젝트 소개</h4><p class="k">SOLA는 삼성중공업 기술영업 조직이 해외 선주사 문의에 답할 때 쓰는 사내 AI 챗봇입니다. 과거 코멘트와 답변 이력을 찾아 새 답변의 초안까지 만들어 줍니다. 사내 LLM은 이미 있었지만, 검색 결과를 쓰려면 화면을 옮겨 다시 입력해야 해서 실무자들이 중간에 멈췄습니다. 익숙한 표 형태는 그대로 두고, 검색부터 초안까지 한 화면에서 이어지도록 다시 설계했습니다.</p></div>
+      <dl>
+        <div><dt>Client</dt><dd class="k">삼성중공업</dd></div>
+        <div><dt>Period</dt><dd>2025.06—07 (6 weeks)</dd></div>
+        <div><dt>Team</dt><dd class="k">UX/UI 4 · 현업 담당자 1</dd></div>
+        <div><dt>Role</dt><dd class="k">UX/UI Design Lead · 문제 정의 · 정보 구조 · 일정 조율</dd></div>
+      </dl>
+    </div>
 
-  <div class="px-sec rv">
-    <h3>Problem</h3>
-    <p class="k">검색과 생성이 따로 움직였습니다. 실무자가 답변을 쓰는 흐름을 그대로 따라가 보니, 세 지점에서 흐름이 끊겼습니다.</p>
-  </div>
-  <div class="px-cards rv">
-    <article class="pc d1"><header><span>P1 · 검색을 시작할 때</span><b>드롭다운 속 모드</b></header><footer class="k">검색인지 생성인지 고르는 곳이 입력창 앞에 작게 숨어 있어, 무엇을 하는 화면인지 알기 어려웠습니다.</footer></article>
-    <article class="pc d2"><header><span>P2 · 쓸 답을 고를 때</span><b>같은 무게의 표</b></header><footer class="k">모든 열이 같은 무게라 표를 끝까지 읽어야 했고, 답의 근거는 별도 화면에서 찾아야 했습니다.</footer></article>
-    <article class="pc d3"><header><span>P3 · 생성으로 넘길 때</span><b>다시 입력</b></header><footer class="k">고른 답을 생성 화면에 다시 입력해야 했고, 비슷해 보이는 버튼 사이의 차이도 알 수 없었습니다.</footer></article>
-  </div>
+    <div class="st">
+      <h3>Built for people who live in Excel</h3>
+      <p class="k">4050 기술영업 실무자 10명을 인터뷰했습니다. 20년 넘게 엑셀로 일해 온 사람들이었고, 대부분 생성형 AI를 처음 써 봤습니다. 무엇을 입력해야 하는지, 나온 답이 맞는지 판단할 기준이 없었습니다.</p>
+      <p class="en" lang="en">We interviewed ten technical sales staff in their 40s and 50s. Most had worked in Excel for over 20 years and were using generative AI for the first time. They had no way to tell what to type, or whether an answer was right.</p>
+    </div>
+    <div class="kpi"><article><span>사용 장벽</span><b class="k">10명 중 8명</b><p class="k">생성형 AI를 처음 사용했습니다. 입력 방법도, 결과 확인 방법도 막막해했습니다.</p></article><article><span>업무 방식</span><b class="k">엑셀 · 표 중심</b><p class="k">“20년 넘게 엑셀 위주였지, 챗봇은 처음 써봐서요.” 익숙한 형태를 바꾸면 쓰지 않았습니다.</p></article><article><span>현업 요청</span><b class="k">3가지</b><p class="k">검색한 답을 생성에 바로 쓰기 · 결과를 확인하고 고치기 · 따로 배우지 않아도 쓰기</p></article></div>
 
-  <div class="px-sec rv">
-    <h3>UX Strategy</h3>
-    <p class="k">기능을 늘리기보다 첫 행동이 보이는 화면을 택했습니다. 1차 시안 세 방향 중 처음 쓰는 실무자에게 가장 잘 보이는 직관형을 고르고, 나머지 두 안의 장점을 합쳤습니다. 그리고 세 가지 원칙으로 흐름을 다시 이었습니다.</p>
-    <ol class="px-prin k">
-      <li><span>01</span><b>모드 구분</b>모드를 입력창 위에 붙여, 고르고 바로 입력합니다.</li>
-      <li><span>02</span><b>결과 위계와 근거</b>유사도 순으로 쓸 답과 출처를 먼저 보여줍니다.</li>
-      <li><span>03</span><b>끊김 없는 연결</b>고른 답이 그대로 초안의 재료가 됩니다.</li>
-    </ol>
-  </div>
+    <div class="st">
+      <h3>Where the flow broke</h3>
+      <p class="k">검색과 생성이 따로 움직였습니다. 실무자가 답변을 쓰는 흐름을 그대로 따라가 보니, 세 지점에서 흐름이 끊겼습니다.</p>
+      <p class="en" lang="en">Search and generation lived apart. Following how people actually wrote a reply, the flow broke at three points.</p>
+    </div>
+    <div class="kpi"><article><span>P1 · 검색을 시작할 때</span><b class="k">드롭다운 속 모드</b><p class="k">검색인지 생성인지 고르는 곳이 입력창 앞에 작게 숨어 있어, 무엇을 하는 화면인지 알기 어려웠습니다.</p></article><article><span>P2 · 쓸 답을 고를 때</span><b class="k">같은 무게의 표</b><p class="k">모든 열이 같은 무게라 표를 끝까지 읽어야 했고, 답의 근거는 별도 화면에서 찾아야 했습니다.</p></article><article><span>P3 · 생성으로 넘길 때</span><b class="k">다시 입력</b><p class="k">고른 답을 생성 화면에 다시 입력해야 했고, 비슷해 보이는 버튼 사이의 차이도 알 수 없었습니다.</p></article></div>
 
-  <div class="px-sec rv">
-    <h3>Prototype</h3>
-    <p class="k">검색 시작부터 초안 저장, 관리자 데이터 수정까지 실제 흐름대로 움직입니다. 아래 챕터를 눌러 원하는 화면으로 넘어가거나, 화면을 눌러 직접 써 보세요.</p>
-  </div>
-  <div class="px-stage rv"><iframe class="proto" src="sola-ux.html" title="SOLA 검색에서 초안까지 프로토타입" loading="lazy"></iframe></div>
+    <div class="st">
+      <h3>One screen, from search to draft</h3>
+      <p class="k">기능을 늘리기보다 첫 행동이 보이는 화면을 택했습니다. 1차 시안 세 방향 중 처음 쓰는 실무자에게 가장 잘 보이는 직관형을 고르고, 나머지 두 안의 장점을 합쳤습니다.</p>
+      <p class="en" lang="en">Instead of adding features, the design makes the first action obvious. Of three first-round directions, the most intuitive one for first-time users won, folding in the strengths of the other two.</p>
+    </div>
+    <div class="kpi"><article><span>01</span><b class="k">모드 구분</b><p class="k">모드를 입력창 위에 붙여, 고르고 바로 입력합니다.</p></article><article><span>02</span><b class="k">결과 위계와 근거</b><p class="k">유사도 순으로 쓸 답과 출처를 먼저 보여줍니다.</p></article><article><span>03</span><b class="k">끊김 없는 연결</b><p class="k">고른 답이 그대로 초안의 재료가 됩니다.</p></article></div>
+    <figure class="full"><img src="img/ux-search.jpg" alt="검색 모드 화면: 모드 토글과 입력창, 추천 카드" loading="lazy"><figcaption>Search</figcaption></figure>
+    <figure class="full"><img src="img/ux-draft.jpg" alt="생성 모드 화면: 고른 코멘트로 답변 초안 만들기" loading="lazy"><figcaption>Draft</figcaption></figure>
+    <figure class="full"><img src="img/ux-admin.jpg" alt="관리자 화면: MOM 데이터 관리와 수정" loading="lazy"><figcaption>Admin</figcaption></figure>
 
-  <div class="px-sec rv">
-    <h3>Result</h3>
-    <p class="k">현업 요청 3가지를 모두 반영하고, 네 차례 디자인 리뷰를 거쳐 실제 업무 시나리오에 맞게 다듬었습니다. 6주 안에 실사용 지표는 확인하지 못해, 화면에서 확인할 수 있는 변화만 정리했습니다.</p>
-  </div>
-  <div class="px-cards rv">
-    <article class="pc r1"><header><span>화면 전환</span><b>2화면 → 1화면</b></header><footer class="k">검색 결과에서 코멘트를 고르면, 페이지를 옮기지 않고 같은 화면에서 초안 작성으로 이어집니다.</footer></article>
-    <article class="pc r2"><header><span>반복 입력</span><b>2회 → 1회</b></header><footer class="k">검색한 코멘트가 생성 입력창에 그대로 남아, 생성 단계에서 다시 입력하지 않습니다.</footer></article>
-    <article class="pc r3"><header><span>근거 확인</span><b>별도 탐색 → 표 안</b></header><footer class="k">유사도와 문서 번호를 결과 표에 함께 보여줘, 다른 화면 없이 답변 근거를 확인합니다.</footer></article>
-  </div>
-  <div class="px-voice rv k">
-    <blockquote>“원래 하던 업무 흐름에서 바로 쓸 수 있으면, 굳이 따로 AI를 배울 필요는 없겠네요.”<cite>3차 리뷰 · 기술영업 실무자</cite></blockquote>
-    <blockquote>“결과를 바로 수정하고 이어서 작업할 수 있으니까, 다시 입력할 필요가 없겠네요.”<cite>최종 발표 · 현업 담당자</cite></blockquote>
-    <blockquote>“생성한 결과에서 바로 수정하고 문서화까지 할 수 있어서 편한 것 같아요.”<cite>3차 리뷰 · 기술영업 실무자</cite></blockquote>
-  </div>
+    <div class="st">
+      <h3>What changed</h3>
+      <p class="k">현업 요청 3가지를 모두 반영하고, 네 차례 디자인 리뷰를 거쳐 실제 업무 시나리오에 맞게 다듬었습니다. 6주 안에 실사용 지표는 확인하지 못해, 화면에서 확인할 수 있는 변화만 정리했습니다.</p>
+      <p class="en" lang="en">All three requests from the field made it in, refined through four design reviews against real scenarios. Usage metrics weren’t available within six weeks, so these are the changes you can see on screen.</p>
+    </div>
+    <div class="kpi"><article class=on><span>화면 전환</span><b class="k">2화면 → 1화면</b><p class="k">검색 결과에서 코멘트를 고르면, 페이지를 옮기지 않고 같은 화면에서 초안 작성으로 이어집니다.</p></article><article><span>반복 입력</span><b class="k">2회 → 1회</b><p class="k">검색한 코멘트가 생성 입력창에 그대로 남아, 생성 단계에서 다시 입력하지 않습니다.</p></article><article><span>근거 확인</span><b class="k">별도 탐색 → 표 안</b><p class="k">유사도와 문서 번호를 결과 표에 함께 보여줘, 다른 화면 없이 답변 근거를 확인합니다.</p></article></div>
+    <div class="quotes k">
+      <blockquote>“원래 하던 업무 흐름에서 바로 쓸 수 있으면, 굳이 따로 AI를 배울 필요는 없겠네요.”<cite>3차 리뷰 · 기술영업 실무자</cite></blockquote>
+      <blockquote>“결과를 바로 수정하고 이어서 작업할 수 있으니까, 다시 입력할 필요가 없겠네요.”<cite>최종 발표 · 현업 담당자</cite></blockquote>
+      <blockquote>“생성한 결과에서 바로 수정하고 문서화까지 할 수 있어서 편한 것 같아요.”<cite>3차 리뷰 · 기술영업 실무자</cite></blockquote>
+    </div>
 
-  <div class="body">
     <a class="bridge k rv" href="#solab">
       <div class="br-t"><span>Next · Part 02 Branding</span><p>AI가 일하는 중인지,<br>멈춘 건지 알 수 없었습니다.</p><small>답을 찾는 동안 화면이 그대로라, 실무자는 다시 누르거나 창을 닫았습니다. 그래서 캐릭터가 지금 하는 일을 알려주도록 만들었습니다.</small></div>
       <div class="br-v" aria-hidden="true">
-        <img class="t3" src="img/sola-cover.jpg" alt="">
+        <img class="t3" src="img/sola-bcard.jpg" alt="">
         <img class="t2" src="img/sola-hero.jpg" alt="">
-        <img class="t1" src="img/sola-states.jpg" alt="">
+        <img class="t1" src="img/sola-card2.jpg" alt="">
         <span class="br-tag">Preview · 7 states · Launch</span>
       </div>
       <em>챗봇 캐릭터 · 인터랙션 보기<span class="arr" aria-hidden="true"></span></em>
