@@ -174,12 +174,43 @@ nav a:hover,nav a.on{color:var(--ink)}
 .px-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .px-grid .wk{position:relative;container-type:inline-size}
 .sxc{position:absolute;inset:0;container-type:inline-size;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .45s;pointer-events:none}
-.wk:hover .sxc{transform:scale(1.04)}
-@media(hover:hover){.px-grid:hover .wk:not(:hover) .sxc{filter:brightness(.55) saturate(.7)}}
+.wk:hover .sxc,.wk:hover .uxc{transform:scale(1.04)}
+@media(hover:hover){.px-grid:hover .wk:not(:hover) .sxc,.px-grid:hover .wk:not(:hover) .uxc{filter:brightness(.55) saturate(.7)}}
 .sxo{position:absolute;left:30.71%;top:29.28%;width:17.25%;aspect-ratio:1}
 .sxt{position:absolute;left:51.83%;top:34.6%;margin:0;font:500 6.333cqi/1 "Pretendard","42dot Sans",sans-serif;letter-spacing:0;color:#fafafa;white-space:nowrap}
 .sxt span.ty::after{content:"";display:inline-block;width:.06em;height:.95em;margin-left:.06em;vertical-align:-.12em;background:#fff;animation:sxCar .8s steps(1) infinite}
 @keyframes sxCar{50%{opacity:0}}
+/* 홈 카드: SOLA UX/UI — 화면 모서리를 크게 잘라 보여주고, 호버하면 질문이 입력되고 답이 만들어진다 */
+.uxc{position:absolute;inset:0;container-type:inline-size;pointer-events:none;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .45s;background:#f2f2f2;font-family:"Pretendard","42dot Sans",sans-serif;letter-spacing:0}
+.uxc svg{position:static!important;transform:none!important;width:100%!important;height:100%!important;opacity:1!important}
+.uxf{position:absolute;left:9cqi;top:17cqi;right:-8cqi;bottom:-30cqi;transition:transform .9s cubic-bezier(.2,.7,.2,1);padding:.9cqi 0 0 .9cqi;border-radius:4.2cqi 0 0 0;background:linear-gradient(135deg,#d7dadd,#9fa4a9 45%,#cfd2d5)}
+.uxb{height:100%;padding:1.6cqi 0 0 1.6cqi;border-radius:3.2cqi 0 0 0;background:#000}
+.uxs{position:relative;height:100%;overflow:hidden;border-radius:1.4cqi 0 0 0;background:radial-gradient(60cqi 34cqi at 62% 74%,rgba(88,64,236,.34),transparent 70%),radial-gradient(46cqi 30cqi at 18% 82%,rgba(16,92,255,.3),transparent 70%),#0c0d12}
+.uxs::before{content:"";position:absolute;left:0;top:0;right:0;height:5.2cqi;background:#111218}
+.uxs::after{content:"";position:absolute;left:3cqi;top:1.9cqi;width:1.4cqi;height:1.4cqi;border-radius:50%;background:#2c2d33;box-shadow:2.2cqi 0 #2c2d33,4.4cqi 0 #2c2d33}
+.uxhi{position:absolute;left:7cqi;top:11.5cqi;display:flex;align-items:center;gap:2.4cqi;margin:0;font-size:4.6cqi;line-height:1;color:#e9e9ee;white-space:nowrap}
+.uxo{width:9.4cqi;aspect-ratio:1;flex:none}
+.uxhi span.ty::after{content:"";display:inline-block;width:.07em;height:.95em;margin-left:.08em;vertical-align:-.12em;background:#fff;animation:sxCar .8s steps(1) infinite}
+.uxh{position:absolute;left:7cqi;top:25cqi;margin:0;font-weight:700;font-size:10.6cqi;line-height:1.2;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.uxh b{font-weight:700;background:linear-gradient(90deg,#3d7bff,#8b3dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.uxt{position:absolute;left:7cqi;top:55cqi;display:flex;padding:.7cqi;border-radius:99px;background:#26272d;font-weight:600;font-size:3.8cqi;line-height:1;color:#9a9ba3}
+.uxt i{position:absolute;left:.7cqi;top:.7cqi;bottom:.7cqi;width:calc(50% - .7cqi);border-radius:99px;background:linear-gradient(90deg,#2f5bff,#8a2dff);box-shadow:0 0 3cqi rgba(110,70,255,.6);transition:transform .55s cubic-bezier(.6,0,.2,1)}
+.uxt span{position:relative;width:19cqi;padding:2cqi 0;text-align:center;transition:color .4s}
+.uxt span:first-of-type{color:#fff}
+.uxc.gen .uxt i{transform:translateX(100%)}.uxc.gen .uxt span:first-of-type{color:#9a9ba3}.uxc.gen .uxt span:last-of-type{color:#fff}
+.uxi{position:absolute;left:7cqi;right:-4cqi;top:69cqi;height:33cqi;border-radius:3.4cqi 0 0 3.4cqi;background:#050507;box-shadow:0 0 0 .3cqi rgba(96,92,255,.55),0 -1.2cqi 5cqi rgba(90,70,255,.28);transition:box-shadow .5s}
+.uxc.gen .uxi{box-shadow:0 0 0 .3cqi rgba(130,96,255,.9),0 -1.4cqi 7cqi rgba(110,70,255,.5)}
+.uxq{position:absolute;left:5cqi;right:4cqi;top:5.4cqi;margin:0;font-size:4.3cqi;line-height:1.35;color:#7d7e87;white-space:nowrap;overflow:hidden;transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.uxq.on{color:#fff}.uxq.ty::after{content:"";display:inline-block;width:.07em;height:.95em;margin-left:.06em;vertical-align:-.12em;background:#fff;animation:sxCar .8s steps(1) infinite}
+.uxq.out{opacity:0;transform:translateY(-1.5cqi)}
+.uxp{position:absolute;left:5cqi;bottom:4.4cqi;padding:1.9cqi 3.6cqi;border-radius:99px;background:#3a3b42;font-weight:600;font-size:3.4cqi;line-height:1;color:#c9cad1;white-space:nowrap;transition:background .4s,color .4s}
+.uxp.on{background:#1f47e6;color:#fff}
+.uxg{position:absolute;left:66cqi;bottom:3.6cqi;width:10cqi;aspect-ratio:1;border-radius:50%;background:#2a2550;transition:background .4s,box-shadow .4s,transform .3s}
+.uxg::after{content:"";position:absolute;inset:0;margin:auto;width:4cqi;height:4cqi;background:#fff;opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+.uxg.on{background:linear-gradient(135deg,#2f5bff,#8a2dff);box-shadow:0 0 4cqi rgba(120,80,255,.8)}.uxg.on::after{opacity:1}
+.uxg.go{transform:scale(.86)}
+.wk:hover .uxf,.uxc.play .uxf{transform:translateY(-15cqi)}
+.uxq.ans{color:#9fb6ff}
 
 .px-grid .wk .th{aspect-ratio:3/4}
 .px-grid .wk .th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78));opacity:0;transition:opacity .45s cubic-bezier(.2,.7,.2,1)}
@@ -1355,7 +1386,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 {
 const W=[
  {id:'kohaeng',t:'Kohaeng',c:'코행 · 전북대학교',tg:['Branding'],y:'2026',img:'img/kh-card.jpg',col:'#7650E5',f:1},
- {id:'sola',t:'SOLA',c:'삼성중공업',tg:['UX/UI'],y:'2025',img:'img/sola-card.jpg',pos:'50% 50%',col:'var(--blue)',f:1},
+ {id:'sola',t:'SOLA',c:'삼성중공업',tg:['UX/UI'],y:'2025',ux:1,col:'#f2f2f2',f:1},
  {id:'solab',t:'SOLA Branding',c:'삼성중공업',tg:['Branding','Graphic'],y:'2025',img:'img/sola-card2p.jpg',pos:'50% 50%',col:'var(--blue)',f:1,live:1},
  {id:'hmachine',t:'H Machines',c:'H Machines',tg:['Branding','Graphic'],y:'2023',img:'img/hm-card.jpg',col:'var(--sand)',f:1},
  {id:'roban',t:'Roban',c:'법무법인 로반',tg:['Branding'],y:'2025',img:'img/rb-card.jpg',col:'#872340',f:1},
@@ -1365,8 +1396,9 @@ const W=[
 const CL=[['삼성중공업','Samsung Heavy Industries'],['네이버','Naver'],['아모레퍼시픽','Amorepacific'],['관악구청','Gwanak-gu Office'],['법무법인 로반','Roban Law Firm'],['H Machines','H Machines'],['마인드카페','Mindcafe']];
 const $=id=>document.getElementById(id);
 const mark='<svg viewBox="0 0 1120 1120" aria-hidden="true"><rect x="165" y="0" width="793" height="102" fill="#000"/><rect x="1018" y="162" width="102" height="793" fill="#000"/><rect x="163" y="1016" width="794" height="102" fill="rgba(0,0,0,.3)"/><rect x="0" y="162" width="103" height="793" fill="rgba(0,0,0,.3)"/><polygon points="173,875 876,172 948,243 245,946" fill="#000"/></svg>';
+const UXC='<div class="uxc" role="img" aria-label="SOLA UX/UI 화면"><div class="uxf"><div class="uxb"><div class="uxs"><p class="uxhi"><span class="uxo"></span><span class="uxw">안녕하세요! SOLA예요.</span></p><p class="uxh">필요한 <b>답변</b>을<br>만들어보세요.</p><div class="uxt"><i></i><span>검색하기</span><span>생성하기</span></div><div class="uxi"><p class="uxq">선주 코멘트를 붙여넣으세요</p><span class="uxp">호선 선택하기 ⌄</span><span class="uxg"></span></div></div></div></div></div>';
 const row=w=>{const tag=w.id?'a':'div';return `<${tag} class="wk${w.id?'':' soon'}" ${w.id?`href="#${w.id}"`:''} style="--c:${w.col}" data-tg="${w.tg.join(',')}">
- <div class="th">${w.img?`<img src="${w.img}" alt="${w.t}" loading="lazy" style="object-position:${w.pos||'50% 50%'}">`:mark}${w.live?'<div class="sxc" aria-hidden="true"><div class="sxo"></div><p class="sxt"><span>안녕하세요! SOLA예요</span></p></div>':''}</div>
+ <div class="th">${w.ux?UXC:w.img?`<img src="${w.img}" alt="${w.t}" loading="lazy" style="object-position:${w.pos||'50% 50%'}">`:mark}${w.live?'<div class="sxc" aria-hidden="true"><div class="sxo"></div><p class="sxt"><span>안녕하세요! SOLA예요</span></p></div>':''}</div>
  <div class="tt${/[가-힣]/.test(w.t)?' k':''}">${w.t}<span class="arr" aria-hidden="true"></span></div>
  <div class="mt"><span class="k">${w.c}</span><span>${w.tg.join(' · ')}</span><span class="yr">${w.y||'—'}</span></div></${tag}>`};
 $('feat').innerHTML=W.map(row).join('');
@@ -1452,6 +1484,26 @@ addEventListener('hashchange',route);route();
    [...TXT].forEach((ch,i)=>tm.push(setTimeout(()=>{sp.textContent=TXT.slice(0,i+1)},280+i*75)));
    tm.push(setTimeout(()=>{orb.blink();k=1;cyc=setInterval(()=>{orb.to(seq[k%seq.length],600);k++},1100)},280+TXT.length*75+300))});
   card.addEventListener('mouseleave',()=>{clear();sp.classList.remove('ty');sp.textContent=TXT;orb.to('neutral',500)});
+ });
+ /* 홈 카드: SOLA UX/UI — 생성 모드로 바뀌고, 질문이 입력되고, 구슬이 답을 만든다 */
+ document.querySelectorAll('.uxc').forEach(c=>{const card=c.closest('.wk'),orb=SolaOrb(c.querySelector('.uxo'),'neutral'),
+  hi=c.querySelector('.uxw'),q=c.querySelector('.uxq'),chip=c.querySelector('.uxp'),go=c.querySelector('.uxg');
+  const HI='안녕하세요! SOLA예요.',PH='선주 코멘트를 붙여넣으세요',Q='Cargo tank shall be provided with…';let tm=[];
+  const at=(ms,f)=>tm.push(setTimeout(f,ms));
+  const type=(el,txt,t0,sp)=>{at(t0,()=>{el.textContent='';el.classList.add('ty')});[...txt].forEach((ch,i)=>at(t0+40+i*sp,()=>{el.textContent=txt.slice(0,i+1)}));return t0+40+txt.length*sp};
+  function reset(){tm.forEach(clearTimeout);tm=[];c.classList.remove('gen','play');chip.classList.remove('on');chip.textContent='호선 선택하기 ⌄';go.classList.remove('on','go');
+   q.classList.remove('on','ty','out','ans');q.textContent=PH;hi.classList.remove('ty');hi.textContent=HI;orb.to('neutral',450)}
+  function play(){reset();c.classList.add('play');orb.to('active',450);
+   at(250,()=>c.classList.add('gen'));
+   at(700,()=>{chip.classList.add('on');chip.textContent='SN2412 ⌄'});
+   at(1000,()=>q.classList.add('on'));let t=type(q,Q,1000,45);
+   at(t+150,()=>{q.classList.remove('ty');go.classList.add('on')});
+   at(t+550,()=>go.classList.add('go'));at(t+750,()=>{go.classList.remove('go');q.classList.add('out');orb.to('processing',600)});
+   t=type(hi,'답변을 만들고 있어요…',t+800,55);
+   at(t+1300,()=>{orb.to('completed',600);go.classList.remove('on');q.textContent='초안 1건 · 참고 문서 3개';q.classList.remove('out');q.classList.add('ans')});
+   t=type(hi,'초안이 준비됐어요.',t+1400,55);at(t+400,()=>{hi.classList.remove('ty');orb.blink()})}
+  if(matchMedia('(hover:hover)').matches){card.addEventListener('mouseenter',play);card.addEventListener('mouseleave',reset)}
+  else if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let done=0;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!done){done=1;play()}}),{threshold:.6}).observe(card)}
  });
  /* SOLA 런칭 무대: 상태가 바뀌면 구슬 색, 눈, 문장이 같이 바뀐다 */
  {const hero=document.getElementById('sbHero');if(hero){
