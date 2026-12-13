@@ -189,6 +189,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .fake.tap::after{animation:tap .45s ease}
 @keyframes tap{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.8);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body.solo .chap{display:none}
 </style>
 </head>
 <body>
@@ -445,10 +446,11 @@ async function ch4(id){setAdmin(true);show('vAdm');buildAdm();fake.style.left='7
   await tap($('eC'),id,.4,.5);$('eC').textContent='Vent mast shall be provided for each cargo tank (rev.)';$('eC').classList.remove('flash');void $('eC').offsetWidth;$('eC').classList.add('flash');await S(1100);
   await tap($('save'),id);$('edit').classList.remove('open');row.classList.remove('on');await S(1300)}
 const CHS=[[ch1,9500],[ch2,5200],[ch3,9000],[ch4,9500]];
+const SOLO=(location.hash.match(/c=(\d)/)||[])[1];if(SOLO!=null)document.body.classList.add('solo');
 async function startAuto(c){auto=true;$('ppi').setAttribute('d',ICON_PAUSE);$('play').setAttribute('aria-label','자동 재생 멈춤');const id=++run;
-  try{for(let k=c;;k=(k+1)%4){if(!auto||id!==run)break;bar(k,CHS[k][1]);await CHS[k][0](id);if(id!==run)break}}catch(e){fake.classList.remove('on')}}
+  try{for(let k=c;;k=SOLO!=null?c:(k+1)%4){if(!auto||id!==run)break;if(SOLO!=null&&(k===1||k===2)){setAdmin(false);reset()}bar(k,CHS[k][1]);await CHS[k][0](id);if(id!==run)break;if(SOLO!=null)await S(900)}}catch(e){fake.classList.remove('on')}}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){auto=false;$('ppi').setAttribute('d',ICON_PLAY);reset()}
-else setTimeout(()=>startAuto(0),600);
+else setTimeout(()=>startAuto(SOLO!=null?+SOLO:0),600);
 </script>
 </body>
 </html>

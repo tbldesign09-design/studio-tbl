@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOLA 모바일 웹</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* SOLA 모바일 웹. 390×844 화면을 iframe 폭에 맞춰 축소. #s=0 홈 · 1 검색 결과 · 2 초안 */
+:root{--blue:#2f6bff;--violet:#7a3cff;--ink:#14161c;--mute:#7b8190;--soft:#f4f6fa}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#f4f6fa;overflow:hidden}
+body{font:15px/1.5 "42dot Sans","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.st{position:relative;width:390px;height:844px;transform-origin:0 0;background:var(--soft);overflow:hidden}
+.sb{height:50px;display:flex;align-items:center;justify-content:space-between;padding:14px 28px 0;font-weight:700;font-size:15px}
+.sb i{display:inline-block;width:26px;height:12px;border:2px solid #14161c;border-radius:4px;position:relative}.sb i::after{content:"";position:absolute;inset:2px;right:6px;background:#14161c;border-radius:1px}
+.top{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.top .mn{width:22px;height:14px;border-top:2.5px solid #14161c;border-bottom:2.5px solid #14161c;position:relative}.top .mn::after{content:"";position:absolute;left:0;right:5px;top:3.5px;border-top:2.5px solid #14161c}
+.top .lg{font:800 17px/1 "42dot Sans",sans-serif;letter-spacing:.06em}
+.top .av{width:32px;height:32px;border-radius:50%;background:#e6ecff;color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:13px}
+.v{position:absolute;inset:104px 0 0;transition:opacity .45s,transform .45s}
+.v.hide{opacity:0;transform:translateY(16px);pointer-events:none}
+/* 홈 */
+.hm{display:flex;flex-direction:column;align-items:center;padding:70px 22px 0;text-align:center}
+.hm .o{width:58px;height:58px;margin-bottom:14px}
+.hm .hi{font-weight:700;font-size:16px;margin:0}
+.hm h1{margin:6px 0 26px;font-size:28px;line-height:1.25;letter-spacing:-.03em;font-weight:800}
+.hm h1 em{font-style:normal;background:linear-gradient(90deg,#2f6bff,#7a3cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tg{display:inline-flex;padding:4px;border-radius:99px;background:#e9ecf3;margin-bottom:22px}
+.tg span{padding:9px 18px;border-radius:99px;font-weight:700;font-size:14px;color:#a3a9b6;transition:.3s}
+.tg span.on{background:linear-gradient(90deg,#2f6bff,#4a7dff);color:#fff;box-shadow:0 4px 12px rgba(47,107,255,.3)}
+.tg span.on.g{background:linear-gradient(90deg,#5b3cff,#8a3cff)}
+.qc{display:flex;gap:10px;width:100%;overflow:hidden}
+.qc div{flex:0 0 150px;text-align:left;padding:14px;border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(20,30,60,.05);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.qc b{display:block;font-size:14px;margin-bottom:4px}.qc small{color:var(--mute);font-size:12px}
+.in{position:absolute;left:14px;right:14px;bottom:30px;padding:14px 14px 12px;border-radius:22px;background:#fff;border:1.5px solid #cfd9ff;box-shadow:0 8px 28px rgba(47,107,255,.12);transition:border-color .3s}
+.in.g{border-color:#d7c9ff}
+.in .tx{min-height:44px;font-size:15px;color:var(--ink)}.in .tx.ph{color:#a3a9b6}
+.in .tx .car{display:inline-block;width:2px;height:17px;background:var(--blue);vertical-align:-3px;animation:c .8s steps(1) infinite}@keyframes c{50%{opacity:0}}
+.in .rw{display:flex;align-items:center;gap:8px}
+.chip{padding:7px 12px;border-radius:99px;background:#f0f2f7;font-size:12.5px;font-weight:600;color:#555b68;transition:.3s}.chip.on{background:#e6ecff;color:var(--blue)}
+.sp{flex:1}.send{width:36px;height:36px;border-radius:50%;background:#dfe3ec;display:grid;place-items:center;transition:.3s}.send.on{background:linear-gradient(135deg,#2f6bff,#7a3cff)}.send svg{width:16px;height:16px}
+/* 결과 */
+.rs{padding:6px 14px 0}
+.bub{display:flex;align-items:center;gap:10px;margin:4px 4px 14px}.bub .o{width:30px;height:30px;flex:none}.bub p{margin:0;font-weight:600;font-size:14.5px}
+.q{margin:0 4px 12px;padding:10px 14px;border-radius:14px;background:#2f6bff;color:#fff;font-size:13.5px;align-self:flex-end;max-width:85%;margin-left:auto;width:fit-content}
+.cards{display:grid;gap:10px}
+.rc{position:relative;padding:14px 14px 14px 46px;border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(20,30,60,.05);border:1.5px solid transparent;transition:border-color .3s,transform .5s,opacity .5s}
+.rc.in0{opacity:0;transform:translateY(14px)}
+.rc .ck{position:absolute;left:14px;top:16px;width:20px;height:20px;border-radius:6px;border:2px solid #c9cfdb;transition:.25s}
+.rc.on{border-color:#2f6bff}.rc.on .ck{background:#2f6bff;border-color:#2f6bff}.rc.on .ck::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.rc .hd{display:flex;align-items:center;gap:6px;margin-bottom:6px}.rc .sim{padding:2px 8px;border-radius:99px;background:#e6ecff;color:var(--blue);font-weight:700;font-size:11.5px}.rc .it{font-size:12px;color:var(--mute)}
+.rc p{margin:0;font-size:13px;line-height:1.5;color:#2b2f3a}.rc .rf{margin-top:6px;font-size:11.5px;color:#9aa0ad}
+.cta{position:absolute;left:14px;right:14px;bottom:30px;height:54px;border-radius:16px;background:#14161c;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;transform:translateY(90px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.cta.on{transform:none}.cta b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#2f6bff;font-size:12px}
+/* 초안 */
+.dr{padding:6px 14px 0}
+.sts{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:#fff;box-shadow:0 2px 10px rgba(20,30,60,.05);margin-bottom:12px}
+.sts .o{width:42px;height:42px;flex:none}.sts b{display:block;font-size:13px}.sts span{font-size:13.5px;color:#3a3f4b}
+.doc{padding:16px;border-radius:18px;background:#fff;box-shadow:0 2px 10px rgba(20,30,60,.05);min-height:300px}
+.doc h4{margin:0 0 10px;font-size:13px;color:var(--mute);font-weight:600}
+.doc p{margin:0 0 10px;font-size:13.5px;line-height:1.6}
+.doc .ref{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:99px;background:#efe9ff;color:#6a3cff;font-size:11px;font-weight:700;vertical-align:1px}
+.act{position:absolute;left:14px;right:14px;bottom:30px;display:flex;gap:8px;opacity:0;transform:translateY(20px);transition:.45s}
+.act.on{opacity:1;transform:none}
+.act span{flex:1;height:50px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:14.5px;background:#fff;box-shadow:0 2px 10px rgba(20,30,60,.06)}
+.act span.p{background:linear-gradient(90deg,#2f6bff,#7a3cff);color:#fff}
+.hbar{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:5px;background:#14161c}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="st" id="st">
+  <div class="sb"><span>9:41</span><i></i></div>
+  <div class="top"><span class="mn"></span><span class="lg">SOLA</span><span class="av">김</span></div>
+
+  <section class="v" id="vH">
+    <div class="hm">
+      <div class="o" id="oH"></div>
+      <p class="hi">안녕하세요! SOLA예요.</p>
+      <h1>필요한 <em id="hw">코멘트</em>를<br>찾아보세요.</h1>
+      <div class="tg"><span class="on" id="tS">검색하기</span><span id="tG">생성하기</span></div>
+      <div class="qc" id="qc"><div><b>🔧 유지 보수</b><small>용접 및 선박 불량 확인</small></div><div><b>🛡 품질 승인</b><small>도면 대비 배관 위치</small></div><div><b>⚓ 테스트/운전</b><small>테스트 항목 누락 여부</small></div></div>
+    </div>
+    <div class="in" id="inp"><div class="tx ph" id="tx">선주 코멘트를 붙여넣으세요</div><div class="rw"><span class="chip" id="chip">호선 선택 ▾</span><span class="sp"></span><span class="send" id="send"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+  </section>
+
+  <section class="v hide" id="vR">
+    <div class="rs">
+      <div class="q">Each cargo tank shall be provided with a vent mast</div>
+      <div class="bub"><div class="o" id="oR"></div><p id="rMsg">AI가 조건에 맞게 검색하고 있어요.</p></div>
+      <div class="cards" id="cards"></div>
+    </div>
+    <div class="cta" id="cta">초안 만들기 <b id="cnt">0</b></div>
+  </section>
+
+  <section class="v hide" id="vD">
+    <div class="dr">
+      <div class="sts"><div class="o" id="oD"></div><div><b id="dN">Processing</b><span id="dMsg">AI가 찾은 자료로 답변을 만들고 있어요.</span></div></div>
+      <div class="doc"><h4>답변 초안 · SN2711</h4><div id="dtx"></div></div>
+    </div>
+    <div class="act" id="act"><span>다시 생성</span><span class="p">복사하기</span></div>
+  </section>
+  <div class="hbar"></div>
+</div>
+<script>
+{
+ window.SOLA_ST={
+  neutral:{t:'#5a95fd',b:'#0a5ae6',e:'#1b62ef',eye:0},
+  active:{t:'#5a95fd',b:'#085bea',e:'#185ef0',eye:1},
+  processing:{t:'#3ec3f4',b:'#5249d2',e:'#4b66df',eye:0},
+  positive:{t:'#8880ea',b:'#4a3fcb',e:'#4f45d3',eye:0},
+  completed:{t:'#857cee',b:'#453cc6',e:'#4a40d4',eye:1},
+  warning:{t:'#fdb24a',b:'#ef7c02',e:'#ef8810',eye:0},
+  error:{t:'#f07460',b:'#cc331d',e:'#d43b25',eye:2}};
+ const EYE=[{ex:.174,ew:.116,eh:.316,er:.058},{ex:.197,ew:.174,eh:.471,er:.087},{ex:.1275,ew:.5,eh:.161,er:.08}];
+ const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),rgb=a=>`rgb(${a.map(v=>Math.round(v)).join(',')})`,lerp=(a,b,t)=>a+(b-a)*t,lerpA=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t));
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ let orbN=0;
+ window.SolaOrb=function(host,st0){
+  const id='so'+(orbN++),NS='http://www.w3.org/2000/svg';
+  const inner=`<defs><linearGradient id="${id}g" x1=".3" y1="0" x2=".7" y2="1"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient>
+   <radialGradient id="${id}s" cx=".3" cy=".17" r=".22"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+   <radialGradient id="${id}r" cx=".5" cy=".5" r=".5"><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></radialGradient>
+   <radialGradient id="${id}d" cx=".62" cy=".78" r=".55"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+   <circle r="1" fill="url(#${id}g)"/><g class="gl"><circle r="1" fill="url(#${id}d)"/><circle r="1" fill="url(#${id}r)"/><circle r="1" fill="url(#${id}s)"/></g>
+   <rect class="fc" x="-.59" y="-.335" width="1.18" height=".68" rx=".17" fill="#fff"/>
+   <rect class="e1"/><rect class="e2"/>`;
+  if(host instanceof SVGElement){host.innerHTML=inner}else{host.innerHTML=`<svg viewBox="-1.035 -1.035 2.07 2.07" aria-hidden="true" style="display:block;width:100%;height:100%;overflow:visible">${inner}</svg>`}
+  const sv=host instanceof SVGElement?host:host.firstElementChild,stops=sv.querySelectorAll('#'+id+'g stop'),gl=sv.querySelector('.gl'),fc=sv.querySelector('.fc'),e1=sv.querySelector('.e1'),e2=sv.querySelector('.e2');
+  let cur=null,raf=0,blinkT=0,blinkOn=true;
+  function paramsOf(k){const s=SOLA_ST[k];return {t:hx(s.t),b:hx(s.b),e:hx(s.e),...EYE[s.eye],gl:1,fc:1,cy:.012,blink:s.eye!==2}}
+  function draw(p,bl=0){stops[0].setAttribute('stop-color',rgb(p.t));stops[1].setAttribute('stop-color',rgb(p.b));stops[2].setAttribute('stop-color',rgb(p.b.map(v=>v*.8)));
+   gl.setAttribute('opacity',p.gl);fc.setAttribute('opacity',p.fc);
+   const eh=p.eh*(1-bl*.9);
+   [[e1,-1],[e2,1]].forEach(([r,sg])=>{r.setAttribute('x',sg*p.ex-p.ew/2);r.setAttribute('y',p.cy-eh/2);r.setAttribute('width',p.ew);r.setAttribute('height',eh);r.setAttribute('rx',Math.min(p.er,eh/2));r.setAttribute('fill',rgb(p.e))})}
+  function mix(a,b,t){const o={};for(const k in a)o[k]=Array.isArray(a[k])?lerpA(a[k],b[k],t):(typeof a[k]==='number'?lerp(a[k],b[k],t):(t<.5?a[k]:b[k]));return o}
+  function to(target,dur=650){const from=cur||target;const tgt=typeof target==='string'?paramsOf(target):target;const f=cur||tgt;const t0=performance.now();cancelAnimationFrame(raf);
+   (function step(now){const t=Math.min(1,(now-t0)/dur),k=ease(t);cur=mix(f,tgt,k);
+    draw(cur);if(t<1)raf=requestAnimationFrame(step)})(t0)}
+  function blink(){if(!cur||!cur.blink||!blinkOn)return;const t0=performance.now();(function s(now){const t=Math.min(1,(now-t0)/220);draw(cur,Math.sin(Math.PI*t));if(t<1)requestAnimationFrame(s)})(t0)}
+  cur=paramsOf(st0||'neutral');draw(cur);
+  return {to,blink,draw,mix,paramsOf,get cur(){return cur},set cur(v){cur=v},setBlink(v){blinkOn=v},el:sv};
+ };
+
+
+}
+const $=id=>document.getElementById(id),S=ms=>new Promise(r=>setTimeout(r,ms));
+const st=$('st');function fit(){const k=innerWidth/390;st.style.transform=`scale(${k})`}addEventListener('resize',fit);fit();
+const oH=SolaOrb($('oH'),'neutral'),oR=SolaOrb($('oR'),'processing'),oD=SolaOrb($('oD'),'processing');
+const show=id=>['vH','vR','vD'].forEach(v=>$(v).classList.toggle('hide',v!==id));
+const RC=[['92%','Cargo tanks and Cargo area','Each cargo tank shall be provided with a vent mast connected to safety valves.','SN2604 · 2024.03'],['89%','Cargo tanks and Cargo area','Vent mast to be installed per tank, height as per class rule.','SN2488 · 2023.11'],['84%','Cargo pump','Pump room ventilation shall be independent from cargo area.','SN2310 · 2023.07'],['78%','See trial','Vent mast test to be witnessed by owner during sea trial.','SN2302 · 2023.02']];
+const Q='Each cargo tank shall be provided with a vent mast';
+const DR=[['Each cargo tank will be provided with an independent vent mast, connected to the tank safety valves.','SN2604'],['Mast height and location will follow class rules and be confirmed in the piping drawing.','SN2488'],['The arrangement will be witnessed by the owner during sea trial.','SN2302']];
+async function home(){show('vH');oH.to('neutral',300);$('tS').classList.add('on');$('tG').classList.remove('on','g');$('hw').textContent='코멘트';$('inp').classList.remove('g');
+  const tx=$('tx');tx.className='tx ph';tx.textContent='선주 코멘트를 붙여넣으세요';$('chip').classList.remove('on');$('chip').textContent='호선 선택 ▾';$('send').classList.remove('on');
+  await S(900);oH.to('active',500);
+  $('tS').classList.remove('on');$('tG').classList.add('on','g');$('hw').textContent='답변';$('inp').classList.add('g');await S(1100);
+  $('tG').classList.remove('on','g');$('tS').classList.add('on');$('hw').textContent='코멘트';$('inp').classList.remove('g');await S(800);
+  $('qc').querySelectorAll('div').forEach(d=>d.style.transform='translateX(-80px)');await S(900);$('qc').querySelectorAll('div').forEach(d=>d.style.transform='');await S(500);
+  $('chip').classList.add('on');$('chip').textContent='SN2711 ▾';await S(500);
+  tx.className='tx';for(let i=1;i<=Q.length;i++){tx.innerHTML=Q.slice(0,i)+'<span class="car"></span>';await S(32)}
+  tx.textContent=Q;$('send').classList.add('on');oH.blink();await S(1600)}
+async function results(){show('vR');$('cta').classList.remove('on');$('cnt').textContent='0';oR.to('processing',300);$('rMsg').textContent='AI가 조건에 맞게 검색하고 있어요.';
+  const box=$('cards');box.innerHTML=RC.map((r,i)=>`<div class="rc in0" data-i="${i}"><span class="ck"></span><div class="hd"><span class="sim">${r[0]}</span><span class="it">${r[1]}</span></div><p>${r[2]}</p><div class="rf">${r[3]}</div></div>`).join('');
+  await S(1500);oR.to('positive',600);$('rMsg').textContent='비슷한 과거 답변 4개를 찾았어요.';
+  for(const c of box.children){c.classList.remove('in0');await S(130)}await S(900);
+  for(const i of [0,1]){box.children[i].classList.add('on');$('cnt').textContent=i+1;$('cta').classList.add('on');await S(700)}await S(1800)}
+async function draft(){show('vD');$('act').classList.remove('on');oD.to('processing',300);$('dN').textContent='Processing';$('dMsg').textContent='AI가 찾은 자료로 답변을 만들고 있어요.';
+  const b=$('dtx');b.innerHTML='';await S(900);
+  for(const [t,r] of DR){const p=document.createElement('p');b.append(p);for(let i=0;i<=t.length;i+=3){p.textContent=t.slice(0,i);await S(16)}const s=document.createElement('span');s.className='ref';s.textContent=r;p.append(s);await S(250)}
+  oD.to('completed',700);$('dN').textContent='Completed';$('dMsg').textContent='답변 초안이 준비됐어요. 확인해주세요.';$('act').classList.add('on');await S(2600)}
+const SC=[home,results,draft];
+const solo=(location.hash.match(/s=(\d)/)||[])[1];
+(async()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(['vH','vR','vD'][+(solo||0)]);return}
+  for(let k=+(solo||0);;k=solo!=null?k:(k+1)%3){await SC[k]()}})();
+</script>
+</body>
+</html>

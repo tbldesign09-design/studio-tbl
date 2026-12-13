@@ -762,6 +762,21 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .br-v.solo{aspect-ratio:auto;display:flex;justify-content:center;align-items:center}
 .br-v.solo img{position:static;width:min(100%,380px);aspect-ratio:3/4;transform:none;clip-path:none;border-radius:20px;filter:none}
 .bridge:hover .br-v.solo img{transform:scale(1.03) rotate(-1.5deg)}
+.sb .ftr{margin-top:clamp(96px,10vw,170px)}
+.sb .ftr-w{margin:0;font:800 clamp(72px,13.5vw,250px)/.82 "Hanken Grotesk",sans-serif;letter-spacing:-.055em;color:#fff}
+.sb .ftr-t{display:grid;justify-items:start;margin:clamp(18px,2vw,30px) 0 clamp(28px,3vw,48px) auto;max-width:440px}
+.sb .ftr-t span{margin-bottom:12px;font:700 12px/1 "Hanken Grotesk","42dot Sans",sans-serif;letter-spacing:.04em;color:#5d6ef5}
+.sb .ftr-t p{margin:0;font-size:clamp(14px,1.05vw,16px);line-height:1.7;color:#cfcfcf}
+.sb .ftr-t p.en{margin-top:6px;font:500 13px/1.6 "Hanken Grotesk",sans-serif;color:#6f6f6f}
+.sb .ftr-v{padding:clamp(16px,2.4vw,40px) clamp(12px,2.4vw,40px) 0;border-radius:20px;background:radial-gradient(90% 80% at 50% 0%,#1d2a66 0%,#0b0d18 60%,#050507 100%);overflow:hidden}
+.sb .ftr-v iframe{display:block;width:100%;aspect-ratio:1280/772;border:0;background:transparent}
+.sb .ftr-m{position:relative;display:flex;justify-content:center;align-items:center;gap:clamp(16px,3vw,56px);padding:clamp(40px,5vw,90px) 0;border-radius:20px;background:#0b0b0d;overflow:hidden}
+.sb .ftr-bg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 clamp(140px,26vw,480px)/1 "Hanken Grotesk",sans-serif;letter-spacing:-.06em;color:#141418;white-space:nowrap;pointer-events:none}
+.sb .phn{position:relative;width:clamp(180px,22vw,330px);aspect-ratio:390/844;padding:clamp(7px,.7vw,11px);border-radius:clamp(30px,3.2vw,50px);background:#0e0e10;box-shadow:inset 0 0 0 2px #2c2c31,0 40px 80px rgba(0,0,0,.6)}
+.sb .phn.up{transform:translateY(-6%)}
+.sb .phn::after{content:"";position:absolute;left:50%;top:clamp(14px,1.5vw,22px);width:30%;height:clamp(16px,1.6vw,24px);margin-left:-15%;border-radius:99px;background:#000}
+.sb .phn iframe{display:block;width:100%;height:100%;border:0;border-radius:clamp(24px,2.6vw,40px);background:#f4f6fa}
+@media(max-width:700px){.sb .ftr-t{margin-left:0}.sb .ftr-m{gap:10px;padding:28px 8px}.sb .phn{width:31%}.sb .phn:not(.up){}}
 .sb .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
 .sb .steps li{padding:clamp(22px,2.2vw,32px);border-radius:20px;background:#111}
 .sb .steps li.on{background:#1438d6}
@@ -871,13 +886,39 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 
     <div class="st">
       <h3>One screen, from search to draft</h3>
-      <p class="k">기능을 늘리기보다 첫 행동이 보이는 화면을 택했습니다. 1차 시안 세 방향 중 처음 쓰는 실무자에게 가장 잘 보이는 직관형을 고르고, 나머지 두 안의 장점을 합쳤습니다.</p>
-      <p class="en" lang="en">Instead of adding features, the design makes the first action obvious. Of three first-round directions, the most intuitive one for first-time users won, folding in the strengths of the other two.</p>
+      <p class="k">기능을 늘리기보다 첫 행동이 보이는 화면을 택했습니다.</p>
+      <p class="en" lang="en">Instead of adding features, the design makes the first action obvious.</p>
     </div>
-    <div class="kpi"><article><span>01</span><b class="k">모드 구분</b><p class="k">모드를 입력창 위에 붙여, 고르고 바로 입력합니다.</p></article><article><span>02</span><b class="k">결과 위계와 근거</b><p class="k">유사도 순으로 쓸 답과 출처를 먼저 보여줍니다.</p></article><article><span>03</span><b class="k">끊김 없는 연결</b><p class="k">고른 답이 그대로 초안의 재료가 됩니다.</p></article></div>
-    <figure class="full"><img src="img/ux-search.jpg" alt="검색 모드 화면: 모드 토글과 입력창, 추천 카드" loading="lazy"><figcaption>Search</figcaption></figure>
-    <figure class="full"><img src="img/ux-draft.jpg" alt="생성 모드 화면: 고른 코멘트로 답변 초안 만들기" loading="lazy"><figcaption>Draft</figcaption></figure>
-    <figure class="full"><img src="img/ux-admin.jpg" alt="관리자 화면: MOM 데이터 관리와 수정" loading="lazy"><figcaption>Admin</figcaption></figure>
+    <section class="ftr">
+      <h2 class="ftr-w" aria-hidden="true">SEARCH</h2>
+      <div class="ftr-t"><span>01 · 모드 구분</span><p class="k">검색인지 생성인지 먼저 고르고, 호선은 칩으로 붙여 바로 입력합니다.</p><p class="en" lang="en">Pick the mode, add the vessel as a chip, then type.</p></div>
+      <div class="ftr-v"><iframe class="solo" src="sola-ux.html#c=0" title="SOLA SEARCH 화면 동작" loading="lazy"></iframe></div>
+    </section>
+    <section class="ftr">
+      <h2 class="ftr-w" aria-hidden="true">SELECT</h2>
+      <div class="ftr-t"><span>02 · 결과 위계와 근거</span><p class="k">익숙한 표 그대로, 유사도 순으로 쓸 답과 근거를 먼저 보여줍니다.</p><p class="en" lang="en">The familiar table, ranked by similarity, with sources inline.</p></div>
+      <div class="ftr-v"><iframe class="solo" src="sola-ux.html#c=1" title="SOLA SELECT 화면 동작" loading="lazy"></iframe></div>
+    </section>
+    <section class="ftr">
+      <h2 class="ftr-w" aria-hidden="true">DRAFT</h2>
+      <div class="ftr-t"><span>03 · 끊김 없는 연결</span><p class="k">고른 답이 그대로 초안의 재료가 됩니다. 다시 입력하지 않아요.</p><p class="en" lang="en">Selected answers become the draft. No retyping.</p></div>
+      <div class="ftr-v"><iframe class="solo" src="sola-ux.html#c=2" title="SOLA DRAFT 화면 동작" loading="lazy"></iframe></div>
+    </section>
+    <section class="ftr">
+      <h2 class="ftr-w" aria-hidden="true">ADMIN</h2>
+      <div class="ftr-t"><span>04 · 관리자</span><p class="k">데이터를 영역별로 나누고, 옆 패널에서 바로 고칩니다.</p><p class="en" lang="en">Data split by area, edited in a side panel.</p></div>
+      <div class="ftr-v"><iframe class="solo" src="sola-ux.html#c=3" title="SOLA ADMIN 화면 동작" loading="lazy"></iframe></div>
+    </section>
+    <section class="ftr">
+      <h2 class="ftr-w" aria-hidden="true">MOBILE</h2>
+      <div class="ftr-t"><span>05 · 모바일 웹</span><p class="k">현장에서도 같은 흐름으로. 표는 카드로, 선택은 아래 버튼 하나로 바꿨습니다.</p><p class="en" lang="en">The same flow on the go: the table becomes cards, selection ends in one button.</p></div>
+      <div class="ftr-m">
+        <span class="ftr-bg" aria-hidden="true">SOLA</span>
+        <div class="phn"><iframe src="sola-m.html#s=0" title="SOLA 모바일 홈" loading="lazy"></iframe></div>
+        <div class="phn up"><iframe src="sola-m.html#s=1" title="SOLA 모바일 검색 결과" loading="lazy"></iframe></div>
+        <div class="phn"><iframe src="sola-m.html#s=2" title="SOLA 모바일 초안" loading="lazy"></iframe></div>
+      </div>
+    </section>
 
     <div class="st">
       <h3>What changed</h3>
