@@ -196,30 +196,7 @@ nav a:hover,nav a.on{color:var(--ink)}
 @keyframes uxDot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-1.2cqi);opacity:1}}
 .uxc.think .uxd{display:flex}.uxc.think .uxr p,.uxc.think .uxr small{display:none}
 .uxc .hid{opacity:0;transform:scale(.85) translateY(2cqi)}
-/* 홈 카드: Kohaeng — 폰 홈 화면의 앱 아이콘. 호버하면 아이콘이 눌리고 심볼 조각이 돈다 */
-.khc{position:absolute;inset:0;container-type:inline-size;pointer-events:none;background:#eeedf8;font-family:"Hanken Grotesk","Pretendard",sans-serif;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .45s}
-.wk:hover .khc{transform:scale(1.04)}
-@media(hover:hover){.px-grid:hover .wk:not(:hover) .khc{filter:brightness(.55) saturate(.7)}}
-.khc svg{position:static!important;transform:none!important;width:100%!important;height:100%!important;opacity:1!important}
-.khf{position:absolute;left:22cqi;top:12cqi;right:-30cqi;bottom:-30cqi;padding:1.1cqi;border-radius:17cqi;background:linear-gradient(135deg,#f1f1f4,#8d8e97 28%,#d9dadf 52%,#a2a3ab)}
-.khb{height:100%;padding:2.4cqi;border-radius:16cqi;background:#08080a}
-.khs{position:relative;height:100%;overflow:hidden;border-radius:13.6cqi;background:radial-gradient(70cqi 60cqi at 100% 100%,rgba(214,208,250,.9),transparent 65%),linear-gradient(165deg,#8783d6,#a39de4 55%,#b5aeec)}
-.khs::before{content:"9:41";position:absolute;left:12cqi;top:6.2cqi;font-weight:600;font-size:4.6cqi;line-height:1;color:#fff}
-.khs::after{content:"";position:absolute;left:47cqi;top:4.4cqi;width:34cqi;height:9cqi;border-radius:99px;background:#000}
-.khi{position:absolute;left:21cqi;top:30cqi;width:34cqi;aspect-ratio:1;border-radius:8cqi;background:#fff;box-shadow:0 2.4cqi 6cqi rgba(50,40,140,.22)}
-.khi .lg{position:absolute;left:24%;top:16%;width:52%;height:68%;overflow:visible}
-.khi .lg *{transform-box:view-box}
-.khl{position:absolute;left:21cqi;top:67cqi;width:34cqi;margin:0;text-align:center;font-weight:500;font-size:4.4cqi;line-height:1;color:#fff}
-.khc .kr{transform-origin:260.5px 502.5px}.khc .kt{transform-origin:362px 146px}.khc .kd{transform-origin:260.5px 502.5px}
-.wk:hover .khi,.khc.play .khi{animation:khPress 3.2s cubic-bezier(.3,.7,.3,1) infinite}
-.wk:hover .kr,.khc.play .kr{animation:khSpin 3.2s cubic-bezier(.7,0,.2,1) .25s infinite}
-.wk:hover .kt,.khc.play .kt{animation:khSpinR 3.2s cubic-bezier(.7,0,.2,1) .35s infinite}
-.wk:hover .kd,.khc.play .kd{animation:khDot 3.2s ease .25s infinite}
-@keyframes khPress{0%{transform:none}6%{transform:scale(.9)}16%{transform:scale(1.04)}24%,100%{transform:none}}
-@keyframes khSpin{0%{transform:rotate(0)}38%,100%{transform:rotate(360deg)}}
-@keyframes khSpinR{0%{transform:rotate(0)}38%,100%{transform:rotate(-360deg)}}
-@keyframes khDot{0%,8%{transform:scale(1)}22%{transform:scale(.55)}40%,100%{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.khc *{animation:none!important}}
+
 
 .px-grid .wk .th{aspect-ratio:3/4}
 .px-grid .wk .th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78));opacity:0;transition:opacity .45s cubic-bezier(.2,.7,.2,1)}
@@ -804,6 +781,19 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .br-v.solo img{position:static;width:min(100%,380px);aspect-ratio:3/4;transform:none;clip-path:none;border-radius:20px;filter:none}
 .bridge:hover .br-v.solo img{transform:scale(1.03) rotate(-1.5deg)}
 .sb .ftr{margin-top:clamp(96px,10vw,170px)}
+/* 로반 케이스: 와인 톤 */
+.rb-hero{margin:0;padding:clamp(36px,6vw,110px) clamp(16px,6vw,120px) clamp(28px,4vw,70px);border-radius:20px;background:radial-gradient(80% 70% at 30% 0%,#fbf8f4 0%,#ece5dd 55%,#d9d0c6 100%)}
+.lap{max-width:1180px;margin:auto;filter:drop-shadow(0 40px 50px rgba(60,30,20,.25))}
+.lscr{padding:1.3% 1.3% 1.5%;border-radius:clamp(10px,1.4vw,20px) clamp(10px,1.4vw,20px) 0 0;background:#0c0c0e;box-shadow:inset 0 0 0 2px #2b2b30}
+.lscr iframe{display:block;width:100%;aspect-ratio:1440/900;border:0;border-radius:3px;background:#fff}
+.lbase{position:relative;height:clamp(10px,1.4vw,22px);margin:0 -7%;border-radius:0 0 50% 50%/0 0 100% 100%;background:linear-gradient(#e2e3e6,#a9abb0)}
+.lbase::after{content:"";position:absolute;left:50%;top:0;width:14%;height:40%;margin-left:-7%;border-radius:0 0 10px 10px;background:#b9bbc0}
+.sb.rb .ftr-t span{color:#e0779a}
+.sb.rb .ftr-v{padding:clamp(16px,2.4vw,40px) clamp(12px,2.4vw,40px) 0;background:radial-gradient(90% 80% at 50% 0%,#6a1a35 0%,#2a0a16 60%,#0b0507 100%)}
+.sb.rb .ftr-v iframe{aspect-ratio:1440/900;border-radius:0}
+.sb.rb .bw{display:flex;align-items:center;gap:6px;height:clamp(22px,2vw,32px);padding:0 12px;border-radius:10px 10px 0 0;background:#efebe6}
+.sb.rb .bw i{width:9px;height:9px;border-radius:50%;background:#d3ccc5}
+.sb.rb .bw em{margin:auto;padding:3px 40px;border-radius:6px;background:#fff;font:500 11px/1 "Hanken Grotesk",sans-serif;font-style:normal;color:#8b8386}
 .sb .ftr-w{margin:0;font:800 clamp(72px,13.5vw,250px)/.82 "Hanken Grotesk",sans-serif;letter-spacing:-.055em;color:#fff}
 .sb .ftr-t{display:grid;justify-items:start;margin:clamp(18px,2vw,30px) 0 clamp(28px,3vw,48px) auto;max-width:440px}
 .sb .ftr-t span{margin-bottom:12px;font:700 12px/1 "Hanken Grotesk","42dot Sans",sans-serif;letter-spacing:.04em;color:#5d6ef5}
@@ -1270,37 +1260,53 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 
 <!-- ROBAN -->
 <section class="view pad" id="v-roban"><div class="max">
-  <div class="dh">
+  <div class="dh sbh-dh">
     <a class="back" href="#work">← Work</a>
-    <h1 class="big k">법무법인 로반</h1>
+    <div class="dh-row"><h1 class="big k">법무법인 로반</h1></div>
     <p class="sub k">법률의 길을 함께 걷는<br>로펌 브랜드 리뉴얼과 웹사이트</p>
-    <dl class="facts">
-      <div><dt>Client</dt><dd class="k">법무법인 로반 LawBahn</dd></div>
-      <div><dt>Period</dt><dd>2025.09</dd></div>
-      <div><dt>Scope</dt><dd>Brand Renewal · Identity · Web</dd></div>
-      <div><dt>Role</dt><dd class="k">로고 · 컬러 · 명함 · 웹사이트 디자인</dd></div>
-    </dl>
-    <p class="dlv"><span>(Deliverables)</span>Logo · Color · Business Card · Website</p>
   </div>
-  <div class="body">
-    <figure><img src="img/rb-cover.jpg" alt="와인 컬러 배경 위 법무법인 로반 로고" loading="lazy"></figure>
 
-    <div class="txt"><h4>Overview</h4><p class="k">서울과 파주에 사무소를 둔 로펌의 브랜드 리뉴얼입니다. '길을 아는 변호사, 그 길을 함께 걷는 법적 동반자'라는 태도를 로고와 명함에 담았습니다. <a href="https://www.lawbahn.com" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">lawbahn.com ↗</a></p><p class="en" lang="en">A brand renewal for a law firm with offices in Seoul and Paju. The logo and cards carry its stance: lawyers who know the way, and legal partners who walk it with you.</p></div>
+  <figure class="rb-hero"><div class="lap"><div class="lscr"><iframe src="roban-web.html" title="법무법인 로반 웹사이트. 메인, 업무분야, 대응센터, 상담 신청 화면이 차례로 재생됩니다." loading="lazy"></iframe></div><div class="lbase"></div></div></figure>
 
+  <div class="body sb rb">
+    <div class="ov ov-top">
+      <div><h4>Project Overview</h4><p lang="en">A brand renewal and website for LawBahn, a law firm with offices in Seoul and Paju. We redefined the identity around its name, ‘companion on the road’, and designed a site where clients can find the right lawyer and the right center without legal know-how.</p></div>
+      <div><h4 class="k">프로젝트 소개</h4><p class="k">서울과 파주에 사무소를 둔 법무법인 로반의 브랜드 리뉴얼과 웹사이트 구축입니다. ‘길을 함께하는 동반자’라는 이름의 뜻을 아이덴티티로 다시 세우고, 법을 몰라도 필요한 변호사와 센터를 바로 찾을 수 있는 웹사이트를 설계했습니다.</p></div>
+      <dl>
+        <div><dt>Client</dt><dd class="k">법무법인 로반 LawBahn</dd></div>
+        <div><dt>Period</dt><dd>2025.09</dd></div>
+        <div><dt>Scope</dt><dd>Brand Renewal · Identity · Web</dd></div>
+        <div><dt>Role</dt><dd class="k">로고 · 컬러 · 명함 · 웹사이트 디자인</dd></div>
+      </dl>
+    </div>
+
+    <div class="st">
+      <h3>A companion on the legal path</h3>
+      <p class="k">로반(路伴)은 ‘길을 함께하는 동반자’라는 뜻입니다. 딱딱한 로펌 대신, 곁에서 함께 걷는 법률 동반자의 태도를 브랜드로 삼았습니다.</p>
+      <p class="en" lang="en">LawBahn (路伴) means ‘companion on the road’. Instead of a stiff law firm, the brand takes the stance of a partner who walks beside you.</p>
+    </div>
     <div class="bil-cards">
       <article class="pc l1"><header><span>Concept</span><b class="k">법률의 길을<br>함께 찾는 안내자</b></header><footer class="k">로반(路伴)은 '길을 함께하는 동반자'라는 뜻입니다. 이름의 뜻을 그대로 브랜드의 태도로 삼았습니다.</footer></article>
       <article class="pc l2"><header><span>Symbol</span><b class="k">이어지는<br>필기체 LB</b></header><footer class="k">L과 B를 한 획처럼 엮어 길, 흐름, 리본, 연결을 표현했습니다. 서명처럼 따뜻하면서도 전문적입니다.</footer></article>
       <article class="pc l3"><header><span>Essence</span><b class="k">동행 · 부드러움<br>협력 · 길</b></header><footer class="k">딱딱한 로펌 대신 곁에 있는 법률 동반자. 네 가지 키워드로 형태와 컬러를 정했습니다.</footer></article>
     </div>
 
-    <div class="txt"><h4>Logo</h4><p class="k">필기체 심볼에 국문, 영문, 한자 '路伴'을 함께 묶었습니다. 세로형과 가로형 두 가지로 씁니다.</p><p class="en" lang="en">A script symbol paired with Korean, English and the Hanja ‘路伴’ (companion on the road). Used in vertical and horizontal versions.</p></div>
-    <figure class="bleed"><img src="img/rb-logo-v.jpg" alt="법무법인 로반 세로형 로고" loading="lazy"><figcaption>Signature · Vertical</figcaption></figure>
-    <div class="duo">
-      <figure><img src="img/rb-logo-h.jpg" alt="가로형 로고 컬러" loading="lazy"><figcaption>Horizontal · Color</figcaption></figure>
-      <figure><img src="img/rb-logo-h-w.jpg" alt="가로형 로고 반전" loading="lazy"><figcaption>Horizontal · Reverse</figcaption></figure>
+    <div class="st">
+      <h3>A signature, not a seal</h3>
+      <p class="k">L과 B를 한 획처럼 엮은 필기체 심볼에 국문, 영문, 한자 ‘路伴’을 묶었습니다. 세로형과 가로형 두 가지로 씁니다.</p>
+      <p class="en" lang="en">A script L and B drawn as one stroke, paired with Korean, English and the Hanja ‘路伴’. Used vertical and horizontal.</p>
+    </div>
+    <figure class="full"><img src="img/rb-logo-v.jpg" alt="법무법인 로반 세로형 로고" loading="lazy"></figure>
+    <div class="pair">
+      <figure><img src="img/rb-logo-h.jpg" alt="가로형 로고 컬러" loading="lazy"></figure>
+      <figure><img src="img/rb-logo-h-w.jpg" alt="가로형 로고 반전" loading="lazy"></figure>
     </div>
 
-    <div class="txt"><h4>Color</h4><p class="k">따뜻한 동행과 고급스러운 전문성. 깊은 와인을 주색으로, 크림과 옐로를 보조로 썼습니다.</p><p class="en" lang="en">Warm companionship and refined expertise. Deep wine as the main color, with cream and yellow in support.</p></div>
+    <div class="st">
+      <h3>Wine, cream, and a little light</h3>
+      <p class="k">깊은 와인을 주색으로, 크림과 옐로를 보조로 썼습니다. 따뜻한 동행과 고급스러운 전문성을 함께 담았습니다.</p>
+      <p class="en" lang="en">Deep wine leads, with cream and yellow in support. Warm companionship and refined expertise in one palette.</p>
+    </div>
     <div class="khc rbc">
       <div class="kc main" style="background:#872340;color:#fff"><span>01 · Main</span><p><b>LawBahn Wine</b>HEX #872340</p></div>
       <div class="kc" style="background:#AF0025;color:#fff"><span>02 · Point</span><p><b>Signal Red</b>HEX #AF0025</p></div>
@@ -1308,17 +1314,40 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
       <div class="kc" style="background:#FFFCEF;color:#3a1020;grid-column:2/4"><span>04 · Background</span><p><b>Paper Cream</b>HEX #FFFCEF</p></div>
     </div>
 
-    <div class="txt" style="margin-top:clamp(40px,4vw,64px)"><h4>Business Card</h4><p class="k">앞면은 와인 바탕에 영문 이름을 크게, 뒷면은 흰 바탕에 정보를 정리했습니다. 구성원마다 같은 틀로 이어지는 명함 시스템입니다.</p><p class="en" lang="en">The front sets the English name large on wine; the back organizes details on white. One template that carries across every member.</p></div>
-    <figure class="bleed"><img src="img/rb-bcard-mock.jpg" alt="법무법인 로반 명함 앞뒤 목업" loading="lazy"><figcaption>Business card</figcaption></figure>
-    <figure><img src="img/rb-series.jpg" alt="구성원별 명함 앞면 시리즈" loading="lazy"><figcaption>Card series</figcaption></figure>
-    <div class="txt" style="margin-top:clamp(40px,4vw,64px)"><h4>Website</h4><p class="k">와인 컬러와 필기체 로고의 톤을 웹사이트까지 이었습니다. 업무분야를 번호 카드로 정리하고, 장기요양 같은 대응센터는 판례를 바로 찾는 법률 포털로 따로 설계했습니다.</p><p class="en" lang="en">The wine color and script logo carry through to the website. Practice areas are organized as numbered cards, and response centers like long-term care got their own legal portal for finding case law fast.</p></div>
-    <figure class="bleed"><img src="img/rb-web-main.jpg" alt="법무법인 로반 웹사이트 메인 화면" loading="lazy"><figcaption>Main</figcaption></figure>
-    <div class="duo web">
-      <figure><img src="img/rb-web-svc.jpg" alt="업무분야 8개 카드 화면" loading="lazy"><figcaption>Practice areas</figcaption></figure>
-      <figure><img src="img/rb-web-care.jpg" alt="장기요양대응센터 판례 검색 포털" loading="lazy"><figcaption>Legal center · Long-term care</figcaption></figure>
-      <figure><img src="img/rb-web-form.jpg" alt="상담 신청 화면" loading="lazy"><figcaption>Consultation</figcaption></figure>
-      <figure><img src="img/rb-web-loc.jpg" alt="서울·파주 사무소 오시는 길 화면" loading="lazy"><figcaption>Location</figcaption></figure>
+    <div class="st">
+      <h3>One card for every member</h3>
+      <p class="k">앞면은 와인 바탕에 영문 이름을, 뒷면은 흰 바탕에 정보를 담았습니다. 구성원마다 같은 틀로 이어집니다.</p>
+      <p class="en" lang="en">Wine front with the English name, white back with the details. One template for every member.</p>
     </div>
+    <figure class="full"><img src="img/rb-bcard-stack.jpg" alt="와인색과 흰색 명함이 쌓인 목업" loading="lazy"></figure>
+    <figure class="full"><img src="img/rb-bcard-flat.jpg" alt="와인 배경 위 명함 앞면과 뒷면" loading="lazy"></figure>
+    <figure class="full"><img src="img/rb-series.jpg" alt="구성원별 명함 앞면 시리즈" loading="lazy"></figure>
+
+    <div class="st">
+      <h3>A site that shows the way</h3>
+      <p class="k">법을 모르는 사람도 길을 잃지 않게. 업무분야, 대응센터, 상담까지 세 걸음 안에 닿도록 구조를 짰습니다.</p>
+      <p class="en" lang="en">So no one gets lost without legal know-how. Practice areas, response centers and consultation, all within three steps.</p>
+    </div>
+    <section class="ftr">
+      <h2 class="ftr-w" aria-hidden="true">MAIN</h2>
+      <div class="ftr-t"><span>01 · 첫 화면</span><p class="k">이름의 뜻을 첫 문장으로. 와인 패널 위에 로반의 태도를 먼저 보여줍니다.</p><p class="en" lang="en">The name’s meaning as the first line, set on a wine panel.</p></div>
+      <div class="ftr-v"><div class="bw"><i></i><i></i><i></i><em>lawbahn.com</em></div><iframe src="roban-web.html#p=main" title="로반 메인 화면 동작" loading="lazy"></iframe></div>
+    </section>
+    <section class="ftr">
+      <h2 class="ftr-w" aria-hidden="true">PRACTICE</h2>
+      <div class="ftr-t"><span>02 · 업무분야</span><p class="k">8개 분야를 번호 카드로 정리하고, 사건 유형별 대응센터로 이어집니다.</p><p class="en" lang="en">Eight areas as numbered cards, leading on to dedicated centers.</p></div>
+      <div class="ftr-v"><div class="bw"><i></i><i></i><i></i><em>lawbahn.com</em></div><iframe src="roban-web.html#p=svc" title="로반 업무분야 화면 동작" loading="lazy"></iframe></div>
+    </section>
+    <section class="ftr">
+      <h2 class="ftr-w" aria-hidden="true">CENTER</h2>
+      <div class="ftr-t"><span>03 · 대응센터 포털</span><p class="k">장기요양대응센터는 판례와 행정 해석을 바로 찾는 법률 포털로 따로 설계했습니다.</p><p class="en" lang="en">The long-term care center became its own portal for case law and rulings.</p></div>
+      <div class="ftr-v"><div class="bw"><i></i><i></i><i></i><em>lawbahn.com</em></div><iframe src="roban-web.html#p=center" title="장기요양대응센터 포털 화면 동작" loading="lazy"></iframe></div>
+    </section>
+    <section class="ftr">
+      <h2 class="ftr-w" aria-hidden="true">CONSULT</h2>
+      <div class="ftr-t"><span>04 · 상담 신청</span><p class="k">분야는 칩으로 고르고, 꼭 필요한 것만 묻습니다. 24시간 안에 답한다는 약속을 앞에 뒀습니다.</p><p class="en" lang="en">Pick the area as a chip, answer only what matters. The 24-hour promise comes first.</p></div>
+      <div class="ftr-v"><div class="bw"><i></i><i></i><i></i><em>lawbahn.com</em></div><iframe src="roban-web.html#p=form" title="로반 상담 신청 화면 동작" loading="lazy"></iframe></div>
+    </section>
   </div>
   <a class="next big" href="#sola">Next: SOLA<span class="arr" aria-hidden="true"></span></a>
 </div></section>
@@ -1406,10 +1435,9 @@ const W=[
 const CL=[['삼성중공업','Samsung Heavy Industries'],['네이버','Naver'],['아모레퍼시픽','Amorepacific'],['관악구청','Gwanak-gu Office'],['법무법인 로반','Roban Law Firm'],['H Machines','H Machines'],['마인드카페','Mindcafe']];
 const $=id=>document.getElementById(id);
 const mark='<svg viewBox="0 0 1120 1120" aria-hidden="true"><rect x="165" y="0" width="793" height="102" fill="#000"/><rect x="1018" y="162" width="102" height="793" fill="#000"/><rect x="163" y="1016" width="794" height="102" fill="rgba(0,0,0,.3)"/><rect x="0" y="162" width="103" height="793" fill="rgba(0,0,0,.3)"/><polygon points="173,875 876,172 948,243 245,946" fill="#000"/></svg>';
-const KHC='<div class="khc" role="img" aria-label="Kohaeng 앱 아이콘"><div class="khf"><div class="khb"><div class="khs"><div class="khi"><svg class="lg" viewBox="0 0 521 735" aria-hidden="true"><g class="kr"><path fill="#1c0f7a" fill-rule="evenodd" d="M28 502.5a232.5 232.5 0 1 0 465 0a232.5 232.5 0 1 0-465 0ZM181.5 502.5a79 79 0 1 0 158 0a79 79 0 1 0-158 0Z"/><path fill="#ee3a8c" d="M28 502.5A232.5 232.5 0 0 0 260.5 735V581.5A79 79 0 0 1 181.5 502.5Z"/></g><circle class="kd" cx="260.5" cy="502.5" r="56" fill="#ebe9f3"/><rect x="0" y="146" width="521" height="146" fill="#1c0f7a"/><g class="kt"><path fill="#1c0f7a" d="M362 146V0A146 146 0 0 0 216 146Z"/><path fill="#ee3a8c" d="M362 146H216A146 146 0 0 0 362 292Z"/></g></svg></div><p class="khl">Kohaeng</p></div></div></div></div>';
 const UXC='<div class="uxc" role="img" aria-label="SOLA 챗봇 대화"><p class="uxu">Cargo tank 코멘트 찾아줘</p><div class="uxa"><span class="uxo"></span>SOLA</div><div class="uxr"><span class="uxd"><i></i><i></i><i></i></span><p>비슷한 코멘트 3건을 찾았어요.</p><small>SN2412 · 유사도 92%</small></div></div>';
 const row=w=>{const tag=w.id?'a':'div';return `<${tag} class="wk${w.id?'':' soon'}" ${w.id?`href="#${w.id}"`:''} style="--c:${w.col}" data-tg="${w.tg.join(',')}">
- <div class="th">${w.ux?UXC:w.kh?KHC:w.img?`<img src="${w.img}" alt="${w.t}" loading="lazy" style="object-position:${w.pos||'50% 50%'}">`:mark}${w.live?'<div class="sxc" aria-hidden="true"><div class="sxo"></div><p class="sxt"><span>안녕하세요! SOLA예요</span></p></div>':''}</div>
+ <div class="th">${w.ux?UXC:w.img?`<img src="${w.img}" alt="${w.t}" loading="lazy" style="object-position:${w.pos||'50% 50%'}">`:mark}${w.live?'<div class="sxc" aria-hidden="true"><div class="sxo"></div><p class="sxt"><span>안녕하세요! SOLA예요</span></p></div>':''}</div>
  <div class="tt${/[가-힣]/.test(w.t)?' k':''}">${w.t}<span class="arr" aria-hidden="true"></span></div>
  <div class="mt"><span class="k">${w.c}</span><span>${w.tg.join(' · ')}</span><span class="yr">${w.y||'—'}</span></div></${tag}>`};
 $('feat').innerHTML=W.map(row).join('');
@@ -1510,8 +1538,6 @@ addEventListener('hashchange',route);route();
   if(matchMedia('(hover:hover)').matches){card.addEventListener('mouseenter',play);card.addEventListener('mouseleave',rest)}
   else if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let done=0;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!done){done=1;play()}}),{threshold:.6}).observe(card)}
  });
- document.querySelectorAll('.khc').forEach(c=>{if(matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  new IntersectionObserver(es=>es.forEach(e=>c.classList.toggle('play',e.isIntersecting)),{threshold:.6}).observe(c.closest('.wk'))});
  /* SOLA 런칭 무대: 상태가 바뀌면 구슬 색, 눈, 문장이 같이 바뀐다 */
  {const hero=document.getElementById('sbHero');if(hero){
   const S=[

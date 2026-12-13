@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>법무법인 로반 웹사이트 화면</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap">
+<style>
+:root{--w:#872340;--wd:#5e1730;--ink:#1d1a1c;--mut:#7a7377;--cream:#f7f4ef;--line:#e9e4de}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff}
+body{font-family:"Pretendard Variable","Pretendard",-apple-system,sans-serif;color:var(--ink);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+#st{position:absolute;left:0;top:0;width:1440px;height:900px;overflow:hidden;transform-origin:0 0;background:#fff}
+.page{display:none;position:absolute;inset:0}.page.on{display:block}
+.scr{position:absolute;left:0;top:90px;right:0;transition:transform 1.5s cubic-bezier(.65,0,.25,1)}
+p,h1,h2,h3{margin:0}
+.serif{font-family:"Noto Serif KR",serif}
+
+/* header */
+.hd{position:absolute;left:0;top:0;right:0;z-index:5;height:90px;padding:0 120px;display:flex;align-items:center;background:#fff;box-shadow:0 1px 0 var(--line)}
+.hd .lg{height:40px}
+.hd nav{position:absolute;left:50%;top:22px;transform:translateX(-50%);display:flex;gap:38px;font-weight:500;font-size:16px}
+.hd nav a.on{color:var(--w)}
+.hd .subn{position:absolute;left:50%;top:58px;transform:translateX(-50%);display:flex;gap:22px;font-size:12px;color:var(--mut)}
+.hd .tel{margin-left:auto;text-align:right;font-size:12px;color:var(--mut);line-height:1.4}
+.hd .tel b{display:block;font-size:16px;color:var(--w);letter-spacing:0}
+.hd .ctr{margin-left:18px;padding-left:18px;border-left:1px solid var(--line);font-weight:600;font-size:15px;color:var(--w)}
+
+/* hero */
+.hero{position:relative;height:560px;background:url(img/rb-hero.jpg) 70% 50%/cover}
+.hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:520px;background:linear-gradient(160deg,rgba(135,35,64,.94),rgba(94,23,48,.94))}
+.hero .cp{position:absolute;left:120px;bottom:96px;color:#fff}
+.hero .cp p{font-weight:300;font-size:34px;line-height:1.45}
+.hero .cp p b{font-weight:700}
+.hero .cp .ln{display:block;opacity:0;transform:translateY(18px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.hero.go .cp .ln{opacity:1;transform:none}
+.hero .cta{display:inline-flex;gap:14px;margin-top:34px;padding:14px 22px;border:1px solid rgba(255,255,255,.55);font-size:14px;font-weight:500}
+.hero .ind{position:absolute;left:120px;top:56px;display:flex;align-items:center;gap:14px;font:500 13px/1 "Pretendard Variable",sans-serif;color:rgba(255,255,255,.8)}
+.hero .ind i{width:80px;height:2px;background:rgba(255,255,255,.3);position:relative}
+.hero .ind i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:#fff;transition:width 6s linear}
+.hero.go .ind i::after{width:100%}
+
+/* services */
+.sv{padding:88px 120px 100px;background:var(--cream)}
+.eb{font-weight:700;font-size:11px;letter-spacing:.18em;color:var(--w)}
+.sv .top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:44px}
+.sv h2{margin-top:16px;font-weight:500;font-size:36px;line-height:1.35}
+.sv h2 em{font-style:normal;color:var(--w)}
+.sv .top p{font-size:14px;line-height:1.7;color:var(--mut);text-align:right}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cd{position:relative;height:236px;padding:26px 26px 24px;background:#fff;border:1px solid var(--line);transition:background .45s,color .45s,transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.cd .n{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mut)}
+.cd .n small{font-size:10px;letter-spacing:.12em;font-weight:600}
+.cd h3{margin-top:24px;font-size:21px;font-weight:700}
+.cd p{margin-top:12px;font-size:13px;line-height:1.65;color:var(--mut)}
+.cd .mo{position:absolute;left:26px;right:26px;bottom:22px;display:flex;justify-content:space-between;font-size:12px;font-weight:600}
+.cd.on{background:var(--w);color:#fff;transform:translateY(-6px);box-shadow:0 18px 40px rgba(94,23,48,.25)}
+.cd.on .n,.cd.on p{color:rgba(255,255,255,.75)}
+
+/* centers */
+.cn{display:grid;grid-template-columns:1fr 520px;gap:80px;padding:90px 120px 110px;background:linear-gradient(135deg,#6f1c37,#3b0e1e);color:#fff}
+.cn .eb{color:#f2b6c6}
+.cn h2{margin-top:18px;font-weight:500;font-size:34px;line-height:1.4}
+.cn p.d{margin-top:18px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.65)}
+.cn ul{list-style:none;margin:0;padding:0}
+.cn li{display:flex;justify-content:space-between;align-items:center;padding:20px 6px;border-bottom:1px solid rgba(255,255,255,.16);font-size:17px;font-weight:500;transition:padding .4s,background .4s}
+.cn li small{font-size:12px;color:rgba(255,255,255,.55);font-weight:400}
+.cn li.on{padding-left:20px;background:rgba(255,255,255,.08)}
+.ft{padding:44px 120px;background:#2a0a15;color:rgba(255,255,255,.55);font-size:12px;line-height:1.9}
+
+/* center portal */
+.pc .hd .ctr{display:block}
+.tabs{position:absolute;left:0;right:0;top:90px;z-index:4;height:52px;padding:0 120px;display:flex;gap:34px;align-items:center;background:#fff;box-shadow:0 1px 0 var(--line);font-size:14px;font-weight:500;color:var(--mut)}
+.tabs b{height:100%;display:flex;align-items:center;color:var(--ink);box-shadow:inset 0 -2px var(--w)}
+.ph{position:absolute;left:0;right:0;top:142px;bottom:0;padding:70px 120px 0;background:radial-gradient(700px 400px at 85% 10%,rgba(135,35,64,.07),transparent 70%),var(--cream)}
+.ph h1{margin-top:18px;font-weight:700;font-size:48px;line-height:1.3;letter-spacing:-.03em}
+.ph h1 em{font-style:normal;color:var(--w)}
+.ph .lead{margin-top:16px;font-size:15px;line-height:1.7;color:var(--mut)}
+.sch{display:flex;align-items:center;width:820px;height:64px;margin-top:34px;padding:0 8px 0 24px;background:#fff;border:1.5px solid #d9d2cb;transition:border-color .4s,box-shadow .4s}
+.sch.f{border-color:var(--w);box-shadow:0 10px 30px rgba(135,35,64,.12)}
+.sch .q{flex:1;margin-left:14px;font-size:17px;color:#a59ea2;white-space:nowrap}
+.sch .q.on{color:var(--ink)}
+.sch .q.ty::after{content:"";display:inline-block;width:1.5px;height:19px;margin-left:2px;vertical-align:-3px;background:var(--ink);animation:car .8s steps(1) infinite}
+@keyframes car{50%{opacity:0}}
+.sch button{height:48px;padding:0 24px;border:0;background:var(--w);color:#fff;font:600 15px "Pretendard Variable",sans-serif;transition:transform .2s,background .3s}
+.sch button.pr{transform:scale(.94);background:var(--wd)}
+.tg{display:flex;gap:8px;margin-top:16px;font-size:13px;color:var(--mut)}
+.tg span{padding:7px 12px;background:#fff;border:1px solid var(--line);border-radius:99px;transition:all .3s}
+.tg span.on{background:#f6e7ec;border-color:#e6c4cf;color:var(--w);font-weight:600}
+.stt{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:1200px;margin-top:44px}
+.stt div{padding:24px 26px;background:#fff;border:1px solid var(--line)}
+.stt small{font-size:13px;color:var(--mut)}
+.stt b{display:block;margin-top:8px;font-size:34px;font-weight:700;letter-spacing:-.02em}
+.stt b i{font-style:normal;font-size:16px;font-weight:500;margin-left:4px;color:var(--mut)}
+.res{position:absolute;left:120px;right:120px;top:500px;padding:26px 30px;background:#fff;border:1px solid var(--line);box-shadow:0 24px 60px rgba(60,20,30,.12);opacity:0;transform:translateY(30px);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.res.on{opacity:1;transform:none}
+.stt{transition:opacity .4s}.stt.off{opacity:0}
+.res .rh{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.res .rh b{color:var(--ink);font-size:16px}
+.res .rw{display:grid;grid-template-columns:120px 1fr 140px;align-items:center;gap:20px;padding:18px 0;border-top:1px solid var(--line);font-size:15px}
+.res .rw:first-of-type{margin-top:14px}
+.res .rw span{justify-self:start;padding:5px 10px;background:#f6e7ec;color:var(--w);font-size:12px;font-weight:600}
+.res .rw small{justify-self:end;font-size:13px;color:var(--mut)}
+
+/* form */
+.fm{position:absolute;left:0;right:0;top:90px;bottom:0;display:grid;grid-template-columns:520px 1fr}
+.fm .lf{position:relative;padding:80px 70px 0 120px;background:linear-gradient(160deg,var(--w),var(--wd));color:#fff;overflow:hidden}
+.fm .lf h2{margin-top:20px;font-weight:300;font-size:30px;line-height:1.5}
+.fm .lf h2 b{font-weight:700}
+.fm .lf .of{margin-top:52px;font-size:13px;line-height:1.8;color:rgba(255,255,255,.7)}
+.fm .lf .of b{display:block;margin-bottom:4px;font-size:15px;color:#fff}
+.fm .lf .of+.of{margin-top:26px}
+.fm .lf .of em{display:block;margin-top:4px;font-style:normal;font-size:18px;font-weight:600;color:#fff}
+.fm .lf img{position:absolute;right:-90px;bottom:-60px;width:420px;opacity:.12;filter:brightness(0) invert(1)}
+.fm .rt{padding:72px 120px 0 100px}
+.fm .rt .hl{font-size:26px;font-weight:700;line-height:1.5}
+.fm .rt .hl em{font-style:normal;color:var(--w)}
+.fl{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:26px 30px}
+.fl label{display:block;font-size:13px;font-weight:600;color:var(--mut)}
+.fl label i{font-style:normal;color:var(--w)}
+.fl .in{height:44px;margin-top:6px;padding-top:12px;border-bottom:1.5px solid #ddd6d0;font-size:16px;color:#b1aaae;white-space:nowrap;overflow:hidden;transition:border-color .3s}
+.fl .in.on{color:var(--ink);border-color:var(--w)}
+.fl .in.ty::after{content:"";display:inline-block;width:1.5px;height:17px;margin-left:2px;vertical-align:-3px;background:var(--ink);animation:car .8s steps(1) infinite}
+.fl .full{grid-column:1/3}
+.fl .ta{height:92px;white-space:normal;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{padding:8px 14px;border:1px solid var(--line);font-size:13px;color:var(--mut);transition:all .3s}
+.chips span.on{background:var(--w);border-color:var(--w);color:#fff;font-weight:600}
+.sb{display:flex;align-items:center;justify-content:space-between;margin-top:28px}
+.ck{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.ck i{width:18px;height:18px;border:1.5px solid #cfc7c1;transition:all .3s;position:relative}
+.ck i.on{background:var(--w);border-color:var(--w)}
+.ck i.on::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.send{padding:15px 40px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;transition:transform .2s,background .3s}
+.send.on{background:var(--w)}.send.pr{transform:scale(.94)}
+.toast{position:absolute;left:50%;bottom:48px;padding:18px 26px;background:var(--ink);color:#fff;font-size:15px;box-shadow:0 20px 50px rgba(0,0,0,.25);transform:translate(-50%,30px);opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.toast b{color:#f2b6c6}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="st">
+
+<!-- 공통 헤더 -->
+<template id="hdT"><header class="hd"><img class="lg" src="img/logo-roban.png" alt="법무법인 로반"><nav><a>법인소개</a><a>구성원</a><a class="n3">업무분야</a><a>오시는길</a><a class="n5">상담하기</a></nav><div class="subn"><span>로반소식</span><span>법률정보</span><span>대응센터 ▾</span></div><div class="tel">서울 본사무소<b>02-596-5300</b></div></header></template>
+
+<!-- MAIN -->
+<section class="page" id="p-main"><div class="scr">
+  <div class="hero"><div class="ind">01<i></i>03</div><div class="cp"><p><span class="ln">길을 아는 변호사,</span><span class="ln" style="transition-delay:.12s">그 길을 함께 걷는</span><span class="ln" style="transition-delay:.24s">법적 동반자,</span><span class="ln" style="transition-delay:.36s"><b>법무법인 로반</b></span></p><span class="ln cta" style="transition-delay:.5s">상담 신청 <span>→</span></span></div></div>
+  <div class="sv" data-svc></div>
+  <div class="cn" data-cn></div>
+  <div class="ft">법무법인 로반 · 서울 본사무소 서울특별시 서초구 법원로 10, 506호 · 파주 분사무소 경기도 파주시 금바위로 42<br>© LawBahn. All rights reserved.</div>
+</div></section>
+
+<!-- PRACTICE -->
+<section class="page" id="p-svc"><div class="scr"><div class="sv" data-svc></div><div class="cn" data-cn></div></div></section>
+
+<!-- CENTER PORTAL -->
+<section class="page pc" id="p-center">
+  <div class="tabs"><b>판례 검색</b><span>행정 해석</span><span>법령 · 고시</span><span>서식 자료</span><span>현장 Q&amp;A</span><span>상담 신청</span></div>
+  <div class="ph">
+    <span class="eb">LAWBAHN · LONG-TERM CARE LEGAL LIBRARY</span>
+    <h1>돌봄 현장의 법률정보,<br><em>한곳에서.</em></h1>
+    <p class="lead">장기요양기관 운영자와 종사자를 위해 판례, 행정 해석, 서식을 정리했습니다.</p>
+    <div class="sch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9b9397" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="q">키워드, 사건 유형으로 판례를 찾아보세요</span><button>판례 검색 →</button></div>
+    <div class="tg"><span>방문요양</span><span>급여비용 환수</span><span>지정 취소</span><span>업무정지</span><span>인력 배치</span></div>
+    <div class="stt"><div><small>판례</small><b data-n="1805">0<i>건</i></b></div><div><small>행정 해석</small><b data-n="366">0<i>건</i></b></div><div><small>서식 자료</small><b data-n="89">0<i>건</i></b></div></div>
+    <div class="res"><div class="rh"><b>‘방문요양 급여비용 환수’ 검색 결과</b><span>관련도순 · 128건</span></div>
+      <div class="rw"><span>판례</span><p>방문요양 급여비용 환수처분 취소 청구</p><small>행정법원 · 2024</small></div>
+      <div class="rw"><span>행정 해석</span><p>인력 배치 기준 위반 시 환수 범위</p><small>보건복지부 · 2023</small></div>
+      <div class="rw"><span>서식</span><p>환수처분 이의신청서 작성 예시</p><small>로반 자료실</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULT FORM -->
+<section class="page" id="p-form">
+  <div class="fm">
+    <div class="lf"><span class="eb" style="color:#f2b6c6">CONSULTATION</span><h2>당신의 법률 동행자,<br><b>로반에 문의해 주세요.</b></h2>
+      <div class="of"><b>서울 본사무소</b>서울특별시 서초구 법원로 10, 506호<em>02-596-5300</em></div>
+      <div class="of"><b>파주 분사무소</b>경기도 파주시 금바위로 42<em>031-8035-5861</em></div>
+          </div>
+    <div class="rt">
+      <p class="hl">사소한 고민도 편하게 남겨주세요.<br>변호사가 직접 확인하고 <em>24시간 안에</em> 연락드립니다.</p>
+      <div class="fl">
+        <div><label>이름 <i>*</i></label><div class="in" id="fN">이름을 입력해 주세요</div></div>
+        <div><label>연락처 <i>*</i></label><div class="in" id="fP">연락 가능한 번호를 입력해 주세요</div></div>
+        <div class="full"><label>상담 분야</label><div class="chips" id="fC"><span>형사</span><span>민사·행정</span><span>이혼·가사</span><span>증여·상속·세무</span><span>기업자문·소송</span><span>장기요양</span></div></div>
+        <div class="full"><label>문의 내용 <i>*</i></label><div class="in ta" id="fM">상황을 간단히 적어 주세요</div></div>
+      </div>
+      <div class="sb"><div class="ck"><i id="fK"></i>개인정보 수집 및 이용에 동의합니다.</div><div class="send" id="fS">상담 신청</div></div>
+    </div>
+  </div>
+  <div class="toast" id="fT"><b>접수 완료</b>&nbsp;&nbsp;변호사가 확인 후 24시간 안에 연락드릴게요.</div>
+</section>
+
+</div>
+<script>
+const st=document.getElementById('st');
+function fit(){const k=innerWidth/1440;st.style.transform='scale('+k+')';document.body.style.height=900*k+'px'}
+addEventListener('resize',fit);fit();
+
+/* 공통 조각 채우기 */
+const SV=[['01','CRIMINAL','형사','수사 초기부터 재판까지, 사건의 흐름을 먼저 읽고 대응합니다.'],['02','CIVIL · ADMINISTRATIVE','민사·행정','계약, 손해배상, 행정처분까지 분쟁의 핵심을 정리합니다.'],['03','FAMILY','이혼·가사','이혼, 양육권, 재산분할. 가족의 내일까지 함께 고민합니다.'],['04','INHERITANCE · TAX','증여·상속·세무','증여와 상속, 세무 문제를 한 번에 설계합니다.'],['05','CORPORATE','기업자문·소송','계약 검토부터 소송까지 기업의 법률 파트너가 됩니다.'],['06','IP · DATA','지식재산·정보보호','특허, 상표, 개인정보 이슈를 전문가와 함께 다룹니다.'],['07','INDUSTRIAL ACCIDENT','중대·산업재해','중대재해처벌법 대응과 산업재해 사건을 맡습니다.'],['08','LONG-TERM CARE','장기요양','장기요양기관의 행정처분과 환수 문제를 해결합니다.']];
+const CN=[['형사대응센터','수사 · 재판 대응'],['장기요양대응센터','기관 운영 · 행정처분'],['의료분쟁대응센터','의료사고 · 손해배상'],['손해배상대응센터','교통 · 일반 사고'],['학교폭력대응센터','심의 · 행정소송'],['건설분쟁대응센터','공사대금 · 하자']];
+document.querySelectorAll('[data-svc]').forEach(e=>e.innerHTML='<div class="top"><div><span class="eb">LAWBAHN SERVICES</span><h2>문제의 본질에 집중하는<br><em>로반의 업무분야</em></h2></div><p>개인의 일상부터 기업의 경영까지.<br>각 분야 변호사가 처음부터 끝까지 함께합니다.</p></div><div class="grid">'+SV.map(s=>'<div class="cd"><div class="n">'+s[0]+'<small>'+s[1]+'</small></div><h3>'+s[2]+'</h3><p>'+s[3]+'</p><div class="mo">자세히 보기<span>↗</span></div></div>').join('')+'</div>');
+document.querySelectorAll('[data-cn]').forEach(e=>e.innerHTML='<div><span class="eb">LAWBAHN LEGAL CENTERS</span><h2>분야에 맞는 대응센터에서<br>필요한 도움을 찾으세요.</h2><p class="d">사건 유형별 전담 센터가<br>상담부터 해결까지 이어서 맡습니다.</p></div><ul>'+CN.map(c=>'<li>'+c[0]+'<small>'+c[1]+'  →</small></li>').join('')+'</ul>');
+const T=document.getElementById('hdT');
+document.querySelectorAll('.page').forEach(p=>p.prepend(T.content.cloneNode(true)));
+document.querySelector('#p-svc .n3').classList.add('on');document.querySelector('#p-form .n5').classList.add('on');
+{const h=document.querySelector('#p-center .hd');h.querySelector('nav').remove();h.querySelector('.subn').remove();const c=document.createElement('span');c.className='ctr';c.textContent='장기요양대응센터';h.querySelector('.lg').after(c);h.querySelector('.tel').innerHTML='센터 상담<b>02-596-5300</b>'}
+
+/* 타이머 */
+let tm=[];const at=(ms,f)=>tm.push(setTimeout(f,ms));const clr=()=>{tm.forEach(clearTimeout);tm=[]};
+const type=(el,txt,t0,sp)=>{at(t0,()=>{el.textContent='';el.classList.add('on','ty')});[...txt].forEach((c,i)=>at(t0+30+i*sp,()=>{el.textContent=txt.slice(0,i+1)}));at(t0+60+txt.length*sp,()=>el.classList.remove('ty'));return t0+60+txt.length*sp};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+const RUN={
+ main(p,loop){const sc=$('.scr',p),h=$('.hero',p);sc.style.transition='none';sc.style.transform='none';h.classList.remove('go');void h.offsetWidth;sc.style.transition='';
+  at(200,()=>h.classList.add('go'));
+  at(3600,()=>sc.style.transform='translateY(-560px)');
+  const cds=$$('.cd',p);cds.forEach((c,i)=>at(5300+i*160,()=>{c.classList.add('on');setTimeout(()=>c.classList.remove('on'),520)}));
+  at(8200,()=>sc.style.transform='translateY(-1440px)');
+  at(11200,()=>sc.style.transform='none');
+  at(13200,loop)},
+ svc(p,loop){const sc=$('.scr',p),cds=$$('.cd',p),li=$$('.cn li',p);sc.style.transform='none';
+  cds.forEach((c,i)=>{at(700+i*650,()=>{cds.forEach(x=>x.classList.remove('on'));c.classList.add('on')})});
+  let t=700+cds.length*650+500;at(t,()=>{cds.forEach(x=>x.classList.remove('on'));sc.style.transform='translateY(-650px)'});
+  li.forEach((l,i)=>at(t+1600+i*500,()=>{li.forEach(x=>x.classList.remove('on'));l.classList.add('on')}));
+  t+=1600+li.length*500+900;at(t,()=>{li.forEach(x=>x.classList.remove('on'));sc.style.transform='none'});at(t+1900,loop)},
+ center(p,loop){const q=$('.q',p),s=$('.sch',p),b=$('button',p),r=$('.res',p),tg=$$('.tg span',p),ns=$$('[data-n]',p);
+  q.className='q';q.textContent='키워드, 사건 유형으로 판례를 찾아보세요';s.classList.remove('f');r.classList.remove('on');$('.stt',p).classList.remove('off');tg.forEach(x=>x.classList.remove('on'));ns.forEach(n=>n.firstChild.textContent='0');
+  ns.forEach(n=>{const v=+n.dataset.n;for(let k=1;k<=20;k++)at(300+k*45,()=>{n.firstChild.textContent=Math.round(v*k/20).toLocaleString()})});
+  at(1500,()=>s.classList.add('f'));let t=type(q,'방문요양 급여비용 환수',1700,90);
+  at(t+100,()=>{tg[0].classList.add('on');tg[1].classList.add('on')});
+  at(t+500,()=>b.classList.add('pr'));at(t+700,()=>{b.classList.remove('pr');$('.stt',p).classList.add('off');r.classList.add('on')});
+  at(t+5200,loop)},
+ form(p,loop){const N=$('#fN'),P=$('#fP'),M=$('#fM'),C=$$('#fC span'),K=$('#fK'),S=$('#fS'),TT=$('#fT');
+  N.className='in';N.textContent='이름을 입력해 주세요';P.className='in';P.textContent='연락 가능한 번호를 입력해 주세요';M.className='in ta';M.textContent='상황을 간단히 적어 주세요';C.forEach(c=>c.classList.remove('on'));K.classList.remove('on');S.classList.remove('on','pr');TT.classList.remove('on');
+  let t=type(N,'홍길동',500,140);t=type(P,'010-1234-5678',t+300,70);
+  at(t+400,()=>C[1].classList.add('on'));
+  t=type(M,'전세 계약이 끝났는데 보증금을 돌려받지 못하고 있습니다. 어떤 절차로 진행해야 할까요?',t+900,45);
+  at(t+300,()=>K.classList.add('on'));at(t+700,()=>S.classList.add('on'));at(t+1100,()=>S.classList.add('pr'));at(t+1300,()=>{S.classList.remove('pr');TT.classList.add('on')});
+  at(t+5000,loop)}
+};
+const ORDER=['main','svc','center','form'];
+const m=(location.hash.match(/p=(\w+)/)||[])[1];
+function show(k){clr();$$('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+k));const p=$('#p-'+k);
+  RUN[k](p,()=>{if(m)show(k);else show(ORDER[(ORDER.indexOf(k)+1)%ORDER.length])})}
+show(RUN[m]?m:'main');
+</script>
+</body>
+</html>
