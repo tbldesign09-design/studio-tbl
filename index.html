@@ -173,6 +173,14 @@ nav a:hover,nav a.on{color:var(--ink)}
 .px-ko b{display:block;margin-bottom:6px;font:800 13px/1.2 "Hanken Grotesk",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff}
 .px-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .px-grid .wk{position:relative;container-type:inline-size}
+.sxc{position:absolute;inset:0;container-type:inline-size;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .45s;pointer-events:none}
+.wk:hover .sxc{transform:scale(1.04)}
+@media(hover:hover){.px-grid:hover .wk:not(:hover) .sxc{filter:brightness(.55) saturate(.7)}}
+.sxo{position:absolute;left:30.71%;top:29.28%;width:17.25%;aspect-ratio:1}
+.sxt{position:absolute;left:51.83%;top:34.6%;margin:0;font:500 6.333cqi/1 "Pretendard","42dot Sans",sans-serif;letter-spacing:0;color:#fafafa;white-space:nowrap}
+.sxt span.ty::after{content:"";display:inline-block;width:.06em;height:.95em;margin-left:.06em;vertical-align:-.12em;background:#fff;animation:sxCar .8s steps(1) infinite}
+@keyframes sxCar{50%{opacity:0}}
+
 .px-grid .wk .th{aspect-ratio:3/4}
 .px-grid .wk .th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78));opacity:0;transition:opacity .45s cubic-bezier(.2,.7,.2,1)}
 .px-grid .wk .tt,.px-grid .wk .mt{position:absolute;left:clamp(12px,6cqi,24px);right:clamp(12px,6cqi,24px);margin:0;color:#fff;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1);pointer-events:none}
@@ -1305,7 +1313,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 const W=[
  {id:'kohaeng',t:'Kohaeng',c:'코행 · 전북대학교',tg:['Branding'],y:'2026',img:'img/kh-card.jpg',col:'#7650E5',f:1},
  {id:'sola',t:'SOLA',c:'삼성중공업',tg:['UX/UI'],y:'2025',img:'img/sola-card.jpg',pos:'50% 50%',col:'var(--blue)',f:1},
- {id:'solab',t:'SOLA Branding',c:'삼성중공업',tg:['Branding','Graphic'],y:'2025',img:'img/sola-card2.jpg',pos:'50% 50%',col:'var(--blue)',f:1},
+ {id:'solab',t:'SOLA Branding',c:'삼성중공업',tg:['Branding','Graphic'],y:'2025',img:'img/sola-card2p.jpg',pos:'50% 50%',col:'var(--blue)',f:1,live:1},
  {id:'hmachine',t:'H Machines',c:'H Machines',tg:['Branding','Graphic'],y:'2023',img:'img/hm-card.jpg',col:'var(--sand)',f:1},
  {id:'roban',t:'Roban',c:'법무법인 로반',tg:['Branding'],y:'2025',img:'img/rb-card.jpg',col:'#872340',f:1},
  {id:'billiard',t:'둥글게 당구장',c:'관악구청',tg:['Branding','Graphic'],y:'2023',img:'img/bil-card.jpg',col:'#181919',f:1},
@@ -1315,7 +1323,7 @@ const CL=[['삼성중공업','Samsung Heavy Industries'],['네이버','Naver'],[
 const $=id=>document.getElementById(id);
 const mark='<svg viewBox="0 0 1120 1120" aria-hidden="true"><rect x="165" y="0" width="793" height="102" fill="#000"/><rect x="1018" y="162" width="102" height="793" fill="#000"/><rect x="163" y="1016" width="794" height="102" fill="rgba(0,0,0,.3)"/><rect x="0" y="162" width="103" height="793" fill="rgba(0,0,0,.3)"/><polygon points="173,875 876,172 948,243 245,946" fill="#000"/></svg>';
 const row=w=>{const tag=w.id?'a':'div';return `<${tag} class="wk${w.id?'':' soon'}" ${w.id?`href="#${w.id}"`:''} style="--c:${w.col}" data-tg="${w.tg.join(',')}">
- <div class="th">${w.img?`<img src="${w.img}" alt="${w.t}" loading="lazy" style="object-position:${w.pos||'50% 50%'}">`:mark}</div>
+ <div class="th">${w.img?`<img src="${w.img}" alt="${w.t}" loading="lazy" style="object-position:${w.pos||'50% 50%'}">`:mark}${w.live?'<div class="sxc" aria-hidden="true"><div class="sxo"></div><p class="sxt"><span>안녕하세요! SOLA예요</span></p></div>':''}</div>
  <div class="tt${/[가-힣]/.test(w.t)?' k':''}">${w.t}<span class="arr" aria-hidden="true"></span></div>
  <div class="mt"><span class="k">${w.c}</span><span>${w.tg.join(' · ')}</span><span class="yr">${w.y||'—'}</span></div></${tag}>`};
 $('feat').innerHTML=W.map(row).join('');
@@ -1392,6 +1400,16 @@ addEventListener('hashchange',route);route();
   cur=paramsOf(st0||'neutral');draw(cur);
   return {to,blink,draw,mix,paramsOf,get cur(){return cur},set cur(v){cur=v},setBlink(v){blinkOn=v},el:sv};
  };
+
+ /* 홈 카드: SOLA 썸네일에 마우스를 올리면 표정이 바뀌고 인사가 타이핑된다 */
+ document.querySelectorAll('.sxc').forEach(c=>{const card=c.closest('.wk'),orb=SolaOrb(c.querySelector('.sxo'),'neutral'),sp=c.querySelector('.sxt span'),TXT='안녕하세요! SOLA예요';
+  const seq=['active','processing','positive','completed','warning','error'];let tm=[],k=0,cyc=0;
+  const clear=()=>{tm.forEach(clearTimeout);tm=[];clearInterval(cyc)};
+  card.addEventListener('mouseenter',()=>{clear();orb.to('active',500);sp.textContent='';sp.classList.add('ty');
+   [...TXT].forEach((ch,i)=>tm.push(setTimeout(()=>{sp.textContent=TXT.slice(0,i+1)},280+i*75)));
+   tm.push(setTimeout(()=>{orb.blink();k=1;cyc=setInterval(()=>{orb.to(seq[k%seq.length],600);k++},1100)},280+TXT.length*75+300))});
+  card.addEventListener('mouseleave',()=>{clear();sp.classList.remove('ty');sp.textContent=TXT;orb.to('neutral',500)});
+ });
  /* SOLA 런칭 무대: 상태가 바뀌면 구슬 색, 눈, 문장이 같이 바뀐다 */
  {const hero=document.getElementById('sbHero');if(hero){
   const S=[
