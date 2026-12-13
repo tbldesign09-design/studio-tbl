@@ -712,6 +712,27 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .sb .sw-tag{position:absolute;left:0;right:0;top:54.5%;margin:0;text-align:center;font:500 clamp(11px,1.15vw,17px)/1 "Pretendard","Hanken Grotesk",sans-serif;letter-spacing:.01em;color:#c8cde0;opacity:0;transform:translateY(6px);transition:opacity .8s,transform .8s}
 .sb .sw.go .sw-tag{opacity:1;transform:none;transition-delay:2.7s}
 @media(prefers-reduced-motion:reduce){.sb .sw path{fill-opacity:1;stroke-opacity:0;animation:none}.sb .sw-tag{opacity:1;transform:none}}
+.sb .uxw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(10px,1.2vw,18px)}
+.sb .uxw-rule,.sb .uxw-tb{border-radius:20px;background:#111;padding:clamp(24px,2.4vw,40px)}
+.sb .uxw-f{display:flex;align-items:center;gap:10px;margin:0 0 28px}
+.sb .uxw-f span{flex:1;padding:12px 0;border-radius:99px;background:#1d1d1f;text-align:center;font-size:14px;font-weight:600;color:#cfd6ff}
+.sb .uxw-f span.nx{background:#1438d6;color:#fff}.sb .uxw-f i{font-style:normal;color:#666}
+.sb .uxw-rule ol{list-style:none;margin:0;padding:0;counter-reset:r;display:grid;gap:22px}
+.sb .uxw-rule li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;row-gap:4px}
+.sb .uxw-rule li::before{content:counter(r,decimal-leading-zero);grid-row:span 2;font:700 13px/1.5 "Hanken Grotesk",sans-serif;color:#5d6ef5}
+.sb .uxw-rule b{font-size:16px;color:#fff;font-weight:600}.sb .uxw-rule li span{font-size:13px;line-height:1.6;color:#8a8a8a}
+.sb .uxw-tb{display:grid;gap:4px;align-content:start}
+.sb .uxw-h,.sb .uxw-r{display:grid;grid-template-columns:96px minmax(0,.8fr) minmax(0,1.9fr);gap:16px;align-items:center}
+.sb .uxw-h{padding:0 16px 12px;font:700 11px/1 "Hanken Grotesk","42dot Sans",sans-serif;letter-spacing:.04em;color:#666}
+.sb .uxw-r{padding:14px 16px;border-radius:14px;transition:background .25s}
+.sb .uxw-r:hover{background:#1a1a1c}
+.sb .uxw-r b{font-size:14px;font-weight:600;color:#ddd}
+.sb .uxw-r s{font:500 13px/1.4 "Hanken Grotesk","42dot Sans",sans-serif;color:#6e6e6e;text-decoration-color:#444}
+.sb .uxw-r p{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.sb .uxw-r p span{padding:7px 12px;border-radius:99px;background:#1d1d1f;font-size:13.5px;line-height:1.3;color:#e6e9ff}
+.sb .uxw-r p span.nx{background:#1438d6;color:#fff}
+@media(max-width:1000px){.sb .uxw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.sb .uxw-h{display:none}.sb .uxw-r{grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 4px}}
 .sb .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
 .sb .steps li{padding:clamp(22px,2.2vw,32px);border-radius:20px;background:#111}
 .sb .steps li.on{background:#1438d6}
@@ -947,7 +968,10 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
       <p class="k">모든 문구를 ‘현재 상태 + 다음 행동’ 두 문장으로 썼습니다. Loading이나 Error 같은 시스템 말 대신, 지금 무슨 일이 일어나는지와 이어서 할 일을 일상어로 전합니다.</p>
       <p class="en" lang="en">Every message is two sentences: what’s happening now, and what to do next. Instead of system words like “Loading” or “Error,” it speaks in everyday language.</p>
     </div>
-    <figure class="full"><img src="img/sola-writing.jpg" alt="UX 라이팅 규칙과 문구 비교" loading="lazy"></figure>
+    <div class="uxw">
+      <div class="uxw-rule"><p class="uxw-f k"><span>현재 상태</span><i>+</i><span class="nx">다음 행동</span></p><ol class="k"><li><b>두 문장 구조</b><span>지금 무엇이 일어나는지, 그래서 무엇을 하면 되는지</span></li><li><b>AI를 주어로</b><span>누가 일하고 있는지 분명하게</span></li><li><b>1문장 1정보</b><span>업무 중에도 한눈에 읽히도록</span></li><li><b>해요체</b><span>기계적인 시스템 문구보다 덜 낯설게</span></li><li><b>전문·개발 용어 지양</b><span>Error, Timeout 대신 일상적인 표현</span></li><li><b>사용자 탓 없이</b><span>실패 후에도 다음 행동으로 이끌기</span></li></ol></div>
+      <div class="uxw-tb k" role="table" aria-label="일반적인 표현과 SOLA 문구 비교"><div class="uxw-h" role="row"><span role="columnheader">순간</span><span role="columnheader">일반적인 표현</span><span role="columnheader">SOLA 문구</span></div><div class="uxw-r" role="row"><b role="cell">처리 중</b><s role="cell">Loading...</s><p role="cell"><span>AI가 조건에 맞게 검색하고 있어요.</span><span class=nx>잠시만 기다려 주세요!</span></p></div><div class="uxw-r" role="row"><b role="cell">결과 표시</b><s role="cell">검색 결과(12)</s><p role="cell"><span>검색하신 조건에 대한 결과입니다.</span></p></div><div class="uxw-r" role="row"><b role="cell">수정 완료</b><s role="cell">저장되었습니다.</s><p role="cell"><span>수정된 결과가 준비됐어요.</span><span class=nx>확인해주세요.</span></p></div><div class="uxw-r" role="row"><b role="cell">처리 실패</b><s role="cell">Error: Request failed</s><p role="cell"><span>수정 내용을 반영하지 못했어요.</span><span class=nx>다시 시도해주세요.</span></p></div><div class="uxw-r" role="row"><b role="cell">응답 지연</b><s role="cell">Timeout</s><p role="cell"><span>조금 더 시간이 걸리고 있어요.</span><span class=nx>잠시만 기다려주세요.</span></p></div><div class="uxw-r" role="row"><b role="cell">중복 요청</b><s role="cell">요청을 처리할 수 없습니다.</s><p role="cell"><span>이미 검색하고 있어요.</span><span class=nx>끝나면 바로 알려드릴게요.</span></p></div><div class="uxw-r" role="row"><b role="cell">결과 없음</b><s role="cell">No results found</s><p role="cell"><span>조건에 맞는 문서를 찾지 못했어요.</span><span class=nx>조건을 바꿔 다시 검색해주세요.</span></p></div><div class="uxw-r" role="row"><b role="cell">반복 실패</b><s role="cell">오류가 계속 발생합니다.</s><p role="cell"><span>이번에도 반영하지 못했어요.</span><span class=nx>다른 방법으로 진행해주세요.</span></p></div></div>
+    </div>
 
 
     <div class="st">
