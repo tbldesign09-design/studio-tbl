@@ -29,18 +29,22 @@ body{font:15px/1.45 "Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;colo
 .chip.ok{background:#e6f7ee;color:#11a35a}.chip.ok::before{animation:none}
 @keyframes bl{50%{opacity:.3}}
 /* scan */
-.ph{position:relative;height:370px;border-radius:18px;overflow:hidden;background:#d9d9d9}
+.ph{position:relative;height:370px;border-radius:18px;overflow:hidden;background:#fff}
+.ph .ms{clip-path:inset(0 0 100% 0)}
+.scan .ph .ms{animation:rv 4.1s linear forwards}
+.done .ph .ms{clip-path:inset(0)}
+@keyframes rv{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph .ln{position:absolute;left:0;right:0;top:0;height:3px;background:#4aa3ff;box-shadow:0 0 14px 4px rgba(30,120,255,.6),0 0 60px 20px rgba(30,120,255,.18);opacity:0}
-.scan .ph .ln{opacity:1;animation:sw 2.2s cubic-bezier(.45,0,.55,1) infinite}
-@keyframes sw{0%{top:4%}50%{top:94%}100%{top:4%}}
+.scan .ph .ln{opacity:1;animation:sw 4.1s linear forwards}
+@keyframes sw{from{top:0}to{top:100%}}
 .ph .fr{position:absolute;inset:22px;pointer-events:none}
-.ph .fr i{position:absolute;width:26px;height:26px;border:3px solid #fff;opacity:.9}
+.ph .fr i{position:absolute;width:26px;height:26px;border:3px solid #3d7bff;opacity:.9}
 .ph .fr i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
 .ph .fr i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
 .ph .fr i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 8px}
 .ph .fr i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 8px 0}
-.ph .tag{position:absolute;left:14px;top:14px;padding:5px 10px;border-radius:99px;background:rgba(20,22,28,.55);color:#fff;font-size:12px;font-weight:600;backdrop-filter:blur(6px)}
+.ph .tag{position:absolute;left:50%;transform:translateX(-50%);top:14px;padding:5px 10px;border-radius:99px;background:rgba(20,22,28,.55);color:#fff;font-size:12px;font-weight:600;backdrop-filter:blur(6px)}
 .pg{height:6px;margin-top:14px;border-radius:9px;background:#edf0f5;overflow:hidden}
 .pg b{display:block;height:100%;width:0;border-radius:9px;background:var(--blue);transition:width .2s linear}
 .pr{display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;color:var(--mute)}
@@ -97,13 +101,13 @@ body{font:15px/1.45 "Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;colo
   <section class="v" id="v0"><div class="sc">
     <div class="card">
       <p class="h">3D 얼굴 스캔<span class="chip" id="chip">스캔 중</span></p>
-      <div class="ph"><img src="img/mc-front.jpg" alt=""><div class="fr"><i></i><i></i><i></i><i></i></div><span class="tag">Front</span><i class="ln"></i></div>
+      <div class="ph"><img src="img/mc-scan.jpg" alt=""><img class="ms" src="img/mc-mesh.png" alt=""><div class="fr"><i></i><i></i><i></i><i></i></div><span class="tag">Front</span><i class="ln"></i></div>
       <div class="pg"><b id="pgb"></b></div>
       <p class="pr"><span>얼굴 데이터 수집</span><b id="pgt">0%</b></p>
     </div>
     <div class="card">
       <p class="h">촬영 각도<small>3 / 3</small></p>
-      <div class="sd"><figure><img src="img/mc-front.jpg" alt=""><figcaption>Front</figcaption></figure><figure><img src="img/mc-side.jpg" alt="" style="transform:scaleX(-1)"><figcaption>Left</figcaption></figure><figure><img src="img/mc-side.jpg" alt=""><figcaption>Right</figcaption></figure></div>
+      <div class="sd"><figure><img src="img/mc-scan.jpg" alt="" style="object-position:50% 40%"><figcaption>Front</figcaption></figure><figure><img src="img/mc-side.jpg" alt="" style="transform:scaleX(-1)"><figcaption>Left</figcaption></figure><figure><img src="img/mc-side.jpg" alt=""><figcaption>Right</figcaption></figure></div>
     </div>
   </div></section>
 
@@ -144,9 +148,9 @@ let tm=[];const at=(ms,f)=>tm.push(setTimeout(f,ms)),clr=()=>{tm.forEach(clearTi
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const R={
  0(next){const v=$('#v0'),chip=$('#chip'),b=$('#pgb'),t=$('#pgt'),sd=$$('#v0 .sd figure');
-  v.classList.add('scan');chip.className='chip';chip.textContent='스캔 중';sd.forEach(f=>f.classList.remove('on'));b.style.width='0';t.textContent='0%';
+  v.classList.remove('done');v.classList.add('scan');chip.className='chip';chip.textContent='스캔 중';sd.forEach(f=>f.classList.remove('on'));b.style.width='0';t.textContent='0%';
   for(let i=1;i<=50;i++)at(200+i*80,()=>{const p=i*2;b.style.width=p+'%';t.textContent=p+'%';if(p===34)sd[0].classList.add('on');if(p===66)sd[1].classList.add('on');if(p===96)sd[2].classList.add('on')});
-  at(4300,()=>{v.classList.remove('scan');chip.className='chip ok';chip.textContent='스캔 완료'});at(7000,next)},
+  at(4300,()=>{v.classList.add('done');v.classList.remove('scan');chip.className='chip ok';chip.textContent='스캔 완료'});at(7000,next)},
  1(next){const sc=$('#sc1'),bs=$$('#v1 .bar i'),ns=$$('#v1 [data-v]');sc.style.transition='none';sc.style.transform='none';void sc.offsetWidth;sc.style.transition='';
   bs.forEach(i=>i.style.width='0');ns.forEach(n=>n.textContent='0'+n.dataset.u);
   bs.forEach((i,k)=>at(300+k*220,()=>i.style.width=i.dataset.w+'%'));
