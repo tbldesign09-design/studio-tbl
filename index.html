@@ -183,22 +183,23 @@ nav a:hover,nav a.on{color:var(--ink)}
 /* 홈 카드: SOLA UX/UI — 실제 웹 화면을 중앙에 크게 보여주고, 호버하면 생성 모드로 바뀌어 답을 만든다 */
 .uxc{position:absolute;inset:0;container-type:inline-size;pointer-events:none;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .45s;background:#f2f2f2;font-family:"Pretendard","42dot Sans",sans-serif;letter-spacing:0}
 .uxc svg{position:static!important;transform:none!important;width:100%!important;height:100%!important;opacity:1!important}
-.uxf{position:absolute;left:7cqi;right:7cqi;top:16cqi;bottom:-30cqi;padding:.8cqi .8cqi 0;border-radius:4cqi 4cqi 0 0;background:linear-gradient(180deg,#d9dce0,#b4b8bd);box-shadow:0 3cqi 8cqi rgba(30,40,80,.12);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.uxb{height:100%;padding:1.6cqi 1.6cqi 0;border-radius:3.3cqi 3.3cqi 0 0;background:#0b0b0d}
-.uxs{position:relative;height:100%;overflow:hidden;border-radius:1.4cqi 1.4cqi 0 0;background:radial-gradient(50cqi 26cqi at 50% 64%,rgba(90,120,255,.13),transparent 70%),#f6f7fb;text-align:center}
-.uxs::before{content:"";position:absolute;left:0;top:0;right:0;height:5cqi;background:#fff;border-bottom:1px solid #eceef3}
-.uxs::after{content:"";position:absolute;left:3cqi;top:1.8cqi;width:1.4cqi;height:1.4cqi;border-radius:50%;background:#d8dbe2;box-shadow:2.2cqi 0 #d8dbe2,4.4cqi 0 #d8dbe2}
-.uxo{position:absolute;left:50%;top:10.5cqi;width:9cqi;aspect-ratio:1;margin-left:-4.5cqi;filter:drop-shadow(0 1.4cqi 2.4cqi rgba(40,90,255,.35))}
-.uxhi{position:absolute;left:0;right:0;top:22cqi;margin:0;font-size:3.6cqi;line-height:1;color:#1b1c22;white-space:nowrap}
+.uxf{position:absolute;inset:0;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.uxb{height:100%}
+.uxs{position:relative;height:100%;overflow:hidden;background:radial-gradient(70cqi 34cqi at 50% 78%,rgba(90,120,255,.14),transparent 70%),#f6f7fb;text-align:center}
+.uxs::before{content:"";position:absolute;left:0;top:0;right:0;height:11cqi;background:#fff;box-shadow:0 1px 0 #eceef3}
+.uxn{position:absolute;left:6cqi;top:3.4cqi;font:800 4.2cqi/1 "Hanken Grotesk",sans-serif;letter-spacing:.08em;color:#16171c}
+.uxs::after{content:"김";position:absolute;right:6cqi;top:2.6cqi;width:5.8cqi;height:5.8cqi;border-radius:50%;background:#e8eeff;color:#2f5bff;font-weight:700;font-size:2.6cqi;line-height:5.8cqi}
+.uxo{position:absolute;left:50%;top:21cqi;width:10cqi;aspect-ratio:1;margin-left:-5cqi;filter:drop-shadow(0 1.4cqi 2.4cqi rgba(40,90,255,.35))}
+.uxhi{position:absolute;left:0;right:0;top:34.5cqi;margin:0;font-size:3.9cqi;line-height:1;color:#1b1c22;white-space:nowrap}
 .uxhi span.ty::after{content:"";display:inline-block;width:.07em;height:.95em;margin-left:.08em;vertical-align:-.12em;background:#1b1c22;animation:sxCar .8s steps(1) infinite}
-.uxh{position:absolute;left:0;right:0;top:29.5cqi;margin:0;font-weight:700;font-size:8cqi;line-height:1.22;letter-spacing:-.025em;color:#16171c;white-space:nowrap;transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.uxh{position:absolute;left:0;right:0;top:42cqi;margin:0;font-weight:700;font-size:8.6cqi;line-height:1.22;letter-spacing:-.025em;color:#16171c;white-space:nowrap;transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
 .uxh b{font-weight:700;color:#3a6bff}.uxc.gen .uxh b{color:#7a36f5}
 .uxh.sw{opacity:0;transform:translateY(1.2cqi)}
-.uxt{position:absolute;left:50%;top:52cqi;display:flex;padding:.8cqi;border-radius:99px;background:#e3e5ea;font-weight:600;font-size:3.3cqi;line-height:1;color:#fff;transform:translateX(-50%)}
+.uxt{position:absolute;left:50%;top:67cqi;display:flex;padding:.8cqi;border-radius:99px;background:#e3e5ea;font-weight:600;font-size:3.3cqi;line-height:1;color:#fff;transform:translateX(-50%)}
 .uxt i{position:absolute;left:.8cqi;top:.8cqi;bottom:.8cqi;width:calc(50% - .8cqi);border-radius:99px;background:linear-gradient(90deg,#2f5bff,#5f90ff);box-shadow:0 1cqi 2.4cqi rgba(50,90,255,.3);transition:transform .55s cubic-bezier(.6,0,.2,1),background .55s}
 .uxt span{position:relative;width:18cqi;padding:2cqi 0;text-align:center}
 .uxc.gen .uxt i{transform:translateX(100%);background:linear-gradient(90deg,#7425f2,#4b6bff);box-shadow:0 1cqi 2.4cqi rgba(110,50,240,.32)}
-.uxi{position:absolute;left:6cqi;right:6cqi;top:63cqi;height:24cqi;border-radius:3cqi;background:#fff;box-shadow:0 0 0 .3cqi #4a74ff,0 2cqi 5cqi rgba(60,90,200,.14);text-align:left;transition:box-shadow .5s}
+.uxi{position:absolute;left:6cqi;right:6cqi;top:80cqi;height:24cqi;border-radius:3cqi;background:#fff;box-shadow:0 0 0 .3cqi #4a74ff,0 2cqi 5cqi rgba(60,90,200,.14);text-align:left;transition:box-shadow .5s}
 .uxc.gen .uxi{box-shadow:0 0 0 .3cqi #7a3cf2,0 2cqi 6cqi rgba(110,60,230,.2)}
 .uxq{position:absolute;left:4cqi;right:4cqi;top:4.2cqi;margin:0;font-size:3.3cqi;line-height:1.35;color:#a3a6b1;white-space:nowrap;overflow:hidden;transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
 .uxq.on{color:#16171c}.uxq.ty::after{content:"";display:inline-block;width:.07em;height:.95em;margin-left:.06em;vertical-align:-.12em;background:#16171c;animation:sxCar .8s steps(1) infinite}
@@ -209,10 +210,10 @@ nav a:hover,nav a.on{color:var(--ink)}
 .uxg::after{content:"";position:absolute;inset:0;margin:auto;width:3.8cqi;height:3.8cqi;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
 .uxg.on{background:linear-gradient(135deg,#7425f2,#4b6bff);box-shadow:0 1cqi 3cqi rgba(110,60,240,.45)}
 .uxg.go{transform:scale(.86)}
-.uxk{position:absolute;left:6cqi;right:6cqi;top:93cqi;display:grid;grid-template-columns:repeat(3,1fr);gap:2cqi;text-align:left}
+.uxk{position:absolute;left:-14cqi;right:-14cqi;top:109cqi;display:grid;grid-template-columns:repeat(4,1fr);gap:2cqi;text-align:left}
 .uxk span{padding:2.6cqi 2.4cqi;border-radius:2.2cqi;background:#fff;box-shadow:0 0 0 1px #e8eaf0;font-weight:700;font-size:2.7cqi;line-height:1.3;color:#1b1c22;white-space:nowrap}
 .uxk span small{display:block;margin-top:1cqi;font-weight:400;font-size:2.1cqi;color:#8b8e99}
-.wk:hover .uxf,.uxc.play .uxf{transform:translateY(-12cqi)}
+.wk:hover .uxf,.uxc.play .uxf{transform:translateY(-10cqi)}
 
 .px-grid .wk .th{aspect-ratio:3/4}
 .px-grid .wk .th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78));opacity:0;transition:opacity .45s cubic-bezier(.2,.7,.2,1)}
@@ -1398,7 +1399,7 @@ const W=[
 const CL=[['삼성중공업','Samsung Heavy Industries'],['네이버','Naver'],['아모레퍼시픽','Amorepacific'],['관악구청','Gwanak-gu Office'],['법무법인 로반','Roban Law Firm'],['H Machines','H Machines'],['마인드카페','Mindcafe']];
 const $=id=>document.getElementById(id);
 const mark='<svg viewBox="0 0 1120 1120" aria-hidden="true"><rect x="165" y="0" width="793" height="102" fill="#000"/><rect x="1018" y="162" width="102" height="793" fill="#000"/><rect x="163" y="1016" width="794" height="102" fill="rgba(0,0,0,.3)"/><rect x="0" y="162" width="103" height="793" fill="rgba(0,0,0,.3)"/><polygon points="173,875 876,172 948,243 245,946" fill="#000"/></svg>';
-const UXC='<div class="uxc" role="img" aria-label="SOLA UX/UI 화면"><div class="uxf"><div class="uxb"><div class="uxs"><span class="uxo"></span><p class="uxhi"><span class="uxw">안녕하세요! SOLA예요.</span></p><p class="uxh">필요한 <b>코멘트</b>를<br>찾아보세요.</p><div class="uxt"><i></i><span>검색하기</span><span>생성하기</span></div><div class="uxi"><p class="uxq">선주 코멘트를 붙여넣으세요</p><span class="uxp">호선 선택하기 ▾</span><span class="uxg"></span></div><div class="uxk"><span>유지 보수<small>용접·선박 불량</small></span><span>품질 승인<small>배관 위치 확인</small></span><span>테스트/운전<small>테스트 항목 누락</small></span></div></div></div></div></div>';
+const UXC='<div class="uxc" role="img" aria-label="SOLA UX/UI 화면"><div class="uxf"><div class="uxb"><div class="uxs"><span class="uxn">SOLA</span><span class="uxo"></span><p class="uxhi"><span class="uxw">안녕하세요! SOLA예요.</span></p><p class="uxh">필요한 <b>코멘트</b>를<br>찾아보세요.</p><div class="uxt"><i></i><span>검색하기</span><span>생성하기</span></div><div class="uxi"><p class="uxq">선주 코멘트를 붙여넣으세요</p><span class="uxp">호선 선택하기 ▾</span><span class="uxg"></span></div><div class="uxk"><span>유지 보수<small>용접·선박 불량</small></span><span>품질 승인<small>배관 위치 확인</small></span><span>테스트/운전<small>테스트 항목 누락</small></span><span>설계 변경<small>변경 이력 확인</small></span></div></div></div></div></div>';
 const row=w=>{const tag=w.id?'a':'div';return `<${tag} class="wk${w.id?'':' soon'}" ${w.id?`href="#${w.id}"`:''} style="--c:${w.col}" data-tg="${w.tg.join(',')}">
  <div class="th">${w.ux?UXC:w.img?`<img src="${w.img}" alt="${w.t}" loading="lazy" style="object-position:${w.pos||'50% 50%'}">`:mark}${w.live?'<div class="sxc" aria-hidden="true"><div class="sxo"></div><p class="sxt"><span>안녕하세요! SOLA예요</span></p></div>':''}</div>
  <div class="tt${/[가-힣]/.test(w.t)?' k':''}">${w.t}<span class="arr" aria-hidden="true"></span></div>
