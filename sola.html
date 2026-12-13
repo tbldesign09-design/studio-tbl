@@ -136,6 +136,7 @@ body.rec > section.show > .wrap{width:min(92vmin,1000px)}
 body.rec .head,body.rec .hide-rec{display:none}
 .exit{position:fixed;right:14px;bottom:14px;z-index:5;display:none;opacity:.35}
 body.rec .exit{display:block}.exit:hover{opacity:1}
+body.embed .exit{display:none!important}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -315,6 +316,7 @@ const route=()=>{const h=location.hash.slice(1),map={'rec-states':'states','rec-
   if(h==='rec-copy'){flip=setInterval(()=>swap(mode==='old'?'new':'old'),2600)}
   if(h==='rec-states'){show(0);play(true)}
   if(map[h])scrollTo(0,0)};
+if(window.top!==window)document.body.classList.add('embed');
 addEventListener('hashchange',route);route();
 $('exit').onclick=()=>{location.hash='states'};
 }

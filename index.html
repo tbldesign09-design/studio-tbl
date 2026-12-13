@@ -698,7 +698,8 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .sb .pair img,.sb .full img{display:block;width:100%;border-radius:20px}
 .sb .full{margin:clamp(10px,1.2vw,18px) 0 0}
 .sb .pair figcaption{margin-top:10px}
-.sb .live{margin-top:0;border-radius:20px}
+.sb .live{margin-top:clamp(10px,1.2vw,18px);border-radius:20px}
+.sb .live.st7{height:auto;aspect-ratio:16/9;min-height:520px}
 .sb .sl svg{display:block;width:100%;height:auto;border-radius:20px;background:#0a0a0c}
 .sl-lt path{transform-box:fill-box}
 .sb .sw{position:relative;margin:0;border-radius:20px;overflow:hidden}
@@ -935,7 +936,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
       <p class="k">둥근 구슬과 두 눈만 남겼습니다. 표정을 과장하지 않고 색과 눈 모양만 바꿔, 업무 중에도 지금 상태를 한눈에 구분하게 했습니다.</p>
       <p class="en" lang="en">We kept only a round orb and two eyes. Without exaggerated expressions, just color and eye shape change, so the current state reads at a glance even mid-task.</p>
     </div>
-    <figure class="full"><img src="img/sola-states-c.jpg" alt="SOLA 캐릭터 상태 7종" loading="lazy"></figure>
+    <iframe class="live st7" src="sola.html#rec-states" title="SOLA 상태 7종 인터랙션. 상태를 눌러 보세요." loading="lazy"></iframe>
     <div class="pair">
       <figure><img src="img/sola-ph-proc.jpg" alt="처리 중 상태 알림 목업" loading="lazy"><figcaption>Processing</figcaption></figure>
       <figure><img src="img/sola-ph-warn.jpg" alt="정보 부족 상태 알림 목업" loading="lazy"><figcaption>Warning</figcaption></figure>
@@ -948,12 +949,6 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
     </div>
     <figure class="full"><img src="img/sola-writing.jpg" alt="UX 라이팅 규칙과 문구 비교" loading="lazy"></figure>
 
-    <div class="st">
-      <h3>Try it</h3>
-      <p class="k">상태를 직접 눌러 보세요. 처리 상태 7종, 예외 상황 4종, 상황별 안내 문구 8종이 이어집니다.</p>
-      <p class="en" lang="en">Tap a state to try it: 7 processing states, 4 exceptions and 8 contextual messages.</p>
-    </div>
-    <iframe class="live" src="sola.html" title="SOLA 상태 인터랙션" loading="lazy"></iframe>
 
     <div class="st">
       <h3>Beyond the screen</h3>
