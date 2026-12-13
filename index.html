@@ -214,6 +214,30 @@ nav a:hover,nav a.on{color:var(--ink)}
 .uxk span{padding:2.6cqi 2.4cqi;border-radius:2.2cqi;background:#fff;box-shadow:0 0 0 1px #e8eaf0;font-weight:700;font-size:2.7cqi;line-height:1.3;color:#1b1c22;white-space:nowrap}
 .uxk span small{display:block;margin-top:1cqi;font-weight:400;font-size:2.1cqi;color:#8b8e99}
 .wk:hover .uxf,.uxc.play .uxf{transform:translateY(-10cqi)}
+/* 홈 카드: Kohaeng — 폰 홈 화면의 앱 아이콘. 호버하면 아이콘이 눌리고 심볼 조각이 돈다 */
+.khc{position:absolute;inset:0;container-type:inline-size;pointer-events:none;background:#eeedf8;font-family:"Hanken Grotesk","Pretendard",sans-serif;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .45s}
+.wk:hover .khc{transform:scale(1.04)}
+@media(hover:hover){.px-grid:hover .wk:not(:hover) .khc{filter:brightness(.55) saturate(.7)}}
+.khc svg{position:static!important;transform:none!important;width:100%!important;height:100%!important;opacity:1!important}
+.khf{position:absolute;left:22cqi;top:12cqi;right:-30cqi;bottom:-30cqi;padding:1.1cqi;border-radius:17cqi;background:linear-gradient(135deg,#f1f1f4,#8d8e97 28%,#d9dadf 52%,#a2a3ab)}
+.khb{height:100%;padding:2.4cqi;border-radius:16cqi;background:#08080a}
+.khs{position:relative;height:100%;overflow:hidden;border-radius:13.6cqi;background:radial-gradient(70cqi 60cqi at 100% 100%,rgba(214,208,250,.9),transparent 65%),linear-gradient(165deg,#8783d6,#a39de4 55%,#b5aeec)}
+.khs::before{content:"9:41";position:absolute;left:12cqi;top:6.2cqi;font-weight:600;font-size:4.6cqi;line-height:1;color:#fff}
+.khs::after{content:"";position:absolute;left:47cqi;top:4.4cqi;width:34cqi;height:9cqi;border-radius:99px;background:#000}
+.khi{position:absolute;left:21cqi;top:30cqi;width:34cqi;aspect-ratio:1;border-radius:8cqi;background:#fff;box-shadow:0 2.4cqi 6cqi rgba(50,40,140,.22)}
+.khi .lg{position:absolute;left:24%;top:16%;width:52%;height:68%;overflow:visible}
+.khi .lg *{transform-box:view-box}
+.khl{position:absolute;left:21cqi;top:67cqi;width:34cqi;margin:0;text-align:center;font-weight:500;font-size:4.4cqi;line-height:1;color:#fff}
+.khc .kr{transform-origin:260.5px 502.5px}.khc .kt{transform-origin:362px 146px}.khc .kd{transform-origin:260.5px 502.5px}
+.wk:hover .khi,.khc.play .khi{animation:khPress 3.2s cubic-bezier(.3,.7,.3,1) infinite}
+.wk:hover .kr,.khc.play .kr{animation:khSpin 3.2s cubic-bezier(.7,0,.2,1) .25s infinite}
+.wk:hover .kt,.khc.play .kt{animation:khSpinR 3.2s cubic-bezier(.7,0,.2,1) .35s infinite}
+.wk:hover .kd,.khc.play .kd{animation:khDot 3.2s ease .25s infinite}
+@keyframes khPress{0%{transform:none}6%{transform:scale(.9)}16%{transform:scale(1.04)}24%,100%{transform:none}}
+@keyframes khSpin{0%{transform:rotate(0)}38%,100%{transform:rotate(360deg)}}
+@keyframes khSpinR{0%{transform:rotate(0)}38%,100%{transform:rotate(-360deg)}}
+@keyframes khDot{0%,8%{transform:scale(1)}22%{transform:scale(.55)}40%,100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.khc *{animation:none!important}}
 
 .px-grid .wk .th{aspect-ratio:3/4}
 .px-grid .wk .th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78));opacity:0;transition:opacity .45s cubic-bezier(.2,.7,.2,1)}
@@ -1388,7 +1412,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 <script>
 {
 const W=[
- {id:'kohaeng',t:'Kohaeng',c:'코행 · 전북대학교',tg:['Branding'],y:'2026',img:'img/kh-card.jpg',col:'#7650E5',f:1},
+ {id:'kohaeng',t:'Kohaeng',c:'코행 · 전북대학교',tg:['Branding'],y:'2026',kh:1,col:'#eeedf8',f:1},
  {id:'sola',t:'SOLA',c:'삼성중공업',tg:['UX/UI'],y:'2025',ux:1,col:'#f2f2f2',f:1},
  {id:'solab',t:'SOLA Branding',c:'삼성중공업',tg:['Branding','Graphic'],y:'2025',img:'img/sola-card2p.jpg',pos:'50% 50%',col:'var(--blue)',f:1,live:1},
  {id:'hmachine',t:'H Machines',c:'H Machines',tg:['Branding','Graphic'],y:'2023',img:'img/hm-card.jpg',col:'var(--sand)',f:1},
@@ -1399,9 +1423,10 @@ const W=[
 const CL=[['삼성중공업','Samsung Heavy Industries'],['네이버','Naver'],['아모레퍼시픽','Amorepacific'],['관악구청','Gwanak-gu Office'],['법무법인 로반','Roban Law Firm'],['H Machines','H Machines'],['마인드카페','Mindcafe']];
 const $=id=>document.getElementById(id);
 const mark='<svg viewBox="0 0 1120 1120" aria-hidden="true"><rect x="165" y="0" width="793" height="102" fill="#000"/><rect x="1018" y="162" width="102" height="793" fill="#000"/><rect x="163" y="1016" width="794" height="102" fill="rgba(0,0,0,.3)"/><rect x="0" y="162" width="103" height="793" fill="rgba(0,0,0,.3)"/><polygon points="173,875 876,172 948,243 245,946" fill="#000"/></svg>';
+const KHC='<div class="khc" role="img" aria-label="Kohaeng 앱 아이콘"><div class="khf"><div class="khb"><div class="khs"><div class="khi"><svg class="lg" viewBox="0 0 521 735" aria-hidden="true"><g class="kr"><path fill="#1c0f7a" fill-rule="evenodd" d="M28 502.5a232.5 232.5 0 1 0 465 0a232.5 232.5 0 1 0-465 0ZM181.5 502.5a79 79 0 1 0 158 0a79 79 0 1 0-158 0Z"/><path fill="#ee3a8c" d="M28 502.5A232.5 232.5 0 0 0 260.5 735V581.5A79 79 0 0 1 181.5 502.5Z"/></g><circle class="kd" cx="260.5" cy="502.5" r="56" fill="#ebe9f3"/><rect x="0" y="146" width="521" height="146" fill="#1c0f7a"/><g class="kt"><path fill="#1c0f7a" d="M362 146V0A146 146 0 0 0 216 146Z"/><path fill="#ee3a8c" d="M362 146H216A146 146 0 0 0 362 292Z"/></g></svg></div><p class="khl">Kohaeng</p></div></div></div></div>';
 const UXC='<div class="uxc" role="img" aria-label="SOLA UX/UI 화면"><div class="uxf"><div class="uxb"><div class="uxs"><span class="uxn">SOLA</span><span class="uxo"></span><p class="uxhi"><span class="uxw">안녕하세요! SOLA예요.</span></p><p class="uxh">필요한 <b>코멘트</b>를<br>찾아보세요.</p><div class="uxt"><i></i><span>검색하기</span><span>생성하기</span></div><div class="uxi"><p class="uxq">선주 코멘트를 붙여넣으세요</p><span class="uxp">호선 선택하기 ▾</span><span class="uxg"></span></div><div class="uxk"><span>유지 보수<small>용접·선박 불량</small></span><span>품질 승인<small>배관 위치 확인</small></span><span>테스트/운전<small>테스트 항목 누락</small></span><span>설계 변경<small>변경 이력 확인</small></span></div></div></div></div></div>';
 const row=w=>{const tag=w.id?'a':'div';return `<${tag} class="wk${w.id?'':' soon'}" ${w.id?`href="#${w.id}"`:''} style="--c:${w.col}" data-tg="${w.tg.join(',')}">
- <div class="th">${w.ux?UXC:w.img?`<img src="${w.img}" alt="${w.t}" loading="lazy" style="object-position:${w.pos||'50% 50%'}">`:mark}${w.live?'<div class="sxc" aria-hidden="true"><div class="sxo"></div><p class="sxt"><span>안녕하세요! SOLA예요</span></p></div>':''}</div>
+ <div class="th">${w.ux?UXC:w.kh?KHC:w.img?`<img src="${w.img}" alt="${w.t}" loading="lazy" style="object-position:${w.pos||'50% 50%'}">`:mark}${w.live?'<div class="sxc" aria-hidden="true"><div class="sxo"></div><p class="sxt"><span>안녕하세요! SOLA예요</span></p></div>':''}</div>
  <div class="tt${/[가-힣]/.test(w.t)?' k':''}">${w.t}<span class="arr" aria-hidden="true"></span></div>
  <div class="mt"><span class="k">${w.c}</span><span>${w.tg.join(' · ')}</span><span class="yr">${w.y||'—'}</span></div></${tag}>`};
 $('feat').innerHTML=W.map(row).join('');
@@ -1510,6 +1535,8 @@ addEventListener('hashchange',route);route();
   if(matchMedia('(hover:hover)').matches){card.addEventListener('mouseenter',play);card.addEventListener('mouseleave',reset)}
   else if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let done=0;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!done){done=1;play()}}),{threshold:.6}).observe(card)}
  });
+ document.querySelectorAll('.khc').forEach(c=>{if(matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  new IntersectionObserver(es=>es.forEach(e=>c.classList.toggle('play',e.isIntersecting)),{threshold:.6}).observe(c.closest('.wk'))});
  /* SOLA 런칭 무대: 상태가 바뀌면 구슬 색, 눈, 문장이 같이 바뀐다 */
  {const hero=document.getElementById('sbHero');if(hero){
   const S=[
