@@ -759,6 +759,9 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .sb .quotes cite{display:block;margin-top:18px;font-style:normal;font-size:12px;color:#777}
 .sb .bridge{margin-top:clamp(96px,10vw,160px)}
 @media(max-width:900px){.sb .kpi,.sb .quotes{grid-template-columns:minmax(0,1fr)}}
+.br-v.solo{aspect-ratio:auto;display:flex;justify-content:center;align-items:center}
+.br-v.solo img{position:static;width:min(100%,380px);aspect-ratio:3/4;transform:none;clip-path:none;border-radius:20px;filter:none}
+.bridge:hover .br-v.solo img{transform:scale(1.03) rotate(-1.5deg)}
 .sb .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
 .sb .steps li{padding:clamp(22px,2.2vw,32px);border-radius:20px;background:#111}
 .sb .steps li.on{background:#1438d6}
@@ -890,12 +893,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 
     <a class="bridge k rv" href="#solab">
       <div class="br-t"><span>Next · Part 02 Branding</span><p>AI가 일하는 중인지,<br>멈춘 건지 알 수 없었습니다.</p><small>답을 찾는 동안 화면이 그대로라, 실무자는 다시 누르거나 창을 닫았습니다. 그래서 캐릭터가 지금 하는 일을 알려주도록 만들었습니다.</small></div>
-      <div class="br-v" aria-hidden="true">
-        <img class="t3" src="img/sola-bcard.jpg" alt="">
-        <img class="t2" src="img/sola-hero.jpg" alt="">
-        <img class="t1" src="img/sola-card2.jpg" alt="">
-        <span class="br-tag">Preview · 7 states · Launch</span>
-      </div>
+      <div class="br-v solo" aria-hidden="true"><img src="img/sola-card2.jpg" alt=""></div>
       <em>챗봇 캐릭터 · 인터랙션 보기<span class="arr" aria-hidden="true"></span></em>
     </a>
   </div>
