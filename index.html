@@ -676,20 +676,16 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .sbh-dh{padding-bottom:clamp(24px,3vw,40px)}
 .sbh{margin:0}
 .sbh-in{position:relative;aspect-ratio:1600/629;overflow:hidden;border-radius:20px;background:#000}
-.sbh-stage{position:relative;width:100%;aspect-ratio:1600/629;container-type:inline-size}
+.sbh-stage{position:relative;width:100%;aspect-ratio:1600/629;container-type:inline-size;transform:scale(var(--z,1.08));transform-origin:58% 40%;transition:transform .2s linear}
 .sbh-in>*{will-change:transform}
-.sbh-bg{position:absolute;inset:0;width:100%;height:100%;transform:scale(var(--z,1.08));transform-origin:58% 40%;transition:transform .2s linear}
-.sbh-layer{position:absolute;inset:0;transform:scale(var(--z,1.08));transform-origin:58% 40%;transition:transform .2s linear}
-.sbh-orb{position:absolute;left:64.906%;top:28.70%;width:13.5%;aspect-ratio:1;border-radius:50%;overflow:hidden;filter:hue-rotate(var(--hr,0deg)) saturate(var(--sat,1));transition:filter .6s ease}
-.sbh-orb img{position:absolute;width:740.74%;max-width:none;left:-480.79%;top:-83.56%}
-.sbh-halo{position:absolute;left:57.8%;top:10.6%;width:27.7%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--gc,#2f6bff) 30%,transparent 68%);mix-blend-mode:color;opacity:var(--ho,0);transition:opacity .6s,background .6s;pointer-events:none}
-.sbh-face{position:absolute;left:67.75%;top:39.27%;width:7.875%;height:11.92%;border-radius:.9cqi;background:#fff}
-.sbh-face i{position:absolute;top:20%;width:12.7%;height:60%;border-radius:1cqi;background:var(--ec,#1b4be0);transition:background .5s,height .3s,top .3s,width .3s,left .3s}
-.sbh-face i:first-child{left:28.6%}.sbh-face i:last-child{left:59.5%}
-.sbh[data-s=error] .sbh-face i:first-child{left:22%;width:56%;top:43%;height:14%}
-.sbh[data-s=error] .sbh-face i:last-child{opacity:0}
-.sbh[data-s=processing] .sbh-face i{animation:sbBlink 1.6s infinite}
-@keyframes sbBlink{0%,82%,100%{transform:scaleY(1)}88%{transform:scaleY(.15)}}
+.sbh-bg{position:absolute;inset:0;width:100%;height:100%}
+.sbh-halo{position:absolute;left:56.5%;top:8%;width:30.4%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--gc,#2f6bff) 32%,transparent 68%);mix-blend-mode:color;opacity:var(--ho,0);transition:opacity .6s,background .6s;pointer-events:none}
+.sbh-orb{position:absolute;left:64.66%;top:28.06%;width:14%;aspect-ratio:1;animation:sbFloat 4.5s ease-in-out infinite}
+.sbh-orb i{position:absolute;inset:0;background:url(img/sola-orbs.webp) 0 0/700% 100% no-repeat;opacity:0;transition:opacity .55s ease}
+.sbh-orb i:nth-child(2){background-position:16.666% 0}.sbh-orb i:nth-child(3){background-position:33.333% 0}.sbh-orb i:nth-child(4){background-position:50% 0}
+.sbh-orb i:nth-child(5){background-position:66.666% 0}.sbh-orb i:nth-child(6){background-position:83.333% 0}.sbh-orb i:nth-child(7){background-position:100% 0}
+.sbh-orb i.on{opacity:1}
+@keyframes sbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2%)}}
 .sbh-msg{position:absolute;left:14.375%;top:52.6%;margin:0;font:500 2.02cqi/1.2 "Pretendard","42dot Sans",sans-serif;letter-spacing:-.01em;color:#fff;white-space:nowrap;transition:opacity .35s,transform .35s}
 .sbh-msg.out{opacity:0;transform:translateY(.4cqi)}
 .sbh-cap{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;font:600 12px/1 "Hanken Grotesk",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--mute)}
@@ -726,7 +722,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .sb .ov dd{margin:0;font-size:14px;color:#ddd}
 @media(max-width:900px){.sb .ov{grid-template-columns:minmax(0,1fr)}.sbh-cap{flex-direction:column;align-items:flex-start}}
 @media(max-width:600px){.sb .pair{grid-template-columns:minmax(0,1fr)}.sbh-in{border-radius:12px;aspect-ratio:16/9}.sbh-stage{width:143%;margin-left:-14.5%}}
-@media(prefers-reduced-motion:reduce){.sbh-bg,.sbh-layer{transition:none}.sbh[data-s=processing] .sbh-face i{animation:none}}
+@media(prefers-reduced-motion:reduce){.sbh-stage{transition:none}.sbh-orb{animation:none}}
 </style>
 </head>
 <body>
@@ -880,8 +876,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
     <div class="sbh-in"><div class="sbh-stage">
       <img class="sbh-bg" src="img/sola-stage.jpg" alt="">
       <div class="sbh-halo" aria-hidden="true"></div>
-      <div class="sbh-orb" aria-hidden="true"><img src="img/sola-stage.jpg" alt=""></div>
-      <div class="sbh-face" aria-hidden="true"><i></i><i></i></div>
+      <div class="sbh-orb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <p class="sbh-msg k" aria-live="polite">지금 무엇을 하는지 쉽게 안내해드릴게요.</p>
     </div></div>
     <figcaption class="sbh-cap">
@@ -929,7 +924,6 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
       <p class="en" lang="en">Every message is two sentences: what’s happening now, and what to do next. Instead of system words like “Loading” or “Error,” it speaks in everyday language.</p>
     </div>
     <figure class="full"><img src="img/sola-writing.jpg" alt="UX 라이팅 규칙과 문구 비교" loading="lazy"></figure>
-    <figure class="full"><img src="img/sola-flow.jpg" alt="정상 완료부터 오류 복구까지 AI 상태 흐름" loading="lazy"></figure>
 
     <div class="st">
       <h3>Try it</h3>
@@ -1319,20 +1313,23 @@ addEventListener('hashchange',route);route();
  /* SOLA 런칭 무대: 상태가 바뀌면 구슬 색, 눈, 문장이 같이 바뀐다 */
  {const hero=document.getElementById('sbHero');if(hero){
   const S=[
-   {k:'neutral',n:'Neutral',m:'지금 무엇을 하는지 쉽게 안내해드릴게요.',h:0,sat:1,e:'#1b4be0',c:'#2f6bff'},
-   {k:'processing',n:'Processing',m:'AI가 조건에 맞게 검색하고 있어요.',h:-18,sat:1.1,e:'#2b58e8',c:'#4aa0ff'},
-   {k:'positive',ho:.5,n:'Positive',m:'검색하신 조건에 대한 결과입니다.',h:32,sat:1,e:'#4a35d4',c:'#6b54e8'},
-   {k:'completed',ho:.6,n:'Completed',m:'수정된 결과가 준비됐어요. 확인해주세요.',h:48,sat:1.05,e:'#5a28c8',c:'#7a45e6'},
-   {k:'warning',ho:.65,n:'Warning',m:'조건에 맞는 문서를 찾지 못했어요.',h:172,sat:1.5,e:'#e07b10',c:'#f59a1e'},
-   {k:'error',ho:.65,n:'Error',m:'수정 내용을 반영하지 못했어요. 다시 시도해주세요.',h:142,sat:1.4,e:'#d23a26',c:'#e0442f'}];
+   {k:'neutral',n:'Neutral',m:'지금 무엇을 하는지 쉽게 안내해드릴게요.',c:'#2f6bff'},
+   {k:'active',n:'Active',m:'무엇이든 물어보세요.',c:'#2a5cf5'},
+   {k:'processing',n:'Processing',m:'AI가 조건에 맞게 검색하고 있어요.',c:'#38b6ff'},
+   {k:'positive',n:'Positive',m:'검색하신 조건에 대한 결과입니다.',c:'#6b54e8',ho:.35},
+   {k:'completed',n:'Completed',m:'수정된 결과가 준비됐어요. 확인해주세요.',c:'#7a45e6',ho:.45},
+   {k:'warning',n:'Warning',m:'조건에 맞는 문서를 찾지 못했어요.',c:'#f59a1e',ho:.6},
+   {k:'error',n:'Error',m:'수정 내용을 반영하지 못했어요. 다시 시도해주세요.',c:'#e0442f',ho:.6}];
   const box=hero.querySelector('.sbh-states'),msg=hero.querySelector('.sbh-msg'),inn=hero.querySelector('.sbh-in');
-  ['.sbh-halo','.sbh-orb','.sbh-face','.sbh-msg'].forEach(q=>{const el=hero.querySelector(q);const w=document.createElement('div');w.className='sbh-layer';el.parentNode.insertBefore(w,el);w.appendChild(el)});
   box.innerHTML=S.map((x,i)=>`<button type="button" style="--c:${x.c}" aria-pressed="${i?'false':'true'}" data-i="${i}">${x.n}</button>`).join('');
   let cur=0,timer=null;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const orbs=hero.querySelectorAll('.sbh-orb i');
   function set(i){cur=i;const x=S[i];hero.dataset.s=x.k;
-   hero.style.setProperty('--hr',x.h+'deg');hero.style.setProperty('--sat',x.sat);hero.style.setProperty('--ec',x.e);hero.style.setProperty('--gc',x.c);hero.style.setProperty('--ho',x.ho||0);
+   orbs.forEach((o,j)=>o.classList.toggle('on',j===i));
+   hero.style.setProperty('--gc',x.c);hero.style.setProperty('--ho',x.ho||0);
    box.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
    msg.classList.add('out');setTimeout(()=>{msg.textContent=x.m;msg.classList.remove('out')},260)}
+  set(0);
   function play(){if(rm)return;clearInterval(timer);timer=setInterval(()=>set((cur+1)%S.length),2800)}
   box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.i);clearInterval(timer);setTimeout(play,8000)});
   hero.addEventListener('pointerenter',()=>clearInterval(timer));hero.addEventListener('pointerleave',play);
