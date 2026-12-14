@@ -2823,16 +2823,21 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .wk:hover .smx .spl u,.smx.play .pl u{opacity:1;transform:none}
 .blk2{margin-top:clamp(10px,1.2vw,18px);padding:clamp(16px,2vw,32px);border-radius:28px;background:#e2e1e6;display:grid;gap:clamp(10px,1.2vw,18px)}
 .blk2 .bv{margin:0}.blk2 .bv img{display:block;width:100%;border-radius:16px}
-.blk2 .bd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.blk2 .bd img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 100%;border-radius:12px}
+.blk2 .bdx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.blk2 .bdx img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 100%;border-radius:12px}
 .bsg>*{grid-column:auto!important;grid-row:auto!important;margin-top:0!important}.bsg .note{order:-1;align-self:end}
 .bsg{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr)!important;align-items:end}
 .bsg figure img{aspect-ratio:auto!important;height:auto;border-radius:20px;background:#ebe6e5}
+.bsg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);margin-top:clamp(10px,1.2vw,18px)}
+.bsg2 figure{position:relative;margin:0;border-radius:20px;overflow:hidden;background:#e6e7ec}
+.bsg2 img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.bsg2 figcaption{position:absolute;left:18px;bottom:16px;font:700 12px/1 "Hanken Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b6e78}
+.bsg-n{max-width:720px;margin:clamp(16px,2vw,24px) 0 clamp(40px,5vw,72px);font-size:14px;line-height:1.75;color:#9a9a9a}.bsg-n b{color:#fff;font-weight:700;margin-right:6px}
 .bfilm{margin:clamp(28px,3vw,44px) 0 0}
 .bfilm video{display:block;width:100%;aspect-ratio:16/9;border-radius:20px;background:#000}
 .bfilm figcaption{display:flex;gap:12px;align-items:baseline;margin-top:12px;font-size:13px;color:#999}
 .bfilm figcaption b{font:700 12px/1 "Hanken Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ff6a1a}
-@media(max-width:700px){.blk2 .bd{grid-template-columns:repeat(3,minmax(0,1fr))}.bsg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.bsg .note{grid-column:1/-1}}
+@media(max-width:700px){.blk2 .bdx{grid-template-columns:repeat(3,minmax(0,1fr))}.bsg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.bsg .note{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -3627,14 +3632,6 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!w.classList.co
     </div>
     <div class="blk2">
       <figure class="bv"><img src="img/bil-vest2.jpg" alt="운영진이 둥글게 당구장 블루 조끼를 입은 앞모습과 뒷모습. 가슴 포켓과 등판 메시 위에 로고" loading="lazy"></figure>
-      <div class="bd">
-        <img src="img/bil-u-caps.jpg" alt="모자 디자인" loading="lazy">
-        <img src="img/bil-u-chest.jpg" alt="가슴 로고" loading="lazy">
-        <img src="img/bil-u-back.jpg" alt="후면 로고" loading="lazy">
-        <img src="img/bil-u-pocket.jpg" alt="포켓 디테일" loading="lazy">
-        <img src="img/bil-u-reflect.jpg" alt="리플렉터" loading="lazy">
-        <img src="img/bil-u-mesh.jpg" alt="메시 원단" loading="lazy">
-      </div>
     </div>
 
     <div class="st">
@@ -3654,10 +3651,11 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!w.classList.co
       <p class="en" lang="en">Door signs, A-frame boards and banners help first-time residents walk right in.</p>
     </div>
     <figure class="bleed"><img src="img/bil-door2.jpg" alt="출입문 사인" loading="lazy"><figcaption>Entrance</figcaption></figure>
-    <div class="asym rev bsg">
-      <figure class="a1"><img src="img/bil-aframe.jpg" alt="둥글게 당구장 입간판. 참여 대상, 프로그램, 운영 일정 안내" loading="lazy"><figcaption>A-frame board</figcaption></figure>
-      <figure class="a1 bx2"><img src="img/bil-xban.jpg" alt="윗마을협의회 × 둥글게 당구장 X배너. 모집 대상, 프로그램, 오시는 길 안내" loading="lazy"><figcaption>X-banner</figcaption></figure>
-      <div class="a2 note k"><b>윗마을협의회 × 둥글게 당구장</b>지역 주민이 함께하는 당구 커뮤니티 프로그램. 5천원의 행복 패스, 멘토-멘티 당구 메이트, 당구 컨테스트까지 현장 안내물을 한 시스템으로 만들었습니다.</div>
+    <div class="bsg2">
+      <figure><img src="img/bil-aframe2.jpg" alt="둥글게 당구장 입간판. 참여 대상, 프로그램, 운영 일정 안내" loading="lazy"><figcaption>A-frame board</figcaption></figure>
+      <figure><img src="img/bil-xban2.jpg" alt="윗마을협의회 × 둥글게 당구장 X배너. 모집 대상, 프로그램, 오시는 길 안내" loading="lazy"><figcaption>X-banner</figcaption></figure>
+    </div>
+    <p class="bsg-n k"><b>윗마을협의회 × 둥글게 당구장</b> 5천원의 행복 패스, 멘토-멘티 당구 메이트, 당구 컨테스트까지 현장 안내물을 한 시스템으로 만들었습니다.</p>
     </div>
 
     <div class="st">
