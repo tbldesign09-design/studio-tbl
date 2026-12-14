@@ -1301,7 +1301,30 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .bub b{display:block;margin:6px 0!important;padding:0!important;font-size:15px;line-height:1.45;font-weight:700}
 .bub span{display:block;font-size:12px;color:#aaa;line-height:1.5}
 .hx-k4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-.hx-views{margin:0 0 clamp(28px,3vw,40px)}.hx-views img{display:block;width:100%;border-radius:20px;background:#fff}
+.hx-orb{position:relative;margin:0 0 clamp(28px,3vw,40px);aspect-ratio:16/8.4;border-radius:20px;background:#fcfcfe;overflow:hidden;cursor:grab;user-select:none;touch-action:pan-y}
+.hx-orb.drag{cursor:grabbing}
+.hx-orb .ost{position:absolute;inset:6% 0 13%;perspective:1400px}
+.hx-orb .ost img{position:absolute;left:50%;top:0;height:100%!important;width:auto!important;max-width:none!important;transform:translateX(-50%);opacity:0;will-change:transform,opacity;pointer-events:none}
+.hx-orb .ohd{position:absolute;left:clamp(18px,2.4vw,34px);top:clamp(16px,2.2vw,30px);display:grid;gap:6px}
+.hx-orb .olb{font:700 12px/1 "Hanken Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cf2c7c}
+.hx-orb .odeg{font:800 clamp(28px,3.4vw,52px)/1 "Hanken Grotesk",sans-serif;letter-spacing:-.04em;color:#16171b;font-variant-numeric:tabular-nums}
+.hx-orb .oring{position:absolute;left:50%;bottom:11%;width:min(46%,520px);height:clamp(26px,3vw,44px);transform:translateX(-50%);border:1.5px dashed #c9ccd6;border-radius:50%}
+.hx-orb .oring i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#cf2c7c;box-shadow:0 0 0 5px rgba(207,44,124,.18)}
+.hx-orb .obt{position:absolute;right:clamp(16px,2vw,28px);top:clamp(16px,2vw,28px);display:flex;gap:4px;padding:4px;border-radius:999px;background:#eceef3}
+.hx-orb .obt button{padding:8px 16px;border:0;border-radius:999px;background:none;font:700 13px/1 "Hanken Grotesk",sans-serif;color:#666;cursor:pointer;transition:.25s}
+.hx-orb .obt button[aria-pressed=true]{background:#16171b;color:#fff}
+.hx-orb .ohint{position:absolute;left:0;right:0;bottom:clamp(10px,1.6vw,22px);margin:0;text-align:center;font-size:12px;letter-spacing:.02em;color:#9a9da6;transition:opacity .4s}
+.hx-orb.used .ohint{opacity:0}
+@media(max-width:700px){.hx-orb{aspect-ratio:4/4.6}.hx-orb .ost{inset:18% 0 18%}.hx-orb .obt{top:auto;bottom:12px;right:50%;transform:translateX(50%)}.hx-orb .ohint{display:none}.hx-orb .oring{bottom:17%}.hx-pd .asl{padding:8px 12px;gap:8px}.hx-pd .asl span{display:none}}
+.hx-pd .atw{position:absolute;left:50.14%;right:0;top:25%;height:21.875%;overflow:hidden}
+.hx-pd .atw img{display:block;width:100%;height:100%;transform:translateX(calc((1 - var(--e)) * -53.7%))}
+.hx-pd .hd1{right:calc(1% + (1 - var(--e)) * 26.8%)!important}
+.hx-pd .hd2{left:72.2%!important;right:calc(1% + (1 - var(--e)) * 26.8%)!important;opacity:calc((var(--e) - .3) * 4)}
+.hx-pd .asl{position:absolute;left:clamp(14px,2vw,26px);bottom:clamp(14px,2vw,26px);display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:999px;background:#fff;box-shadow:0 6px 20px rgba(20,30,60,.12);font:700 12px/1 "Hanken Grotesk",sans-serif;color:#16171b}
+.hx-pd .asl span{letter-spacing:.06em;text-transform:uppercase;color:#1f6bff}
+.hx-pd .asl input{width:clamp(90px,11vw,160px);accent-color:#1f6bff}
+.hx-pd .asl b{min-width:5.2em;font-variant-numeric:tabular-nums}
+
 .hx-ba{margin-bottom:clamp(28px,3vw,40px)}
 .seg2{display:inline-flex;gap:4px;margin-bottom:12px;padding:5px;border-radius:999px;background:#151515}
 .seg2 button{padding:10px 18px;border:0;border-radius:999px;background:none;color:#888;font:700 13px/1 Pretendard,"42dot Sans",sans-serif;cursor:pointer;transition:.25s}
@@ -3367,24 +3390,30 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
       <p class="en" lang="en">H Machines’ single-line scanning, reshaped into a facial device small enough for a consultation room wall.</p>
     </div>
     <div class="kpi hx-k4"><article><span>Space</span><b>30cm</b><p class="k">최소 설치 공간</p></article><article><span>Speed</span><b class="k">수십 초</b><p class="k">고속 측정, AI 서버 분석</p></article><article><span>Safety</span><b class="k">비접촉</b><p class="k">백색광·적외선, X-ray 없음</p></article><article><span>Cost</span><b class="k">저비용</b><p class="k">공간에 맞게 디자인 변경</p></article></div>
-    <figure class="full hx-views"><img src="img/hx-views.jpg" alt="얼굴 3D 스캐너 측면도, 정면도, 상면도" loading="lazy"></figure>
+    <div class="full hx-orb k" id="hxOrb" role="group" aria-label="얼굴 3D 스캐너 360도 뷰. 드래그하거나 버튼으로 정면, 측면, 상면을 볼 수 있음">
+      <div class="ost"><img class="o-f" src="img/hx-o-front.jpg" alt="" draggable="false"><img class="o-s" src="img/hx-o-side.jpg" alt="" draggable="false"><img class="o-t" src="img/hx-o-top.jpg" alt="" draggable="false"></div>
+      <div class="ohd"><span class="olb">Product · 360° view</span><b class="odeg">0°</b></div>
+      <div class="oring" aria-hidden="true"><i></i></div>
+      <div class="obt"><button type="button" data-v="f" aria-pressed="true">Front</button><button type="button" data-v="s">Side</button><button type="button" data-v="t">Top</button></div>
+      <p class="ohint">← 드래그해서 돌려보기 →</p>
+    </div>
 
     <div class="st">
       <h3>From the scanner, to your phone</h3>
-      <p class="k">측면 스캔, 정면 스캔과 AI 분석, 개인 리포트. 상담실의 장비에서 재고 분석한 결과가 그대로 환자의 휴대폰으로 넘어갑니다. 단계를 눌러 보세요.</p>
-      <p class="en" lang="en">Side scan, front scan with AI analysis, then a personal report. What the clinic device measures goes straight to the patient’s phone.</p>
+      <p class="k">얼굴에 맞춘 장비 조절, 정면 3D 스캔과 AI 분석, 개인 리포트. 상담실의 장비에서 재고 분석한 결과가 그대로 환자의 휴대폰으로 넘어갑니다. 단계를 눌러 보세요.</p>
+      <p class="en" lang="en">Fit the device, scan once from the front into 3D, then a personal report. What the clinic device measures goes straight to the patient’s phone.</p>
     </div>
     <div class="hx-pd k" id="hxPd" data-s="0">
       <ol class="st3" role="tablist" aria-label="장비 단계">
-        <li><button role="tab" aria-selected="true" data-s="0"><span>01 · Device</span><b>측면 3D 스캔</b><p>얼굴 길이에 맞춰 암이 100mm까지 늘어나고, 고정 나사로 얼굴을 흔들림 없이 잡습니다.</p></button></li>
-        <li><button role="tab" aria-selected="false" data-s="1"><span>02 · Analysis</span><b>정면 스캔 · AI 분석</b><p>정면을 스캔하면 AI 알고리즘이 코와 귀의 치수와 각도를 바로 계산합니다.</p></button></li>
+        <li><button role="tab" aria-selected="true" data-s="0"><span>01 · Device</span><b>얼굴에 맞춰 조절</b><p>얼굴 길이에 맞춰 암이 최대 100mm 늘어나고, 고정 나사로 얼굴을 흔들림 없이 잡습니다.</p></button></li>
+        <li><button role="tab" aria-selected="false" data-s="1"><span>02 · Scan</span><b>정면 스캔 → 3D 측면</b><p>정면에서 한 번 스캔하면 측면까지 3D로 복원되고, AI가 코와 귀의 치수와 각도를 계산합니다.</p></button></li>
         <li><button role="tab" aria-selected="false" data-s="2"><span>03 · Report</span><b>개인 리포트</b><p>현재 라인과 수술 예측 라인을 겹쳐, 의사와 같은 그림을 보며 상담합니다.</p></button></li>
       </ol>
       <div class="stg2">
-        <figure class="v0"><div class="bx"><img src="img/hx-dev3.jpg" alt="얼굴 3D 스캐너 장비 측면도. 325mm 암이 100mm까지 늘어나고, 고정 나사로 얼굴을 고정" loading="lazy">
-          <span class="hdm hd1" aria-hidden="true"><b>325 mm</b></span><span class="hdm hd2" aria-hidden="true"><b>+100 mm</b></span>
+        <figure class="v0"><div class="bx" id="hxArm" style="--e:1"><img src="img/hx-arm-base.jpg" alt="얼굴 3D 스캐너 장비 측면도. 암 길이를 225mm에서 325mm까지 조절하고, 고정 나사로 얼굴을 고정" loading="lazy"><div class="atw" aria-hidden="true"><img src="img/hx-arm-tip.png" alt="" loading="lazy"></div>
+          <span class="hdm hd1" aria-hidden="true"><b class="al">325 mm</b></span><span class="hdm hd2" aria-hidden="true"><b class="ax">+100 mm</b></span>
           <span class="hpt hp1" aria-hidden="true"></span><p class="hco hc1"><b>Arm</b><span>얼굴 길이에 맞춰 최대 100mm 늘어나요</span></p>
-          <span class="hpt hp2" aria-hidden="true"></span><p class="hco hc2"><b>Fixing screw</b><span>정확한 측정을 위해 얼굴을 고정해요</span></p></div></figure>
+          <span class="hpt hp2" aria-hidden="true"></span><p class="hco hc2"><b>Fixing screw</b><span>정확한 측정을 위해 얼굴을 고정해요</span></p></div><label class="asl"><span>Arm length</span><input type="range" min="0" max="100" value="100" aria-label="암 길이 조절, 225에서 325mm"><b class="av">325 mm</b></label></figure>
         <figure class="v1"><img src="img/hx-front2.jpg" alt="정면 3D 스캔 헤드셋을 쓴 얼굴에 메시가 겹쳐진 모습" loading="lazy">
           <div class="an"><h6>Nose Analysis</h6><div><span>코 기둥 너비</span><em>21.82mm</em><i style="--w:30.4%"></i><b>30.4%</b></div><div><span>코 각도</span><em>20.36°</em><i style="--w:36.48%"></i><b>36.48%</b></div><h6>Ear Analysis</h6><div class="lr"><span>귀 깊이</span><em>L 70.08 · R 68.08mm</em></div><div class="lr"><span>귀 각도</span><em>L 24.36° · R 24.44°</em></div></div></figure>
         <figure class="v2"><img src="img/hx-pro2.jpg" alt="측면 얼굴에 현재 라인과 수술 예측 라인, 120도·110도 각도가 표시된 개인 리포트" loading="lazy"><p class="lg"><span><i></i>현재 라인</span><span><i class="m"></i>수술 예측 라인</span></p></figure>
@@ -4296,5 +4325,35 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 }
 </script>
 <script>(()=>{const g=document.querySelector('.hx-dg'),L=document.querySelectorAll('.hx-dd li');if(!g)return;const Q=g.querySelectorAll('.q');const set=i=>{g.classList.toggle('on',i>-1);Q.forEach((q,j)=>q.classList.toggle('hot',j===i));L.forEach((l,j)=>l.classList.toggle('hot',j===i))};L.forEach((l,i)=>{l.addEventListener('mouseenter',()=>set(i));l.addEventListener('mouseleave',()=>set(-1))})})()</script>
+<script>(()=>{const o=document.getElementById('hxOrb');if(!o)return;const F=o.querySelector('.o-f'),S=o.querySelector('.o-s'),T=o.querySelector('.o-t'),D=o.querySelector('.odeg'),Dot=o.querySelector('.oring i'),B=[...o.querySelectorAll('.obt button')];
+let ang=20,tilt=0,ta=null,tt=0,auto=true,raf,last=performance.now();
+const m=(a)=>((a%360)+360)%360;
+const draw=()=>{const a=m(ang),r=a*Math.PI/180,c=Math.cos(r),sn=Math.sin(r);
+ const wf=Math.max(0,Math.abs(c))**2.2,ws=Math.max(0,Math.abs(sn))**2.2,sum=wf+ws||1;let of=wf/sum,os=ws/sum;
+ of*=1-tilt;os*=1-tilt;
+ const ry=(sn*(c>0?1:-1))*28;
+ F.style.opacity=of;F.style.transform=`translateX(-50%) ${c<0?'scaleX(-1)':''} rotateY(${-ry*(1-of)}deg) rotateX(${tilt*50}deg)`;
+ S.style.opacity=os;S.style.transform=`translateX(-50%) ${sn<0?'scaleX(-1)':''} rotateY(${(c>0?1:-1)*(1-os)*30}deg) rotateX(${tilt*50}deg)`;
+ T.style.opacity=tilt;T.style.transform=`translateX(-50%) rotateX(${(1-tilt)*-50}deg) rotate(${tilt<1?0:0}deg)`;
+ D.textContent=(tilt>.5?'Top':Math.round(a)+'°');
+ Dot.style.transform=`translate(${Math.sin(r)*Dot.parentNode.offsetWidth/2}px,${Math.cos(r)*Dot.parentNode.offsetHeight/2}px)`;
+ const v=tilt>.5?'t':(of>=os?'f':'s');B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));};
+const tick=t=>{const dt=Math.min(50,t-last);last=t;
+ if(ta!==null){const d=((ta-ang+540)%360)-180;ang+=d*.12;if(Math.abs(d)<.3){ang=ta;ta=null}}
+ else if(auto&&tilt<.01)ang+=dt*.018;
+ tilt+=(tt-tilt)*.12;draw();raf=requestAnimationFrame(tick)};
+new IntersectionObserver(es=>es.forEach(e=>{cancelAnimationFrame(raf);if(e.isIntersecting){last=performance.now();raf=requestAnimationFrame(tick)}})).observe(o);
+let sx=null,sy=0,sa=0;
+o.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;sx=e.clientX;sy=e.clientY;sa=ang;auto=false;ta=null;o.classList.add('drag','used');o.setPointerCapture(e.pointerId)});
+o.addEventListener('pointermove',e=>{if(sx===null)return;ang=sa-(e.clientX-sx)*.5;const dy=sy-e.clientY;if(dy>60)tt=1;else if(dy<-20)tt=0;if(Math.abs(e.clientX-sx)>40)tt=0});
+const up=()=>{sx=null;o.classList.remove('drag')};o.addEventListener('pointerup',up);o.addEventListener('pointercancel',up);
+B.forEach(b=>b.onclick=()=>{auto=false;o.classList.add('used');const v=b.dataset.v;if(v==='t'){tt=1}else{tt=0;ta=v==='f'?0:90}});
+draw();})();
+(()=>{const bx=document.getElementById('hxArm');if(!bx)return;const r=bx.closest('figure').querySelector('.asl input'),av=bx.closest('figure').querySelector('.av'),al=bx.querySelector('.al'),ax=bx.querySelector('.ax'),pd=document.getElementById('hxPd');let user=false,an;
+const set=e=>{bx.style.setProperty('--e',e);const mm=Math.round(225+100*e);av.textContent=al.textContent=mm+' mm';ax.textContent='+'+Math.round(100*e)+' mm';r.value=Math.round(e*100)};
+r.addEventListener('input',()=>{user=true;cancelAnimationFrame(an);pd.classList.add('hold');set(r.value/100)});
+const play=()=>{if(user)return;cancelAnimationFrame(an);const t0=performance.now();const f=t=>{let k=Math.min(1,(t-t0-300)/1600);k=k<0?0:k;const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;set(e);if(k<1)an=requestAnimationFrame(f)};set(0);an=requestAnimationFrame(f)};
+new MutationObserver(()=>{if(pd.dataset.s==='0')play()}).observe(pd,{attributes:true,attributeFilter:['data-s']});
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&pd.dataset.s==='0')play()}),{threshold:.4}).observe(bx);})();</script>
 </body>
 </html>
