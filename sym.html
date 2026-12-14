@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYMPHONY 사내 시스템 프로토타입</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* SYMPHONY 사내 업무 시스템 화면을 코드로 다시 만든 프로토타입. 1280×800 캔버스. */
+:root{--p:#0067FF;--side:#2a6af2;--ink:#1d2230;--line:#e3e6ed;--bg:#f5f7fb;--mute:#8a909c;--g:#0e8a7a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;overflow:hidden;background:#fff}
+body{font:12px/1.4 "Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
+.stage{position:relative;width:1280px;height:800px;transform-origin:0 0;overflow:hidden;background:#fff;display:grid;grid-template-columns:200px 1fr}
+.sd{position:relative;background:var(--side);color:#fff;padding:30px 20px}
+.sd svg{width:40px;height:40px;display:block;margin-bottom:22px}
+.sd p{margin:0;font-size:13px;line-height:1.45}.sd p b{display:block;font-weight:700}
+.sd ul{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:4px;font-size:12px}
+.sd li{padding:9px 10px;border-radius:6px;opacity:.75}.sd li.on{background:rgba(255,255,255,.16);opacity:1;font-weight:700}
+.mn{display:grid;grid-template-rows:62px 44px 1fr;background:var(--bg);min-height:0}
+.t1{display:flex;align-items:flex-end;gap:6px;padding:0 22px;background:#fff;border-bottom:1px solid var(--line)}
+.t1 button{display:flex;align-items:center;gap:7px;padding:0 14px 13px;border-bottom:3px solid transparent;color:#666;font-size:15px;font-weight:700}
+.t1 button.on{color:var(--p);border-color:var(--p)}
+.t1 svg{width:17px;height:17px}
+.t1 .bc{margin-left:auto;padding-bottom:16px;font-size:11px;color:#888}.t1 .bc b{color:#333}
+.t2{display:flex;align-items:flex-end;gap:2px;padding:0 22px;background:#fff;border-bottom:1px solid var(--line)}
+.t2 button{padding:10px 32px;border:1px solid transparent;border-bottom:0;border-radius:7px 7px 0 0;color:#777;font-size:12px;font-weight:700;letter-spacing:.02em}
+.t2 button.on{background:var(--bg);border-color:var(--line);color:var(--p);margin-bottom:-1px}
+.vw{display:none;padding:16px 22px;min-height:0;overflow:hidden}.vw.on{display:block}
+/* list view */
+.sl{display:flex;align-items:center;gap:16px;margin-bottom:10px;font-size:11px;color:#555}
+.sl .stp{display:flex;align-items:center;gap:3px}.sl .stp b{padding:2px 6px;border-radius:3px;background:var(--p);color:#fff;font-size:10px}.sl .stp i{width:7px;height:7px;border-radius:50%;background:#cfd4de}
+.sl em{font-style:normal;color:var(--p);font-weight:700}
+.sl .sr{margin-left:auto;display:flex;align-items:center;gap:8px;width:220px;padding:7px 10px;border:1px solid #cfd4de;border-radius:6px;background:#fff;color:#aaa}
+.sl .sr::before{content:"";width:9px;height:9px;border:2px solid #333;border-radius:50%}
+.bb{display:flex;gap:4px}.bb button{padding:7px 12px;border-radius:5px;background:var(--p);color:#fff;font-weight:700}.bb button.gr{background:#8a8f98}.dirty .bb button.gr{background:var(--p)}
+.fl{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.fl>span{font-size:11px;font-weight:700;color:#555}
+.ck{display:flex;align-items:center;gap:6px;font-size:11px;color:#444;cursor:pointer}
+.ck i{width:13px;height:13px;border:1.5px solid #b5bac5;border-radius:3px;display:grid;place-items:center;transition:.15s}
+.ck.on i{background:var(--p);border-color:var(--p)}.ck.on i::after{content:"";width:6px;height:3px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.in{display:flex;align-items:center;gap:6px;width:110px;padding:6px 8px;border:1px solid #d3d7e0;border-radius:5px;background:#fff;transition:.2s}
+.in::before{content:"";flex:none;width:8px;height:8px;border:1.6px solid #444;border-radius:50%}
+.in input{flex:1;border:0;outline:0;background:none;font-size:11px;font-weight:700;width:100%}
+.ck:not(.on)+.in{opacity:.45;pointer-events:none}
+.ck.on+.in{border-color:var(--p)}
+.dd{width:100px;padding:6px 8px;border:1px solid #d3d7e0;border-radius:5px;background:#fff;color:#aaa;font-size:11px;position:relative}.dd::after{content:"";position:absolute;right:8px;top:11px;border:4px solid transparent;border-top:5px solid #333}
+.ob{margin-left:auto;padding:6px 14px;border:1.5px solid var(--p);border-radius:6px;color:var(--p);font-weight:700}
+.tbl{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.tbl table{width:100%;border-collapse:collapse;font-size:11px;text-align:center}
+.tbl th{padding:10px 4px;background:#eef0f4;font-weight:700;color:#333;border-right:1px solid #fff}
+.tbl td{padding:9px 4px;border-top:1px solid #eef0f4;color:#444;white-space:nowrap}
+.tbl tbody tr{cursor:pointer;transition:background .15s}
+.tbl tbody tr:hover{background:#f3f7ff}
+.tbl tbody tr.sel{background:#dce8ff}
+.tbl tbody tr.hit td:nth-child(3){color:var(--p);font-weight:700}
+.tbl tbody tr.dim{opacity:.25}
+.tbl td.ed{padding:4px}.tbl td.ed input{width:70px;padding:4px 6px;border:1.5px solid var(--p);border-radius:4px;font-weight:700;text-align:center;outline:0}
+.cnt{position:absolute;right:30px;bottom:18px;padding:6px 12px;border-radius:99px;background:#1d2230;color:#fff;font-size:11px;font-weight:700;opacity:0;transform:translateY(6px);transition:.3s}.cnt.on{opacity:1;transform:none}
+/* register view */
+.chips{display:flex;gap:6px;margin-bottom:12px;flex-wrap:nowrap;overflow:hidden}
+.chips button{flex:none;padding:6px 12px;border:1.5px solid var(--p);border-radius:99px;background:#fff;color:var(--p);font-size:11px;font-weight:700;transition:.2s}
+.chips button.on{background:var(--p);color:#fff}
+.tbl.rg td:nth-child(2){text-align:left;color:#666}
+/* dash view */
+.dg{display:grid;grid-template-columns:270px 1fr;gap:12px;height:100%}
+.pnl{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.pnl h4{display:flex;align-items:center;gap:6px;margin:0 0 10px;font-size:13px}
+.gau{position:relative;height:150px}
+.gau svg{width:100%;height:150px}
+.gau .arc{stroke:var(--p);stroke-dasharray:0 200;transition:stroke-dasharray 1.4s cubic-bezier(.3,1,.4,1)}
+.on .gau .arc,.gau.go .arc{stroke-dasharray:var(--v) 200}
+.gau b{position:absolute;left:0;right:0;top:78px;text-align:center;font:900 46px/1 "Noto Sans KR",sans-serif}.gau b small{font-size:18px}
+.gbar{display:flex;height:16px;border-radius:3px;overflow:hidden;margin-top:6px;font-size:8px;color:#fff;font-weight:700}
+.gbar i{display:grid;place-items:center;font-style:normal}
+.lgd{display:flex;gap:8px;margin-top:6px;font-size:9px;color:#777}.lgd span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--c);margin-right:3px}
+.ch{position:relative;display:flex;align-items:flex-end;gap:26px;height:190px;padding:10px 10px 22px 44px;background:repeating-linear-gradient(0deg,transparent 0 59px,#e6e8ee 59px 60px)}
+.ch .ax{position:absolute;left:0;font-size:9px;font-weight:700}
+.grp{position:relative;flex:1;display:flex;align-items:flex-end;gap:6px;height:100%}
+.grp i{position:relative;flex:1;height:var(--h);border-radius:3px 3px 0 0;background:var(--c);transition:height .9s cubic-bezier(.3,1.2,.5,1);font-style:normal;color:#fff;font-size:8px;font-weight:700;text-align:center;padding-top:4px}
+.grp i.l{background:#c9e2df;color:var(--g)}
+.grp span{position:absolute;left:0;right:0;bottom:-18px;text-align:center;font-size:10px;font-weight:700}
+.grp:hover i{filter:brightness(1.08)}
+.seg{display:inline-flex;border:1px solid #d3d7e0;border-radius:5px;overflow:hidden;font-size:9.5px}.seg button{padding:4px 8px;color:#888}.seg button.on{background:#e8f0ff;color:var(--p);font-weight:700}
+.bt{display:grid;grid-template-columns:1fr 210px;gap:10px;margin-top:12px}
+.dl{position:relative;display:flex;align-items:flex-end;gap:14px;height:220px;padding:10px 14px 22px 24px;border-radius:8px;background:#f4f5f8}
+.dl i{position:relative;flex:1;height:var(--h);background:#d6d8de;transition:height .8s cubic-bezier(.3,1.2,.5,1),background .2s}
+.dl i:hover{background:#b8bcc6}
+.dl i span{position:absolute;left:-4px;right:-4px;bottom:-17px;text-align:center;font-size:9.5px;font-style:normal;font-weight:700;color:#555}
+.dl .avg{position:absolute;left:24px;right:14px;bottom:calc(22px + 52%);height:1px;background:#e04a55}.dl .avg::after{content:"평균 지연일수";position:absolute;right:0;top:-13px;font-size:9px;font-weight:700;color:#e04a55}
+.iss{display:flex;flex-direction:column;gap:6px;height:220px}
+.iss h5{margin:0;font-size:11px}
+.iss .lst{flex:1;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.iss article{padding:7px 9px;border-radius:7px;background:#fff;box-shadow:0 1px 4px rgba(20,30,60,.12);font-size:9.5px;animation:pop .4s cubic-bezier(.3,1.4,.4,1)}
+.iss article b{display:block;font-size:10.5px;margin-bottom:2px}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}}
+.iss .ip{display:flex;gap:6px;padding:6px 8px;border:1px solid #d3d7e0;border-radius:6px;background:#fff}
+.iss .ip input{flex:1;border:0;outline:0;font-size:10px}
+.iss .ip button{color:var(--p);font-size:16px;line-height:1;font-weight:700}
+.tip{position:absolute;z-index:9;padding:7px 9px;border-radius:6px;background:#1d2230;color:#fff;font-size:10.5px;pointer-events:none;opacity:0;transform:translate(-50%,calc(-100% - 8px));transition:opacity .15s;white-space:nowrap}.tip.on{opacity:1}
+/* cursor */
+.cur{position:absolute;z-index:20;left:0;top:0;width:22px;height:22px;pointer-events:none;transition:transform .9s cubic-bezier(.45,0,.2,1),opacity .3s;opacity:0}
+.cur svg{width:22px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}.cur.on{opacity:1}
+.cur::after{content:"";position:absolute;left:-10px;top:-10px;width:22px;height:22px;border-radius:50%;background:rgba(0,103,255,.35);transform:scale(0);opacity:0}
+.cur.clk::after{animation:clk .5s ease-out}@keyframes clk{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.8);opacity:0}}
+</style>
+</head>
+<body>
+<div class="stage" id="st">
+  <aside class="sd"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.4"><path d="M20 6 9 16l5 15 12 2 6-14z"/><path d="M20 6v14l12-1M20 20l-11-4M20 20l-6 11M20 20l6 13"/></g><g fill="#fff"><circle cx="20" cy="6" r="3.4"/><circle cx="9" cy="16" r="3.4"/><circle cx="32" cy="19" r="3.4"/><circle cx="14" cy="31" r="3.4"/><circle cx="26" cy="33" r="3.4"/><circle cx="20" cy="20" r="3.8"/></g></svg>
+    <p>Samsung Heavy Industries<b>Integrated Monitoring System</b></p>
+    <ul><li>공정</li><li class="on">사외의장</li><li>공정별</li><li>의장품물량배정</li></ul></aside>
+  <main class="mn">
+    <div class="t1"><button data-v="reg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6"/></svg>관리 대상 등록</button><button data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>물량 배정 목록</button><button data-v="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>협력사별 공정 현황</button><span class="bc">공정 › 사외의장 › 공정별 › <b>의장품물량배정</b></span></div>
+    <div class="t2" id="t2"><button class="on">SPOOL</button><button>SUPPORT</button><button>OUTFITTING</button></div>
+    <section class="vw" id="v-list">
+      <div class="sl"><span>물량 배정 현황</span><span class="stp"><b>1단계</b><i></i><i></i><i></i><i></i></span><span>W/O 물량 리스트 산출 | <em>05/10 오전 07:56</em></span><span>화면상태 | <em>SRML0026</em></span><span>Last I/F | <em>05/10 07:56</em></span><span class="sr">데이터를 검색해보세요.</span><span class="bb"><button id="qry">조회</button><button>입력</button><button class="gr">저장</button></span></div>
+      <div class="fl"><span>입력항목</span><label class="ck on" data-k="lot"><i></i>LOT NO</label><span class="in"><input id="lot" aria-label="LOT NO"></span><label class="ck"><i></i>장치장</label><span class="in"><input aria-label="장치장"></span><label class="ck"><i></i>제작협력사</label><span class="dd">선택</span><label class="ck"><i></i>후1 협력사</label><span class="dd">선택</span><button class="ob">일괄입력</button></div>
+      <div class="tbl"><table><thead><tr><th>순번</th><th>W/O일</th><th>LOT no.</th><th>장치장</th><th>제작협력사</th><th>후1 협력사</th><th>후2 협력사</th><th>TAG no.</th><th>DIA</th><th>SCRAP</th><th>후처리 사인</th><th>프로젝트</th><th>ACTIVITY</th><th>설치 PLT NO</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <span class="cnt" id="cnt"></span>
+    </section>
+    <section class="vw" id="v-reg">
+      <div class="chips" id="chips"><button class="on">학습데이터</button><button>긴급/준긴급/정상</button><button>표준 LEAD TIME</button><button>재질/물성-제작사</button><button>카본 3급관 무검사-제작사</button><button>재질-후처리사</button><button>권역-후처리사</button><button>후처리 종류별</button></div>
+      <div class="tbl rg"><table><thead><tr><th style="width:140px">학습</th><th>학습인자</th><th style="width:150px">가중치</th></tr></thead><tbody id="rrows"></tbody></table></div>
+    </section>
+    <section class="vw" id="v-dash">
+      <div class="dg">
+        <div class="pnl"><h4>전체 공정현황</h4><div class="gau" id="gau" style="--v:0"><svg viewBox="0 0 200 120"><path d="M20 110a80 80 0 0 1 160 0" fill="none" stroke="#e3e6ed" stroke-width="16" stroke-linecap="round"/><path class="arc" d="M20 110a80 80 0 0 1 160 0" fill="none" stroke-width="16" stroke-linecap="round" pathLength="100"/></svg><b><span id="gv">0</span><small>%</small></b></div>
+          <div class="gbar"><i style="flex:13634;background:var(--p)">13,634</i><i style="flex:3000;background:var(--g)">1,000</i><i style="flex:1400;background:#e04a55">700</i><i style="flex:1300;background:#c6cad2;color:#555">800</i></div>
+          <div class="lgd"><span style="--c:var(--p)">완료</span><span style="--c:var(--g)">진행중</span><span style="--c:#e04a55">대기</span><span style="--c:#c6cad2">미진행</span></div>
+          <h4 style="margin-top:22px">제작 / 후처리 지연</h4>
+          <div class="tbl"><table><thead><tr><th>구분</th><th>제작</th><th>후1</th><th>후2</th><th>합계</th></tr></thead><tbody><tr><td>A</td><td>5</td><td>5</td><td>6</td><td>16</td></tr><tr><td>B</td><td>3</td><td>4</td><td>2</td><td>9</td></tr><tr><td>C</td><td>6</td><td>8</td><td>3</td><td>17</td></tr><tr><td>D</td><td>2</td><td>1</td><td>4</td><td>7</td></tr></tbody></table></div>
+        </div>
+        <div>
+          <div class="pnl"><h4>협력업체별 공정현황 <span style="margin-left:auto;font-weight:500;font-size:10px;color:#777">보기항목</span><span class="seg" id="vseg"><button class="on">배재율&amp;수량</button><button>배재율&amp;중량</button></span></h4>
+            <div class="ch" id="ch"><span class="ax" style="top:8px;color:var(--p)">완료</span><span class="ax" style="top:68px;color:var(--g)">진행중</span><span class="ax" style="top:128px;color:#e04a55">대기</span></div></div>
+          <div class="bt"><div class="dl" id="dl"><i style="--h:22%"><span>제작</span></i><i style="--h:34%"><span>후1</span></i><i style="--h:88%"><span>후2</span></i><i style="--h:62%"><span>물류</span></i><i style="--h:34%"><span>합계</span></i><i style="--h:20%"><span>현황</span></i><b class="avg"></b></div>
+            <div class="pnl iss"><h5>이슈 게시판</h5><div class="lst" id="lst"><article><b>제작</b>제작업체 지연 사유는 다음과 같습니다.</article><article><b>합계</b>합계 지연 사유는 다음과 같습니다.</article></div><div class="ip"><input id="isi" placeholder="이슈 입력해주세요" aria-label="이슈 입력"><button id="isb" aria-label="등록">+</button></div></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="tip" id="tip"></div>
+  <div class="cur" id="cur"><svg viewBox="0 0 24 24"><path d="M4 2l15 11-7 1 4 8-3 1-4-8-5 5z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const st=$('#st');
+const mode=(location.hash.match(/c=(\w+)/)||[])[1]||'list';
+const fit=()=>{const k=innerWidth/1280;st.style.transform=`scale(${k})`;document.body.style.height=800*k+'px'};addEventListener('resize',fit);fit();
+// rows
+const L=['SN0012-A','SN0015-B','SN0021-A','SN0008-C','SN0013-A','SN0031-B','SN0017-A','SN0009-C','SN0024-A','SN0011-B','SN0018-C','SN0027-A','SN0019-A'];
+$('#rows').innerHTML=L.map((l,i)=>`<tr data-l="${l}"><td>${i+1}</td><td>05/${10+i%5}</td><td>${l}</td><td>${['1장치장','2장치장','3장치장'][i%3]}</td><td>${['TAK 중공업','후1협력사','삼진기공'][i%3]}</td><td>${['대한도장','청원','-'][i%3]}</td><td>${['-','성원산업','한빛'][i%3]}</td><td>T-${2300+i*7}</td><td>${[50,80,100,65][i%4]}</td><td>${i%4?'N':'Y'}</td><td>${i%3?'완료':'대기'}</td><td>P${2412+i%3}</td><td>ACT-${10+i}</td><td>PLT-${300+i*3}</td></tr>`).join('');
+const W=['0.35','0.20','0.15','0.10','0.08','0.07','0.05','0.12','0.18','0.22','0.09','0.04'];
+const RF=['긴급도','표준 LEAD TIME','재질 적합도','업체 가동률','권역 거리','후처리 종류','과거 납기 준수율','블록 난이도','물량 규모','설비 보유','인력 수준','품질 이력'];
+const rr=()=>{$('#rrows').innerHTML=RF.map((f,i)=>`<tr><td>학습인자 ${i+1}</td><td>${f} 기반 배정 가중치</td><td class="w">${W[(i+off)%W.length]}</td></tr>`).join('')};let off=0;rr();
+// views
+const view=v=>{$$('.t1 button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$$('.vw').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  $('#t2').innerHTML=v==='dash'?'<button class="on">제작사</button><button>후처리사</button>':'<button class="on">SPOOL</button><button>SUPPORT</button><button>OUTFITTING</button>';
+  if(v==='dash')dash()};
+$$('.t1 button').forEach(b=>b.onclick=e=>{if(e.isTrusted)stop();view(b.dataset.v)});
+$('#t2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('#t2').children].forEach(x=>x.classList.toggle('on',x===b))});
+// list interactions
+$$('.ck').forEach(c=>c.onclick=e=>{if(e.isTrusted)stop();c.classList.toggle('on')});
+const filt=()=>{const q=$('#lot').value.trim().toUpperCase();let n=0;$$('#rows tr').forEach(r=>{const h=!q||r.dataset.l.includes(q);r.classList.toggle('dim',!h);r.classList.toggle('hit',!!q&&h);n+=h});const c=$('#cnt');c.textContent=q?`LOT "${q}" · ${n}건`:`전체 ${n}건`;c.classList.add('on');setTimeout(()=>c.classList.remove('on'),1800)};
+$('#qry').onclick=e=>{if(e.isTrusted)stop();filt()};$('#lot').onkeydown=e=>{if(e.key==='Enter'){stop();filt()}};$('#lot').oninput=()=>stop();
+$('#rows').onclick=e=>{const r=e.target.closest('tr');if(!r)return;if(e.isTrusted)stop();$$('#rows tr').forEach(x=>x.classList.toggle('sel',x===r))};
+// register
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(e.isTrusted)stop();$$('#chips button').forEach(x=>x.classList.toggle('on',x===b));off=[...b.parentNode.children].indexOf(b);rr()};
+$('#rrows').onclick=e=>{const td=e.target.closest('td.w');if(!td||td.querySelector('input'))return;if(e.isTrusted)stop();const v=td.textContent;td.classList.add('ed');td.innerHTML=`<input value="${v}">`;const i=td.firstChild;i.focus();i.select();i.onblur=()=>{td.classList.remove('ed');td.textContent=i.value;st.classList.add('dirty')};i.onkeydown=k=>k.key==='Enter'&&i.blur()};
+// dashboard
+const G=[['A',[13634,30000],[0,500]],['B',[13634,30000],[10000,500]],['C',[10000,50000],[0,0]],['D',[20000,30000],[300,500]],['E',[13634,30000],[0,500]],['F',[13634,30000],[0,500]]];
+const drawCh=w=>{$('#ch').querySelectorAll('.grp').forEach(x=>x.remove());G.forEach(([n,a,b],i)=>{const g=document.createElement('div');g.className='grp';const hA=w?[92,58,96,70,90,92][i]:96,hB=w?[60,96,30,96,60,62][i]:96;
+  g.innerHTML=`<i style="--h:0%;--c:var(--p)">${(w?a[0]*1.3|0:a[0]).toLocaleString()}</i><i class="l" style="--h:0%">${(w?a[1]*.8|0:a[1]).toLocaleString()}</i><span>${n} Block</span>`;$('#ch').appendChild(g);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{g.children[0].style.setProperty('--h',hA+'%');g.children[1].style.setProperty('--h',hB+'%')}));
+  g.onmouseenter=()=>tipOn(g,`${n} Block · 완료 ${a[0].toLocaleString()} · 배재 ${a[1].toLocaleString()}`);g.onmouseleave=()=>tipOff()})};
+let dashed=0;const dash=()=>{const ga=$('#gau');ga.style.setProperty('--v',0);ga.classList.remove('go');void ga.offsetWidth;setTimeout(()=>{ga.style.setProperty('--v',70);ga.classList.add('go')},60);let v=0;const t=setInterval(()=>{v+=2;$('#gv').textContent=Math.min(v,70);if(v>=70)clearInterval(t)},28);drawCh(0);
+  $$('#dl i').forEach(i=>{const h=i.style.getPropertyValue('--h');i.style.setProperty('--h','0%');setTimeout(()=>i.style.setProperty('--h',h),80)})};
+$('#vseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(e.isTrusted)stop();$$('#vseg button').forEach(x=>x.classList.toggle('on',x===b));drawCh([...b.parentNode.children].indexOf(b))};
+const tip=$('#tip');const tipOn=(el,t)=>{const r=el.getBoundingClientRect(),S=st.getBoundingClientRect(),k=S.width/1280;tip.textContent=t;tip.style.left=(r.left+r.width/2-S.left)/k+'px';tip.style.top=(r.top-S.top)/k+'px';tip.classList.add('on')};const tipOff=()=>tip.classList.remove('on');
+$$('#dl i').forEach(i=>{i.onmouseenter=()=>tipOn(i,`${i.textContent} · 지연 ${Math.round(parseFloat(i.style.getPropertyValue('--h'))/10)}일`);i.onmouseleave=tipOff});
+const addIss=t=>{if(!t)return;const a=document.createElement('article');a.innerHTML=`<b>김삼성 프로</b>${t}`;$('#lst').prepend(a);$('#isi').value=''};
+$('#isb').onclick=e=>{if(e.isTrusted)stop();addIss($('#isi').value.trim())};$('#isi').onkeydown=e=>{if(e.key==='Enter'){stop();addIss(e.target.value.trim())}};
+// autoplay
+let T=[],auto=true;const at=(ms,f)=>T.push(setTimeout(f,ms));const stop=()=>{if(!auto)return;auto=false;T.forEach(clearTimeout);T=[];cur.classList.remove('on')};
+const cur=$('#cur');const move=(el,dx=.5,dy=.5)=>{const r=el.getBoundingClientRect(),S=st.getBoundingClientRect(),k=S.width/1280;cur.classList.add('on');cur.style.transform=`translate(${(r.left-S.left+r.width*dx)/k}px,${(r.top-S.top+r.height*dy)/k}px)`};
+const click=()=>{cur.classList.remove('clk');void cur.offsetWidth;cur.classList.add('clk')};
+const type=(el,s,t0)=>{[...s].forEach((c,i)=>at(t0+i*140,()=>{el.value+=c}))};
+st.addEventListener('pointerdown',e=>{if(e.isTrusted)stop()});
+if(mode==='dash'){view('dash');
+  const seq=()=>{at(1800,()=>move($$('.grp')[1]));at(2600,()=>tipOn($$('.grp')[1],'B Block · 완료 13,634 · 배재 30,000'));at(4200,()=>{tipOff();move($$('#vseg button')[1])});at(5000,()=>{click();$$('#vseg button')[1].click()});
+    at(6600,()=>move($$('#dl i')[2],.5,.3));at(7400,()=>tipOn($$('#dl i')[2],'후2 · 지연 9일'));at(9000,()=>{tipOff();move($('#isi'),.3)});at(9800,()=>click());type($('#isi'),'후2 협력사 도장 설비 점검 중',10000);at(14400,()=>move($('#isb')));at(15100,()=>{click();addIss($('#isi').value)});
+    at(16600,()=>{move($$('#vseg button')[0]);});at(17400,()=>{click();$$('#vseg button')[0].click();$$('#lst article')[0].remove()});at(19500,()=>{dash();seq()})};seq()}
+else{view('list');
+  const seq=()=>{$('#lot').value='';$$('#rows tr').forEach(r=>r.classList.remove('dim','hit','sel'));
+    at(800,()=>move($('#lot'),.4));at(1500,()=>click());type($('#lot'),'SN001',1700);at(2700,()=>move($('#qry')));at(3500,()=>{click();filt()});
+    at(5000,()=>move($$('#rows tr')[3],.3));at(5800,()=>{click();$$('#rows tr')[3].classList.add('sel')});
+    at(7400,()=>move($$('.t1 button')[0]));at(8200,()=>{click();view('reg')});at(9600,()=>move($$('#chips button')[2]));at(10400,()=>{click();$$('#chips button')[2].click()});
+    at(12000,()=>move($$('#rrows td.w')[2]));at(12800,()=>{click();$$('#rrows td.w')[2].click()});at(13400,()=>{const i=$('#rrows input');if(i){i.value='0.'}});at(13700,()=>{const i=$('#rrows input');if(i)i.value='0.3'});at(14000,()=>{const i=$('#rrows input');if(i)i.value='0.30'});at(14800,()=>{const i=$('#rrows input');i&&i.blur()});
+    at(16400,()=>move($$('.t1 button')[1]));at(17200,()=>{click();view('list');st.classList.remove('dirty')});at(18200,seq)};seq()}
+</script>
+</body>
+</html>

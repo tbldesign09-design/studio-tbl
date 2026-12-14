@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-GLOBAL 업체별 캘린더 프로토타입</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--nav:#1b3296;--p:#003BB2;--ink:#1d2230;--line:#e4e7ee;--bg:#f4f6fa;--r:#e0525e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;overflow:hidden;background:#fff}
+body{font:13px/1.4 "Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
+.stage{position:relative;width:1280px;height:800px;transform-origin:0 0;overflow:hidden;background:#fff;display:grid;grid-template-columns:210px 1fr}
+.sd{position:relative;background:var(--nav);color:#fff;padding:26px 18px}
+.sd .lg{display:flex;align-items:center;gap:10px;font:900 19px/1 "Noto Sans KR",sans-serif}
+.sd .lg i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--nav);font-style:normal;font-size:17px}
+.sd .sr{display:flex;align-items:center;gap:8px;margin:26px 0 10px;padding:10px 12px;border-radius:6px;background:#fff;color:#aab;font-size:12px}
+.sd .sr::before{content:"";width:9px;height:9px;border:2px solid #aab;border-radius:50%}
+.sd .ln{text-align:right;font-size:11px;font-weight:700}.sd .ln span{opacity:.45;font-weight:500}
+.sd .us{position:absolute;left:16px;right:16px;bottom:22px;display:flex;gap:10px;align-items:center}
+.sd .us b{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:#fff;color:var(--nav);font:900 8px/1 sans-serif}
+.sd .us p{margin:0;font-size:13px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:3px}.sd .us p small{font-weight:500;font-size:10px;margin-left:3px}
+.sd .us em{display:block;font-style:normal;font-size:9px;opacity:.8;margin-top:3px}
+.mn{display:grid;grid-template-rows:56px 46px 46px 1fr;background:var(--bg)}
+.tb{display:flex;align-items:center;gap:8px;padding:0 18px;border-bottom:1px solid var(--line)}
+.tb .hm{width:32px;height:32px;border-radius:6px;background:#e7eaf1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23778' stroke-width='2'%3E%3Cpath d='M4 11l8-7 8 7v9H4z'/%3E%3C/svg%3E") center/16px no-repeat}
+.tb .pt{display:flex;justify-content:space-between;width:150px;padding:8px 12px;border-radius:5px;background:#e7eaf1;color:#667;font-size:12px;font-weight:700}.tb .pt.on{background:var(--p);color:#fff}
+.st2{display:flex;align-items:flex-end;gap:2px;padding:0 18px;border-bottom:1px solid var(--line)}
+.st2 span{padding:11px 22px;border-radius:7px 7px 0 0;color:#a6abb5;font-size:15px;font-weight:700}.st2 span.on{background:#fff;color:var(--p);box-shadow:0 0 0 1px var(--line)}
+.st3{display:flex;align-items:center;gap:6px;padding:0 24px;background:#fff;border-bottom:1px solid var(--line)}
+.st3 span{padding:12px 20px;color:#aaa;font-size:13px;font-weight:700;border-bottom:2px solid transparent}.st3 span.on{color:#222;border-color:var(--p)}
+.bd{display:grid;grid-template-columns:1fr 330px;gap:28px;padding:18px 26px;background:#fff}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.hd h3{margin:0;font-size:22px;font-weight:700}
+.hd .ar{width:22px;height:22px;border:1px solid #bbb;border-radius:50%;font-size:12px;line-height:1}
+.sel{position:relative;margin-left:auto;width:230px}
+.sel>button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 12px;border:1px solid #c9ced8;border-radius:5px;background:#fff;font-weight:700;font-size:13px}
+.sel>button::after{content:"";border:5px solid transparent;border-top:6px solid #333;margin-top:5px}
+.sel ul{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;border-radius:8px;background:#fff;box-shadow:0 10px 24px rgba(20,30,60,.16);opacity:0;visibility:hidden;transition:.18s}
+.sel.open ul{opacity:1;visibility:visible}.sel li{padding:8px 10px;border-radius:5px;cursor:pointer}.sel li:hover{background:#eef2fb;color:var(--p)}
+.xl{padding:7px 12px;border:1.5px solid var(--p);border-radius:5px;color:var(--p);font-weight:700;font-size:12px}
+.cal{border-top:1px solid var(--line)}
+.dw,.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dw span{padding:6px 0;text-align:center;font-size:12px;color:#666;background:#f1f3f7}
+.wk{border-bottom:1px solid #eef0f4}
+.dy{position:relative;overflow:hidden;height:81px;padding:4px 8px;cursor:pointer;transition:background .2s}
+.dy:hover{background:#f5f8ff}.dy.pk{background:#e9effb}
+.dy>span{font-size:11px;color:#777}.dy.o>span{color:#c3c6cc}
+.dy .pin{position:absolute;right:8px;top:4px;width:12px;height:12px;color:var(--p)}
+.rg{position:relative;width:50px;height:50px;margin:2px auto 0}
+.rg svg{width:50px;height:50px;transform:rotate(-90deg)}
+.rg .t{stroke:#eef0f4}.rg .v{stroke:#4a4d55;stroke-dasharray:0 100;transition:stroke-dasharray .9s cubic-bezier(.3,1,.4,1)}
+.rg.lo .v{stroke:var(--r)}.rg.zero .v{stroke:none}
+.rg b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#444}
+.rg.zero b{color:#c9ccd3;font-weight:500}.rg.lo b{color:var(--r)}
+.o .rg{opacity:.5}
+.ls h3{display:flex;align-items:center;margin:4px 0 14px;font-size:20px}
+.ls .q{margin-left:auto;display:flex;align-items:center;gap:6px;width:150px;padding:7px 10px;border:1px solid #c9ced8;border-radius:5px;color:#aaa;font-size:11px;font-weight:400}
+.ls .q::before{content:"";width:8px;height:8px;border:1.6px solid #444;border-radius:50%}
+.ev{display:grid;gap:10px}
+.ev article{position:relative;padding:12px 14px;border:1px solid #d9dde5;border-radius:7px;background:#fff;transition:box-shadow .25s,border-color .25s,opacity .25s}
+.ev article small{display:block;font-size:11px;color:#555;margin-bottom:6px}
+.ev article b{display:flex;align-items:center;gap:6px;font-size:14px}.ev article b::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--p);transform:rotate(45deg)}
+.ev article em{display:block;font-style:normal;font-size:11px;color:#888;margin-top:4px;padding-left:15px}
+.ev article.r b{color:var(--r)}
+.ev article.hi{border-color:var(--p);box-shadow:0 0 0 3px rgba(0,59,178,.12)}
+.ev.flt article:not(.hi){opacity:.35}
+.cur{position:absolute;z-index:20;left:0;top:0;width:22px;height:22px;pointer-events:none;transition:transform .9s cubic-bezier(.45,0,.2,1),opacity .3s;opacity:0}
+.cur svg{width:22px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}.cur.on{opacity:1}
+.cur::after{content:"";position:absolute;left:-10px;top:-10px;width:22px;height:22px;border-radius:50%;background:rgba(0,59,178,.35);transform:scale(0);opacity:0}
+.cur.clk::after{animation:clk .5s ease-out}@keyframes clk{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.8);opacity:0}}
+</style>
+</head>
+<body>
+<div class="stage" id="st">
+  <aside class="sd"><div class="lg"><i>S</i>S-GLOBAL</div><div class="sr">검색</div><div class="ln">KO <span>| CN</span></div>
+    <div class="us"><b>SAMSUNG</b><div><p>김삼성<small>프로</small></p><em>스마트야드연구센터 스마트기술연구</em></div></div></aside>
+  <main class="mn">
+    <div class="tb"><span class="hm"></span><span class="pt">Project 등록<span>×</span></span><span class="pt on">물량 배정 현황<span>×</span></span></div>
+    <div class="st2"><span class="on">기본정보 세팅</span><span>물량 배정 현황</span><span>시뮬레이션</span></div>
+    <div class="st3"><span>업체 능력</span><span>블록 난이도</span><span class="on">업체별 캘린더</span><span>백데이터 갱신</span><span>착수조건 지정</span></div>
+    <div class="bd">
+      <div>
+        <div class="hd"><h3>2024.04</h3><button class="ar">‹</button><button class="ar">›</button><div class="sel" id="sel"><button><em id="cn" style="font-style:normal">TAK 중공업</em></button><ul><li>TAK 중공업</li><li>후1협력사</li><li>삼진기공</li></ul></div><button class="xl">엑셀 업로드</button></div>
+        <div class="cal"><div class="dw"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div id="grid"></div></div>
+      </div>
+      <div class="ls"><h3>일정 목록<span class="q">일정을 검색하세요.</span></h3><div class="ev" id="ev"></div></div>
+    </div>
+  </main>
+  <div class="cur" id="cur"><svg viewBox="0 0 24 24"><path d="M4 2l15 11-7 1 4 8-3 1-4-8-5 5z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const st=$('#st');
+const fit=()=>{const k=innerWidth/1280;st.style.transform=`scale(${k})`;document.body.style.height=800*k+'px'};addEventListener('resize',fit);fit();
+const CO={'TAK 중공업':{cap:80,off:{5:'h',10:'h',12:'lo',19:'m',28:'h',29:'h'},ev:[[5,'2024.4.5 (금)','TK 중공업 창사기념일','휴무예정'],[10,'2024.4.10 (수)','22대 국회의원 선거','국가 공휴일',1],[19,'2024.4.19 (금)','TK 중공업 - 삼성중공업 미팅','14:00 삼성 S&D홀'],[25,'2024.4.25 (목) ~ 4.29 (월)','연례 휴가','휴무예정',0,[25,26,27,28,29]]]},
+ '후1협력사':{cap:45,off:{10:'h',15:'lo',16:'lo',22:'m'},ev:[[10,'2024.4.10 (수)','22대 국회의원 선거','국가 공휴일',1],[15,'2024.4.15 (월) ~ 4.16 (화)','도장 설비 점검','가동률 30%'],[22,'2024.4.22 (월)','SHI 품질 감사','10:00 현장']]},
+ '삼진기공':{cap:60,off:{1:'m',10:'h',24:'lo'},ev:[[1,'2024.4.1 (월)','월간 생산 회의','09:00'],[10,'2024.4.10 (수)','22대 국회의원 선거','국가 공휴일',1],[24,'2024.4.24 (수)','인력 교육','가동률 40%']]}};
+const ring=(v,cap,cls='')=>`<div class="rg ${cls}"><svg viewBox="0 0 36 36"><circle class="t" cx="18" cy="18" r="15" fill="none" stroke-width="3.2"/><circle class="v" cx="18" cy="18" r="15" fill="none" stroke-width="3.2" stroke-linecap="round" pathLength="100" data-p="${cap?Math.round(v/cap*100):0}"/></svg><b><svg viewBox="0 0 12 12" width="8" height="8" fill="currentColor" style="transform:none;width:8px;height:8px;margin-right:2px"><circle cx="6" cy="3.5" r="2.5"/><path d="M1 12a5 5 0 0 1 10 0z"/></svg>${v}</b></div>`;
+let co='TAK 중공업',sel=0;
+const draw=()=>{const c=CO[co],d=[31,...Array.from({length:30},(_,i)=>i+1),1,2,3,4];let h='';
+  for(let w=0;w<5;w++){h+='<div class="wk">';for(let k=0;k<7;k++){const i=w*7+k,n=d[i],o=i===0||i>30,wk=k===0||k===6,f=o?null:c.off[n];
+    let v=o||wk||f==='h'?0:f==='lo'?Math.round(c.cap/8):c.cap;const cls=v===0?'zero':f==='lo'?'lo':'';
+    const pin=!o&&(f==='h'||f==='m')?'<svg class="pin" viewBox="0 0 24 24" fill="currentColor"><path d="M15 3l6 6-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg>':'';
+    h+=`<div class="dy${o?' o':''}${sel===n&&!o?' pk':''}" data-n="${o?'':n}"><span>${n}</span>${pin}${ring(v,c.cap,cls)}</div>`}h+='</div>'}
+  $('#grid').innerHTML=h;requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.rg .v').forEach(c=>c.style.strokeDasharray=c.dataset.p+' 100')));
+  $('#ev').className='ev'+(sel?' flt':'');$('#ev').innerHTML=c.ev.map(([n,dt,t,s,r,rng])=>`<article class="${r?'r':''}${sel&&(sel===n||(rng&&rng.includes(sel)))?' hi':''}"><small>${dt}</small><b>${t}</b><em>${s}</em></article>`).join('')};
+draw();
+$('#grid').onclick=e=>{const d=e.target.closest('.dy');if(!d||!d.dataset.n)return;if(e.isTrusted)stop();const n=+d.dataset.n;sel=sel===n?0:n;draw()};
+const sl=$('#sel');sl.querySelector('button').onclick=e=>{if(e.isTrusted)stop();e.stopPropagation();sl.classList.toggle('open')};
+sl.querySelectorAll('li').forEach(li=>li.onclick=e=>{if(e.isTrusted)stop();co=li.textContent;$('#cn').textContent=co;sl.classList.remove('open');sel=0;draw()});
+document.addEventListener('click',()=>sl.classList.remove('open'));
+let T=[],auto=true;const at=(ms,f)=>T.push(setTimeout(f,ms));const stop=()=>{if(!auto)return;auto=false;T.forEach(clearTimeout);T=[];cur.classList.remove('on')};
+const cur=$('#cur');const move=(el,dx=.5,dy=.5)=>{const r=el.getBoundingClientRect(),S=st.getBoundingClientRect(),k=S.width/1280;cur.classList.add('on');cur.style.transform=`translate(${(r.left-S.left+r.width*dx)/k}px,${(r.top-S.top+r.height*dy)/k}px)`};
+const click=()=>{cur.classList.remove('clk');void cur.offsetWidth;cur.classList.add('clk')};
+const day=n=>$(`.dy[data-n="${n}"]`);
+const pick=n=>{sel=n;draw()};
+const seq=()=>{co='TAK 중공업';$('#cn').textContent=co;sel=0;draw();
+  at(900,()=>move(day(12)));at(1700,()=>{click();pick(12)});at(3300,()=>move(day(19)));at(4100,()=>{click();pick(19)});at(5700,()=>move(day(26)));at(6500,()=>{click();pick(26)});
+  at(8200,()=>move(sl.querySelector('button'),.7));at(9000,()=>{click();sl.classList.add('open')});at(9800,()=>move(sl.querySelectorAll('li')[1],.3));at(10600,()=>{click();sl.querySelectorAll('li')[1].onclick({isTrusted:false})});
+  at(12200,()=>move(day(15)));at(13000,()=>{click();pick(15)});at(15000,seq)};
+st.addEventListener('pointerdown',e=>{if(e.isTrusted)stop()});seq();
+</script>
+</body>
+</html>
