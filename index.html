@@ -1237,6 +1237,21 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .ds[data-sys=s] .g-l,.ds[data-sys=g] .s-l{opacity:0;transform:scale(1.04)}
 @media(max-width:1000px){.ds-b{grid-template-columns:minmax(0,1fr)}.dv{grid-template-columns:repeat(2,minmax(0,1fr))}.dcl{grid-template-columns:minmax(0,1fr)}.ds-lv{grid-template-columns:repeat(3,minmax(0,1fr))}.ds-lv em{display:none}}
 @media(max-width:600px){.nv{grid-template-columns:130px minmax(0,1fr);min-width:560px}.ds-sw{top:64px}.ds-sw button{padding:9px 14px}.ds-sw small{display:none}.dsm i{width:34px;height:34px}}
+.sim-jr{margin-bottom:clamp(28px,3vw,40px)}
+.sim-jr ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,.8vw,12px);counter-reset:a}
+.sim-jr li{position:relative;display:flex;align-items:center;gap:10px;padding:16px 18px;border-radius:14px;background:#111;color:#8a8a8a;font-size:clamp(13px,1.05vw,16px);font-weight:700}
+.sim-jr li span{font:700 11px/1 "Hanken Grotesk",sans-serif;color:#555}
+.sim-jr li.x{background:rgba(255,72,96,.12);color:#ff6b7e}.sim-jr li.x span{color:#ff6b7e}
+.sim-jr li.x::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:clamp(6px,.8vw,12px);background:rgba(255,72,96,.4)}
+.sim-jr .ps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,.8vw,12px);margin-top:clamp(6px,.8vw,12px)}
+.sim-jr article{display:flex;flex-direction:column;padding:clamp(20px,2vw,28px);border-radius:18px;background:#111}
+.sim-jr article i{align-self:flex-start;padding:4px 8px;border-radius:6px;background:#ff4860;color:#fff;font:800 11px/1 "Hanken Grotesk",sans-serif;font-style:normal}
+.sim-jr article b{margin:16px 0 8px;font-size:clamp(17px,1.4vw,22px);font-weight:800;letter-spacing:-.04em;color:#fff}
+.sim-jr article p{margin:0 0 18px;font-size:13px;line-height:1.7;color:#a8a8a8}
+.sim-jr article q{margin-top:auto;padding-top:14px;border-top:1px solid #222;font-size:12px;line-height:1.6;color:#7a7a7a}
+.sim-jr article:nth-child(2) q{quotes:none}
+@media(max-width:900px){.sim-jr ol{grid-template-columns:repeat(5,minmax(0,1fr))}.sim-jr li{flex-direction:column;align-items:flex-start;gap:6px;padding:12px}.sim-jr .ps{grid-template-columns:minmax(0,1fr)}.sim-jr li.x::after{display:none}}
+@media(max-width:600px){.sim-jr ol{grid-template-columns:minmax(0,1fr)}}
 .sim-q1{grid-template-columns:minmax(0,1fr)!important}
 .sim-q1 blockquote{font-size:clamp(17px,1.5vw,24px);letter-spacing:-.02em}
 .sim-pp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(10px,1.2vw,18px);align-items:stretch;margin-bottom:clamp(28px,3vw,40px)}
@@ -1356,14 +1371,8 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
     <p class="sub k">삼성중공업 AI 물량 배정 시뮬레이션.<br>실행부터 비교까지 한 화면으로.</p>
   </div>
 
-  <figure class="ux-hero sim-hero">
-    <div class="sim-stage" role="img" aria-label="간트차트에서 시뮬레이션을 실행하면 버튼이 진행만큼 채워지고, 끝나면 결과분석 패널이 옆에 열리는 흐름">
-      <img class="g" src="img/sim-gantt.jpg" alt="">
-      <img class="p" src="img/sim-panel.jpg" alt="">
-      <div class="sbtn" aria-hidden="true"><span class="b"><i></i><em class="t0">1차 시뮬레이션 시작</em><em class="t1">1차 시뮬레이션 진행 중</em><em class="t2">1차 시뮬레이션 완료</em></span><span class="r">결과분석</span></div>
-    </div>
-    <figcaption class="sbh-cap"><span>Simulation</span><span class="k" style="text-transform:none;letter-spacing:0">실행 → 진행 표시 → 결과분석 패널, 실제 흐름대로 재생돼요.</span></figcaption>
-  </figure>
+  <figure class="ux-hero sim-hero"><iframe class="proto" src="sglobal.html" style="aspect-ratio:1280/800" title="S-GLOBAL 시뮬레이션 프로토타입. 시뮬레이션 실행, 바뀐 블록 표시, 결과분석 패널이 자동으로 재생되며 직접 눌러 볼 수 있습니다." loading="lazy"></iframe>
+    <figcaption class="sbh-cap"><span>Prototype</span><span class="k" style="text-transform:none;letter-spacing:0">실행 → 바뀐 블록 표시 → 결과분석, 실제 흐름대로 재생돼요. 버튼과 막대를 직접 눌러 보세요.</span></figcaption></figure>
 
   <div class="body sb">
     <div class="ov ov-top">
@@ -1390,9 +1399,10 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
       <p class="k">AI가 배정한 결과를 담당자가 확인하고 조정해야 했습니다. 그런데 실행, 확인, 비교 단계마다 지금 상태와 다음 행동이 보이지 않았습니다. 실무자는 한 번 돌릴 때마다 세 번 멈췄습니다.</p>
       <p class="en" lang="en">Planners had to check and adjust what the AI assigned. At every step, from running to checking to comparing, the current state and the next action were unclear. One run meant three stops.</p>
     </div>
-    <div class="sim-pp">
-      <figure><img src="img/sim-asis.jpg" alt="AI 시뮬레이션 기존 워크플로우 분석. 결과 비교 과정과 변경 결과 확인 지점에 실무자 의견이 표시되어 있음" loading="lazy"></figure>
-      <div class="kpi"><article><span>P1 · 실행</span><b class="k">돌고 있는지 모른다</b><p class="k">“시뮬레이션이 실행된 부분이 어느 부분인지 잘 모르겠어요.”</p></article><article><span>P2 · 결과 확인</span><b class="k">어디가 바뀌었는지 모른다</b><p class="k">바뀐 블록과 그대로인 블록이 같은 막대로 보였습니다.</p></article><article><span>P3 · 비교</span><b class="k">이전 화면을 오가야 한다</b><p class="k">“이전 결과와 비교하려면 화면을 계속 왔다 갔다 해서 불편해요.”</p></article></div>
+    <div class="sim-jr k">
+      <ol><li class="x"><span>01</span>실행</li><li class="x"><span>02</span>결과 확인</li><li class="x"><span>03</span>이전 결과 비교</li><li><span>04</span>블록 재조정</li><li><span>05</span>생산계획 반영</li></ol>
+      <div class="ps"><article><i>P1</i><b>AI가 돌고 있는지 모른다</b><p>실행해도 버튼과 화면이 그대로였습니다. 지금 몇 회차인지도 보이지 않았습니다.</p><q>시뮬레이션이 실행된 부분이 어느 부분인지 잘 모르겠어요.</q></article><article><i>P2</i><b>어디가 바뀌었는지 모른다</b><p>바뀐 블록과 그대로인 블록이 같은 막대로 그려졌습니다.</p><q>As Is 화면 분석</q></article><article><i>P3</i><b>이전 화면을 오가야 한다</b><p>결과를 보려면 페이지를 옮겨야 했고, 이전 수치는 외워 둬야 했습니다.</p><q>이전 결과와 비교하려면 화면을 계속 왔다 갔다 해서 불편해요.</q></article></div>
+    </div>
     </div>
 
     <div class="st">
@@ -1408,24 +1418,13 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 
         <section class="ftr">
       <h2 class="ftr-w" aria-hidden="true">GANTT</h2>
-      <div class="ftr-t"><span>01 · 간트차트</span><p class="k">작업 상태는 색으로, 조정 여부는 빗금으로 구분합니다. 추가된 블록은 연한 파랑, 삭제된 블록은 회색 행으로 표시합니다.</p><p class="en" lang="en">Status is color, adjustment is a hatch. Added rows turn light blue, deleted rows gray.</p></div>
-      <div class="ftr-v sim-v"><img src="img/sim-gantt.jpg" alt="작업 상태별 색상과 조정된 블록의 빗금이 표시된 물량 배정 간트차트" loading="lazy"></div>
-      <div class="sim-legend" aria-label="간트차트 바 범례"><div><span>Default · 작업 상태별 색</span><i style="--c:#1f6fff"></i><i style="--c:#1d8a4e"></i><i style="--c:#f5a623"></i><i style="--c:#8a8a8a"></i><i style="--c:#e0344b"></i></div><div><span>Changed · 기존 색 + 빗금</span><i class="h" style="--c:#1f6fff"></i><i class="h" style="--c:#1d8a4e"></i><i class="h" style="--c:#f5a623"></i><i class="h" style="--c:#8a8a8a"></i><i class="h" style="--c:#e0344b"></i></div></div>
+      <div class="ftr-t"><span>01 · 간트차트</span><p class="k">작업 상태는 색으로, 조정 여부는 빗금으로 구분합니다. 추가된 블록은 연한 파랑, 삭제된 블록은 회색 행으로 표시합니다. 막대에 마우스를 올려 보세요.</p><p class="en" lang="en">Status is color, adjustment is a hatch. Added rows turn light blue, deleted rows gray. Hover a bar to see it.</p></div>
+      <div class="ftr-v"><iframe class="solo" src="sglobal.html#c=gantt" style="aspect-ratio:1280/800" title="물량 배정 간트차트. 막대에 마우스를 올리면 작업 상태와 조정 여부가 보입니다." loading="lazy"></iframe></div>
     </section>
     <section class="ftr">
       <h2 class="ftr-w" aria-hidden="true">RESULT</h2>
       <div class="ftr-t"><span>02 · 결과분석 패널</span><p class="k">결과분석을 간트 옆에 붙였습니다. 초기 가배정을 맨 위에 고정하고, 회차마다 처음 대비 증감(+1 / -1)만 보여줍니다.</p><p class="en" lang="en">The analysis panel sits next to the gantt. The first assignment stays pinned on top, and each run shows only the change (+1 / -1).</p></div>
-      <div class="ftr-v sim-rv">
-        <img src="img/sim-panel.jpg" alt="초기 가배정 상태와 3차 시뮬레이션 결과를 증감으로 비교하는 결과분석 패널" loading="lazy">
-        <div class="sim-st" aria-label="시뮬레이션 버튼 상태">
-          <p>시뮬레이션 버튼</p>
-          <div><span>Disabled</span><b class="s0">1차 시뮬레이션 시작</b></div>
-          <div><span>Enabled</span><b class="s1">1차 시뮬레이션 시작</b></div>
-          <div><span>Processing</span><b class="s2"><i></i><em>1차 시뮬레이션</em></b></div>
-          <div><span>Finish</span><b class="s3">1차 시뮬레이션 완료</b><b class="s4">결과분석</b></div>
-          <small class="k">실행해도 화면에 변화가 없던 버튼을, 진행만큼 채우고 끝나면 다음 행동을 여는 버튼으로 바꿨습니다.</small>
-        </div>
-      </div>
+      <div class="ftr-v"><iframe class="solo" src="sglobal.html#c=result" style="aspect-ratio:1280/800" title="시뮬레이션 결과분석 패널. 회차를 펼쳐 초기 배정 대비 증감을 비교합니다." loading="lazy"></iframe></div>
     </section>
 
     <div class="st">
