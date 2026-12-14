@@ -1252,6 +1252,12 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .sim-jr article:nth-child(2) q{quotes:none}
 @media(max-width:900px){.sim-jr ol{grid-template-columns:repeat(5,minmax(0,1fr))}.sim-jr li{flex-direction:column;align-items:flex-start;gap:6px;padding:12px}.sim-jr .ps{grid-template-columns:minmax(0,1fr)}.sim-jr li.x::after{display:none}}
 @media(max-width:600px){.sim-jr ol{grid-template-columns:minmax(0,1fr)}}
+.sgf{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.sgf-b{display:flex;align-items:center;gap:6px;height:clamp(22px,2.4vw,34px);padding:0 14px;background:#e8ebf1}
+.sgf-b i{width:clamp(7px,.7vw,10px);aspect-ratio:1;border-radius:50%;background:#ff5f57}.sgf-b i:nth-child(2){background:#febc2e}.sgf-b i:nth-child(3){background:#28c840}
+.sgf-b span{margin:0 auto;padding:4px 40px;border-radius:6px;background:#fff;color:#8a90a0;font:500 clamp(9px,.8vw,11px)/1 "Hanken Grotesk",sans-serif}
+.sgf iframe{display:block;width:100%;aspect-ratio:1280/800!important;border:0;border-radius:0!important;background:#fff}
+.sim-f{padding-bottom:clamp(16px,2.4vw,40px)!important}
 .sim-q1{grid-template-columns:minmax(0,1fr)!important}
 .sim-q1 blockquote{font-size:clamp(17px,1.5vw,24px);letter-spacing:-.02em}
 .sim-pp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(10px,1.2vw,18px);align-items:stretch;margin-bottom:clamp(28px,3vw,40px)}
@@ -2675,7 +2681,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
     <p class="sub k">삼성중공업 AI 물량 배정 시뮬레이션.<br>실행부터 비교까지 한 화면으로.</p>
   </div>
 
-  <figure class="ux-hero sim-hero"><iframe class="proto" src="sglobal.html" style="aspect-ratio:1280/800" title="S-GLOBAL 시뮬레이션 프로토타입. 시뮬레이션 실행, 바뀐 블록 표시, 결과분석 패널이 자동으로 재생되며 직접 눌러 볼 수 있습니다." loading="lazy"></iframe>
+  <figure class="ux-hero sim-hero"><div class="sgf"><div class="sgf-b" aria-hidden="true"><i></i><i></i><i></i><span>sglobal.shi.co.kr</span></div><iframe class="proto" src="sglobal.html" style="aspect-ratio:1280/800" title="S-GLOBAL 시뮬레이션 프로토타입. 시뮬레이션 실행, 바뀐 블록 표시, 결과분석 패널이 자동으로 재생되며 직접 눌러 볼 수 있습니다." loading="lazy"></iframe></div>
     <figcaption class="sbh-cap"><span>Prototype</span><span class="k" style="text-transform:none;letter-spacing:0">실행 → 바뀐 블록 표시 → 결과분석, 실제 흐름대로 재생돼요. 버튼과 막대를 직접 눌러 보세요.</span></figcaption></figure>
 
   <div class="body sb">
@@ -2723,12 +2729,12 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
         <section class="ftr">
       <h2 class="ftr-w" aria-hidden="true">GANTT</h2>
       <div class="ftr-t"><span>01 · 간트차트</span><p class="k">작업 상태는 색으로, 조정 여부는 빗금으로 구분합니다. 추가된 블록은 연한 파랑, 삭제된 블록은 회색 행으로 표시합니다. 막대에 마우스를 올려 보세요.</p><p class="en" lang="en">Status is color, adjustment is a hatch. Added rows turn light blue, deleted rows gray. Hover a bar to see it.</p></div>
-      <div class="ftr-v"><iframe class="solo" src="sglobal.html#c=gantt" style="aspect-ratio:1280/800" title="물량 배정 간트차트. 막대에 마우스를 올리면 작업 상태와 조정 여부가 보입니다." loading="lazy"></iframe></div>
+      <div class="ftr-v sim-f"><div class="sgf"><div class="sgf-b" aria-hidden="true"><i></i><i></i><i></i><span>sglobal.shi.co.kr</span></div><iframe class="solo" src="sglobal.html#c=gantt" style="aspect-ratio:1280/800" title="물량 배정 간트차트. 막대에 마우스를 올리면 작업 상태와 조정 여부가 보입니다." loading="lazy"></iframe></div></div>
     </section>
     <section class="ftr">
       <h2 class="ftr-w" aria-hidden="true">RESULT</h2>
       <div class="ftr-t"><span>02 · 결과분석 패널</span><p class="k">결과분석을 간트 옆에 붙였습니다. 초기 가배정을 맨 위에 고정하고, 회차마다 처음 대비 증감(+1 / -1)만 보여줍니다.</p><p class="en" lang="en">The analysis panel sits next to the gantt. The first assignment stays pinned on top, and each run shows only the change (+1 / -1).</p></div>
-      <div class="ftr-v"><iframe class="solo" src="sglobal.html#c=result" style="aspect-ratio:1280/800" title="시뮬레이션 결과분석 패널. 회차를 펼쳐 초기 배정 대비 증감을 비교합니다." loading="lazy"></iframe></div>
+      <div class="ftr-v sim-f"><div class="sgf"><div class="sgf-b" aria-hidden="true"><i></i><i></i><i></i><span>sglobal.shi.co.kr</span></div><iframe class="solo" src="sglobal.html#c=result" style="aspect-ratio:1280/800" title="시뮬레이션 결과분석 패널. 회차를 펼쳐 초기 배정 대비 증감을 비교합니다." loading="lazy"></iframe></div></div>
     </section>
 
     <div class="st">
