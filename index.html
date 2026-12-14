@@ -248,6 +248,8 @@ nav a:hover,nav a.on{color:var(--ink)}
 .wk .mt .yr{font-variant-numeric:tabular-nums;margin-left:auto;color:var(--ink)}
 .wk.soon{pointer-events:none}
 .wk.soon .tt{color:#8a8a8a}
+.px-grid .wk.soon .th::after,.wk.soon .th::after{content:'준비중';position:absolute;inset:auto;left:14px;top:14px;opacity:1;z-index:2;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.92);color:#111;font:600 12px/1 Pretendard,sans-serif;letter-spacing:.02em;backdrop-filter:blur(6px)}
+.px-grid .wk.soon .th img,.wk.soon .th img{filter:grayscale(.3) brightness(.7)}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
 .filters button{font-size:14px;font-weight:600;text-transform:uppercase;padding:8px 16px;border:1.5px solid #333;min-height:40px;color:var(--mute)}
 .filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#000}
@@ -1473,7 +1475,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
     </div>
   </div>
   <div class="bil-mq" role="img" aria-label="둥글게 당구장 인스타그램 콘텐츠가 옆으로 흐르는 슬라이드"><div class="bil-tr"><img src="img/bil-sns-a.jpg" alt=""><img src="img/bil-sns-b.jpg" alt=""><img src="img/bil-sns-c.jpg" alt=""><img src="img/bil-sns-a.jpg" alt=""><img src="img/bil-sns-b.jpg" alt=""><img src="img/bil-sns-c.jpg" alt=""><img src="img/bil-sns-a.jpg" alt=""><img src="img/bil-sns-b.jpg" alt=""><img src="img/bil-sns-c.jpg" alt=""><img src="img/bil-sns-a.jpg" alt=""><img src="img/bil-sns-b.jpg" alt=""><img src="img/bil-sns-c.jpg" alt=""></div></div>
-  <a class="next big" href="#kohaeng">Next: 코행<span class="arr" aria-hidden="true"></span></a>
+  <a class="next big" href="#sola">Next: SOLA<span class="arr" aria-hidden="true"></span></a>
 </div></section>
 
 <!-- KOHAENG -->
@@ -1778,14 +1780,13 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 <script>
 {
 const W=[
- {id:'kohaeng',t:'Kohaeng',c:'코행 · 전북대학교',tg:['Branding'],y:'2026',img:'img/kh-card2.jpg',col:'#111216',f:1},
+ {id:null,t:'Kohaeng',c:'코행 · 전북대학교',tg:['Branding'],y:'2026',img:'img/kh-card2.jpg',col:'#111216',f:1},
  {id:'sola',t:'SOLA',c:'삼성중공업',tg:['UX/UI'],y:'2025',ux:1,col:'#f2f2f2',f:1},
  {id:'solab',t:'SOLA Branding',c:'삼성중공업',tg:['Branding','Graphic'],y:'2025',img:'img/sola-card2p.jpg',pos:'50% 50%',col:'var(--blue)',f:1,live:1},
  {id:'hmachine',t:'H Machines',c:'H Machines',tg:['Branding','Graphic'],y:'2023',hm:1,col:'#3e5aa1',f:1},
  {id:'roban',t:'Roban',c:'법무법인 로반',tg:['Branding','UX/UI'],y:'2025',rb:1,col:'#7e1f3b',f:1},
  {id:'l2',t:'L2',c:'엘투종합상사',tg:['Branding'],y:'2026',l2:1,col:'#161615',f:1},
  {id:'billiard',t:'둥글게 당구장',c:'관악구청',tg:['Branding','Graphic'],y:'2023',img:'img/bil-card.jpg',col:'#181919',f:1},
- {id:null,t:'Mindcafe',c:'마인드카페',tg:['Branding'],y:'',col:'var(--sand)'}
 ];
 const CL=[['삼성중공업','Samsung Heavy Industries'],['네이버','Naver'],['아모레퍼시픽','Amorepacific'],['관악구청','Gwanak-gu Office'],['법무법인 로반','Roban Law Firm'],['H Machines','H Machines'],['마인드카페','Mindcafe']];
 const $=id=>document.getElementById(id);
@@ -1811,10 +1812,10 @@ $('filters').addEventListener('pointerover',e=>{const b=e.target.closest('button
 $('filters').addEventListener('pointerleave',()=>{const b=$('filters').querySelector('[aria-pressed=true]');if(b&&window.setMark)setMark(b.dataset.f)});
 
 
-const V=['home','work','sola','solab','hmachine','billiard','kohaeng','roban','l2','about','contact'];
+const V=['home','work','sola','solab','hmachine','billiard','roban','l2','about','contact'];
 const route=()=>{let h=location.hash.slice(1);if(!V.includes(h))h='home';
   const vw=h==='work'?'home':h;if(vw!=='home'&&window.setMark)setMark('All');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+vw));
-  const sec=['sola','solab','hmachine','billiard','kohaeng','roban','l2'].includes(h)?'work':h;
+  const sec=['sola','solab','hmachine','billiard','roban','l2'].includes(h)?'work':h;
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===sec));
   if(h==='work'){requestAnimationFrame(()=>{const g=document.querySelector('#feat');if(g)window.scrollTo(0,g.getBoundingClientRect().top+scrollY-108)})}else window.scrollTo(0,0)};
 addEventListener('hashchange',route);route();
