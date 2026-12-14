@@ -1048,6 +1048,17 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 @keyframes simT2{0%,43%{opacity:0}46%,96%{opacity:1}100%{opacity:0}}
 @keyframes simR{0%,45%{opacity:0;transform:translateX(-1cqi)}49%,94%{opacity:1;transform:none}98%,100%{opacity:0}}
 @keyframes simP{0%,52%{transform:translateX(105%)}60%,92%{transform:none}98%,100%{transform:translateX(105%)}}
+.sim-k4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.sim-k4 b{font-size:clamp(18px,1.6vw,26px)!important}
+.sim-ds{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr);gap:clamp(20px,3vw,56px);align-items:start;margin-top:clamp(48px,6vw,96px)}
+.sim-ds .t span{display:block;margin-bottom:12px;font:700 12px/1 "Hanken Grotesk","42dot Sans",sans-serif;letter-spacing:.04em;color:#5d6ef5}
+.sim-ds .t h4{margin:0 0 12px;font-size:clamp(20px,1.8vw,28px);font-weight:800;letter-spacing:-.04em;color:#fff}
+.sim-ds .t p{margin:0;font-size:clamp(14px,1.05vw,16px);line-height:1.7;color:#a8a8a8}
+.sim-ds figure{margin:0;border-radius:20px;overflow:hidden;background:#e3eeff}
+.sim-ds figure img{display:block;width:100%;height:auto}
+.sim-land{margin:0!important}
+.sim-land img{aspect-ratio:16/11;object-fit:cover;object-position:0 50%;border-radius:20px!important}
+@media(max-width:900px){.sim-k4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sim-ds{grid-template-columns:minmax(0,1fr)}}
 .sim-q1{grid-template-columns:minmax(0,1fr)!important}
 .sim-q1 blockquote{font-size:clamp(17px,1.5vw,24px);letter-spacing:-.02em}
 .sim-pp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(10px,1.2vw,18px);align-items:stretch;margin-bottom:clamp(28px,3vw,40px)}
@@ -1215,17 +1226,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
       <div class="to"><span>To Be</span><ol><li>실행<small>상태 표시</small></li><li>결과 확인<small>바뀐 블록 강조</small></li><li>비교<small>N차 탭 전환</small></li><li>재조정<small>간트에서 바로</small></li><li>저장</li></ol></div>
     </div>
 
-    <div class="st">
-      <h3>Schedule first, numbers second</h3>
-      <p class="k">1차 시안을 두 가지로 만들었습니다. 02는 생산 수치를 크게 띄웠고, 01은 블록 일정표를 넓게 썼습니다. 담당자는 블록 일정을 보고 물량을 조정합니다. 그래서 01을 골랐습니다.</p>
-      <p class="en" lang="en">Two first drafts: one led with production numbers, the other gave the block schedule room. Planners adjust by looking at the schedule, so the schedule won.</p>
-    </div>
-    <div class="pair sim-pair">
-      <figure class="pick"><img src="img/sim-d1.jpg" alt="Design 01. 블록 일정표를 넓게 쓴 시안" loading="lazy"><figcaption><b>Design 01 · 채택</b> 블록 12개가 한 화면에 보입니다.</figcaption></figure>
-      <figure><img src="img/sim-d2.jpg" alt="Design 02. 생산 수치를 크게 띄운 시안" loading="lazy"><figcaption><b>Design 02</b> KPI 영역 때문에 7개만 보입니다.</figcaption></figure>
-    </div>
-
-    <section class="ftr">
+        <section class="ftr">
       <h2 class="ftr-w" aria-hidden="true">GANTT</h2>
       <div class="ftr-t"><span>01 · 간트차트</span><p class="k">작업 상태는 색으로, 조정 여부는 빗금으로 구분합니다. 추가된 블록은 연한 파랑, 삭제된 블록은 회색 행으로 표시합니다.</p><p class="en" lang="en">Status is color, adjustment is a hatch. Added rows turn light blue, deleted rows gray.</p></div>
       <div class="ftr-v sim-v"><img src="img/sim-gantt.jpg" alt="작업 상태별 색상과 조정된 블록의 빗금이 표시된 물량 배정 간트차트" loading="lazy"></div>
@@ -1246,6 +1247,18 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
         </div>
       </div>
     </section>
+
+    <div class="st">
+      <h3>One system behind every screen</h3>
+      <p class="k">같은 기능이 화면마다 다르게 그려져 있었습니다. 사내용 SYMPHONY와 협력사용 S-GLOBAL을 하나의 디자인 시스템으로 묶었습니다.</p>
+      <p class="en" lang="en">The same function looked different on every screen. We tied the in-house SYMPHONY and the partner-facing S-GLOBAL into one design system.</p>
+    </div>
+    <div class="kpi sim-k4"><article><span>Information Architecture</span><b class="k">Navigation 위계</b><p class="k">업무 단계 → 업무 대상 → 데이터, 세 단계로 정리했습니다.</p></article><article><span>Data Visualization</span><b class="k">데이터별 시각화</b><p class="k">데이터 성격과 목적에 따라 차트 유형을 나눴습니다.</p></article><article><span>Component</span><b class="k">반복 UI 표준화</b><p class="k">Button, Input, Navigation을 상태별로 정의했습니다.</p></article><article><span>Color Token</span><b class="k">의미가 있는 색</b><p class="k">작업 상태와 인터랙션을 하나의 색 규칙으로 맞췄습니다.</p></article></div>
+    <div class="sim-ds"><div class="t"><span>01 · Navigation</span><h4>두 시스템, 하나의 계층</h4><p class="k">Primary는 업무 단계, Secondary는 업무 대상, 그 아래가 데이터입니다. 사내 화면과 협력사 화면이 같은 순서로 읽힙니다.</p></div><figure><img src="img/sim-ds-nav.jpg" alt="SYMPHONY와 S-GLOBAL의 상단 내비게이션. 업무 단계와 업무 대상이 두 단계 탭으로 정리되어 있음" loading="lazy"></figure></div>
+    <div class="sim-ds"><div class="t"><span>02 · Data Visualization</span><h4>데이터 성격에 맞는 차트</h4><p class="k">시간 흐름을 보는 데이터는 타임라인으로 보여줍니다. 비교와 상태를 보는 데이터는 분포, 추이, 달성률, 상태 바로 나눴습니다.</p></div><figure><img src="img/sim-ds-viz.jpg" alt="시간 흐름 데이터와 운영 데이터로 나눈 시각화 유형 정의" loading="lazy"></figure></div>
+    <div class="sim-ds"><div class="t"><span>03 · Component</span><h4>상태까지 정의한 컴포넌트</h4><p class="k">Navigation, Input, Button을 Disabled · Active · Field 상태별로 정리했습니다. 개발에 바로 넘길 수 있는 단위로 만들었습니다.</p></div><figure><img src="img/sim-ds-comp.jpg" alt="SYMPHONY와 S-GLOBAL의 Navigation, Input, Button 컴포넌트 상태 정의" loading="lazy"></figure></div>
+    <div class="sim-ds"><div class="t"><span>04 · Color Token</span><h4>상태를 말하는 색</h4><p class="k">브랜드 블루를 5단계로 나눴습니다. 작업완료, 작업중, 대기, 지연, PR 미확정에는 고정 색을 줬습니다. 지난 일정은 같은 색을 옅게 씁니다.</p></div><figure><img src="img/sim-ds-color.jpg" alt="브랜드 컬러 5단계와 작업 상태별 시맨틱 컬러, 간트차트 바 상태 정의" loading="lazy"></figure></div>
+    <div class="sim-ds"><div class="t"><span>05 · Landing</span><h4>시스템의 첫 화면</h4><p class="k">아이소메트릭 그래픽과 블루 컬러 시스템으로 두 시스템의 시작 화면을 만들었습니다.</p></div><div class="pair sim-land"><img src="img/sim-ds-land1.jpg" alt="Welcome to SYMPHONY GLOBAL 랜딩 화면" loading="lazy"><img src="img/sim-ds-land2.jpg" alt="Welcome to SYMPHONY 랜딩 화면" loading="lazy"></div></div>
 
     <div class="st">
       <h3>Trust the result, move on</h3>
