@@ -2838,6 +2838,14 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .bfilm figcaption{display:flex;gap:12px;align-items:baseline;margin-top:12px;font-size:13px;color:#999}
 .bfilm figcaption b{font:700 12px/1 "Hanken Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ff6a1a}
 @media(max-width:700px){.blk2 .bdx{grid-template-columns:repeat(3,minmax(0,1fr))}.bsg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.bsg .note{grid-column:1/-1}}
+.ov dd .den{display:block;margin-top:4px;font-size:.86em;color:#8a8a8a}
+.ov dd .dnt{display:block;margin-top:8px;font-size:12px;line-height:1.6;color:#8a8a8a}.ov dd .dnt span{display:block}
+.hpc .hpd{display:grid;gap:10px}.hpc .hpd b{font-size:clamp(17px,1.5vw,22px);line-height:1.4;letter-spacing:-.03em}.hpc .hpd span{font-size:13px;line-height:1.5;color:#8a8a8a}
+.hx-flow{font-weight:700}
+.hx-why{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hx-src{margin:10px 0 0;font-size:12px;color:#8a8a8a}
+.hx-pd .hx-src2{position:absolute;right:clamp(14px,2vw,26px);bottom:clamp(20px,2.4vw,34px);font-size:11px;color:#8a8e99}
+@media(max-width:700px){.hx-pd .hx-src2{top:8px;bottom:auto;right:10px;font-size:9px}}
 </style>
 </head>
 <body>
@@ -3358,24 +3366,29 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
         <div><dt>Period</dt><dd>2024—2025.05</dd></div>
         <div><dt>Scope</dt><dd>Research · Device · Mobile UX</dd></div>
         <div><dt>Published</dt><dd>2025 JES · Communication 5</dd></div>
+        <div><dt>Team</dt><dd><span class="k">지도교수 1 · 디자인 1(본인) · 산업공학 연구원 1</span><span class="den" lang="en">Advisor 1 · Design 1 (me) · Industrial engineering researcher 1</span><small class="dnt"><span class="k">산학 프로젝트로, 디자인은 단독으로 맡았고 [확인 필요]는 산업공학 연구원이 맡았습니다.</span><span lang="en">An industry–academia project. I led all design; [확인 필요] was handled by the industrial engineering researcher.</span></small></dd></div>
+        <div><dt>Role</dt><dd><span class="k">심층 인터뷰 · 문제 정의 · 장비 형태 콘셉트(Midjourney) · 모바일 결과지 UX/UI</span><span class="den" lang="en">In-depth interviews · Problem definition · Device concept (Midjourney) · Mobile report UX/UI</span></dd></div>
       </dl>
     </div>
 
     <div class="st">
       <h3>Will I get the nose I want?</h3>
-      <p class="k">성형 경험이 있는 20–30대 여성 5명을 심층 인터뷰했습니다. 상담은 2D 사진과 그림, 의사의 손끝에 기대고 있었고, 환자들은 결과를 상상만 할 수 있었습니다.</p>
-      <p class="en" lang="en">We interviewed five women in their 20s and 30s who had cosmetic surgery. Consultations relied on 2D photos, sketches and the doctor’s touch. Patients could only imagine the result.</p>
+      <p class="k">성형수술이나 필러 같은 시술을 받아본 20–30대 여성 5명을 심층 인터뷰했습니다. 상담은 2D 사진과 그림, 의사의 손끝에 기대고 있었고, 환자들은 결과를 상상만 할 수 있었습니다.</p>
+      <p class="en" lang="en">We interviewed five women in their 20s and 30s who had cosmetic surgery or procedures such as fillers. Consultations relied on 2D photos, sketches and the doctor’s touch. Patients could only imagine the result.</p>
     </div>
     <div class="kpi"><article><span>Pain point 01</span><b class="k">결과를 예측하기 어렵다</b><p class="k">“그냥 하면 결과를 알 수 없으니까, 원하는 코가 나올지 걱정돼서 필러부터 해 봤어요.”</p></article><article><span>Pain point 02</span><b class="k">결과에 만족하기 어렵다</b><p class="k">수술 직후 달라진 얼굴을 설명해 줄 근거가 없어, 불만족이 막연한 불안으로 남았습니다.</p></article><article><span>Pain point 03</span><b class="k">병원을 믿기 어렵다</b><p class="k">“지금 결제하면 할인해 준다고 해서, 솔직히 믿음이 안 갔어요.”</p></article></div>
 
 
     <div class="st">
-      <h3>Double diamond, end to end</h3>
-      <p class="k">문제를 제대로 찾고, 제대로 푸는 두 번의 발산과 수렴. 인터뷰에서 시작해 장비와 결과지 프로토타입, 사용성 평가까지 이어갔습니다.</p>
-      <p class="en" lang="en">Two rounds of diverging and converging: from interviews to a device and report prototype, then usability testing.</p>
+      <h3>Process</h3>
+      <p class="k hx-flow">인터뷰 5명 → 문제 정의 → 장비 콘셉트와 모바일 결과지 설계</p>
+      <p class="en" lang="en">5 interviews → Problem definition → Device concept and mobile report design</p>
     </div>
-    <div class="hx-dg k" aria-hidden="true"><svg viewBox="0 0 1000 240" preserveAspectRatio="none"><defs><linearGradient id="hdgA" x1="0" x2="1"><stop offset="0" stop-color="#cf2c7c" stop-opacity=".04"/><stop offset="1" stop-color="#cf2c7c" stop-opacity=".34"/></linearGradient><linearGradient id="hdgB" x1="1" x2="0"><stop offset="0" stop-color="#cf2c7c" stop-opacity=".04"/><stop offset="1" stop-color="#cf2c7c" stop-opacity=".34"/></linearGradient></defs><polygon class="q q0" points="2,120 250,4 250,236" fill="url(#hdgA)"/><polygon class="q q1" points="250,4 498,120 250,236" fill="url(#hdgB)"/><polygon class="q q2" points="502,120 750,4 750,236" fill="url(#hdgA)"/><polygon class="q q3" points="750,4 998,120 750,236" fill="url(#hdgB)"/><line x1="250" y1="4" x2="250" y2="236"/><line x1="750" y1="4" x2="750" y2="236"/></svg><span class="dl hgd0">Diverge</span><span class="dl hgd1">Converge</span><span class="dl hgd2">Diverge</span><span class="dl hgd3">Converge</span><em class="dp hgp0">Problem space</em><em class="dp hgp1">Solution space</em><i class="dk hgk0"></i><i class="dk hgk1"></i><i class="dk hgk2"></i></div>
-    <ol class="hx-dd k"><li><span>01 · Discover</span><b>문제 발굴</b><p>정성 리서치<br>심층 인터뷰 5명<br>페인포인트 도출</p></li><li><span>02 · Define</span><b>문제 정의</b><p>페르소나<br>여정 지도</p></li><li><span>03 · Develop</span><b>아이디어 발상</b><p>얼굴 3D 스캐너 장비<br>모바일 결과지</p></li><li><span>04 · Deliver</span><b>해결책 검증</b><p>결과지 피드백<br>이해도 · 신뢰도 개선</p></li></ol>
+
+    <div class="st">
+      <h3>Why a report on your phone</h3>
+    </div>
+    <div class="kpi hx-why"><article><span>Decision 01</span><b class="k">상담실 화면에서 끝내지 않고 모바일 결과지로</b><p class="k">[확인 필요]</p><p class="en" lang="en">Why not end on the clinic screen: [to be confirmed]</p></article><article><span>Decision 02</span><b class="k">스캔 · 수치 · 예측 3단계로 나눈 결과지</b><p class="k">[확인 필요]</p><p class="en" lang="en">Why three steps (scan · measure · predict): [to be confirmed]</p></article><article><span>Dropped</span><b class="k">검토했지만 뺀 대안</b><p class="k">[확인 필요]</p><p class="en" lang="en">What was considered and dropped, and why: [to be confirmed]</p></article></div>
 
     <div class="st">
       <h3>페르소나</h3>
@@ -3384,10 +3397,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
     </div>
     <div class="hx-jr2 k" id="hxJr">
       <aside class="hpc" aria-label="페르소나">
-        <div class="pc-h"><span class="av" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M6 38c1-8 7-12 14-12s13 4 14 12z" fill="#fff"/></svg></span><div><b>이소현</b><small>32 · 경기도 · 마케팅 4년 차</small></div><em>Persona</em></div>
-        <ul class="tg"><li>#하고 싶은 건 하는 타입</li><li>#신중한 결정</li></ul>
-        <div class="at"><span>Active</span><i><b style="--v:82%"></b></i><span>Passive</span></div>
-        <div class="mb"><div><span>I</span><i><b style="--v:86%"></b></i><span>E</span></div><div><span>S</span><i><b style="--v:56%"></b></i><span>N</span></div><div><span>T</span><i><b style="--v:80%"></b></i><span>F</span></div><div><span>P</span><i><b style="--v:62%"></b></i><span>J</span></div></div>
+        <div class="pc-h hpd"><em>Persona</em><b class="k">결과를 알 수 없어, 수술 전에 필러로 먼저 시험해 보는 사람</b><span lang="en">Someone who tries fillers first, because the surgery result can’t be pictured</span></div>
         <p class="hqt">“고민 끝에 갔는데, 가서 더 걱정됐어요. 결과를 예측할 수가 없으니까요.”</p>
         <dl><div><dt>Goal</dt><dd>수술 결과를 미리 알고 싶다</dd></div><div><dt>Pain</dt><dd>공장형 병원, 걱정되는 사후 관리</dd></div><div><dt>Needs</dt><dd>의사와 합의한 예측 결과를 받고 싶다</dd></div></dl>
       </aside>
@@ -3407,6 +3417,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
       <p class="en" lang="en">H Machines’ single-line scanning, reshaped into a facial device small enough for a consultation room wall.</p>
     </div>
     <div class="kpi hx-k4"><article><span>Space</span><b>30cm</b><p class="k">최소 설치 공간</p></article><article><span>Speed</span><b class="k">수십 초</b><p class="k">고속 측정, AI 서버 분석</p></article><article><span>Safety</span><b class="k">비접촉</b><p class="k">백색광·적외선, X-ray 없음</p></article><article><span>Cost</span><b class="k">저비용</b><p class="k">공간에 맞게 디자인 변경</p></article></div>
+    <p class="hx-src"><span class="k">출처: [확인 필요 · H Machines 스캐너 스펙 기준 / 콘셉트 기준]</span> <span lang="en">Source: [to be confirmed · H Machines scanner spec / concept]</span></p>
     <div class="full hx-orb k" id="hxOrb" role="group" aria-label="얼굴 3D 스캐너 360도 뷰. 드래그하거나 버튼으로 정면, 측면, 상면을 볼 수 있음">
       <div class="ost"><img class="o-f" src="img/hx-o-front.jpg" alt="" draggable="false"><img class="o-s" src="img/hx-o-side.jpg" alt="" draggable="false"><img class="o-t" src="img/hx-o-top.jpg" alt="" draggable="false"></div>
       <div class="ohd"><span class="olb">Product · 360° view</span><b class="odeg">0°</b></div>
@@ -3430,7 +3441,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
         <figure class="v0"><div class="bx" id="hxArm" style="--e:1"><img src="img/hx-arm-base.jpg" alt="얼굴 3D 스캐너 장비 측면도. 암 길이를 225mm에서 325mm까지 조절하고, 고정 나사로 얼굴을 고정" loading="lazy"><div class="atw" aria-hidden="true"><img src="img/hx-arm-tip.png" alt="" loading="lazy"></div>
           <span class="hdm hd1" aria-hidden="true"><b class="al">325 mm</b></span><span class="hdm hd2" aria-hidden="true"><b class="ax">+100 mm</b></span>
           <span class="hpt hp1" aria-hidden="true"></span><p class="hco hc1"><b>Arm</b><span>얼굴 길이에 맞춰 최대 100mm 늘어나요</span></p>
-          <span class="hpt hp2" aria-hidden="true"></span><p class="hco hc2"><b>Fixing screw</b><span>정확한 측정을 위해 얼굴을 고정해요</span></p></div><label class="asl"><span>Arm length</span><input type="range" min="0" max="100" value="100" aria-label="암 길이 조절, 225에서 325mm"><b class="av">325 mm</b></label></figure>
+          <span class="hpt hp2" aria-hidden="true"></span><p class="hco hc2"><b>Fixing screw</b><span>정확한 측정을 위해 얼굴을 고정해요</span></p></div><label class="asl"><span>Arm length</span><input type="range" min="0" max="100" value="100" aria-label="암 길이 조절, 225에서 325mm"><b class="av">325 mm</b></label><small class="hx-src2"><span class="k">암 길이 출처: [확인 필요]</span> · <span lang="en">Source: [to be confirmed]</span></small></figure>
         <figure class="v1"><img src="img/hx-front2.jpg" alt="정면 3D 스캔 헤드셋을 쓴 얼굴에 메시가 겹쳐진 모습" loading="lazy">
           <div class="an"><h6>Nose Analysis</h6><div><span>코 기둥 너비</span><em>21.82mm</em><i style="--w:30.4%"></i><b>30.4%</b></div><div><span>코 각도</span><em>20.36°</em><i style="--w:36.48%"></i><b>36.48%</b></div><h6>Ear Analysis</h6><div class="lr"><span>귀 깊이</span><em>L 70.08 · R 68.08mm</em></div><div class="lr"><span>귀 각도</span><em>L 24.36° · R 24.44°</em></div></div></figure>
         <figure class="v2"><img src="img/hx-pro2.jpg" alt="측면 얼굴에 현재 라인과 수술 예측 라인, 120도·110도 각도가 표시된 개인 리포트" loading="lazy"><p class="lg"><span><i></i>현재 라인</span><span><i class="m"></i>수술 예측 라인</span></p></figure>
@@ -3449,20 +3460,26 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
       <div class="phn up"><iframe src="mycare.html#s=1" title="My Care 앱 수치 분석 화면" loading="lazy"></iframe></div>
       <div class="phn"><iframe src="mycare.html#s=2" title="My Care 앱 수술 후 예측 화면" loading="lazy"></iframe></div>
     </div>
-    <div class="kpi"><article class="on"><span>Result 01</span><b class="k">예측 가능한 결과</b><p class="k">2D에서 3D로. 내 얼굴로 수술 계획을 보니 결과를 예측하는 어려움이 크게 줄었습니다.</p></article><article><span>Result 02</span><b class="k">분명해진 전후 비교</b><p class="k">수치와 예측 라인으로 전후를 비교하며 의사와 같은 그림을 보고 이야기할 수 있었습니다.</p></article><article><span>Result 03</span><b class="k">높아진 병원 신뢰</b><p class="k">근거 있는 상담이 성형외과에 대한 신뢰로 이어졌습니다. 2025 JES에서 발표했습니다.</p></article></div>
+    
 
 
     <div class="st">
-      <h3>Before and after the scanner</h3>
-      <p class="k">2D 사진 상담과 3D 스캐너 상담을 같은 시나리오로 테스트했습니다. 사전 인터뷰, 3D 스캔 과제, 사후 인터뷰 순서로 진행하고 네 가지 기준으로 비교했습니다. 버튼을 눌러 비교해 보세요.</p>
-      <p class="en" lang="en">The same scenario, tested with 2D photos and with the 3D scanner, compared on four criteria.</p>
+      <h3>What the 3D report was designed to change</h3>
+      <p class="k">2D 사진 상담의 문제와, 3D 결과지로 바꾸려 한 설계 의도입니다. 네 가지 기준으로 나눴습니다. 버튼을 눌러 보세요.</p>
+      <p class="en" lang="en">The problems of 2D photo consultations, and what the 3D report was designed to change, in four criteria.</p>
     </div>
     <div class="hx-ba k" id="hxBa" data-v="b">
-      <div class="seg2" role="group" aria-label="비교"><button data-v="b" aria-pressed="true">Before · 2D 사진 상담</button><button data-v="a" aria-pressed="false">After · 3D 스캐너 상담</button></div>
-      <div class="rows"><article><span>Efficiency<em>효율성</em></span><p class="b">사진을 찍고 비교하는 데 시간과 인력이 많이 들었습니다.</p><p class="a">약 30초 촬영으로 끝나고, 인건비는 줄고 정확도는 높아졌습니다.</p></article><article><span>Usefulness<em>유용성</em></span><p class="b">2D 사진으로는 생생한 상담이 어렵고, 각도마다 결과가 달랐습니다.</p><p class="a">여러 각도에서 3D로 보며 직관적으로 상담하고 바로 고칩니다.</p></article><article><span>Effectiveness<em>효과성</em></span><p class="b">수술 전후 얼굴 변화를 비교하고 기억하기 어려웠습니다.</p><p class="a">수술 전후와 회복 과정을 같은 기준으로 추적합니다.</p></article><article><span>Likeability<em>호감도</em></span><p class="b">수술 직후 붓기 때문에 병원에 대한 인식이 나빠졌습니다.</p><p class="a">붓기가 빠지기 전의 불안이 줄고, 병원 신뢰가 높아졌습니다.</p></article></div>
+      <div class="seg2" role="group" aria-label="비교"><button data-v="b" aria-pressed="true">Before · 2D 사진 상담</button><button data-v="a" aria-pressed="false">After · 설계 의도</button></div>
+      <div class="rows"><article><span>Efficiency<em>효율성</em></span><p class="b">사진을 찍고 비교하는 데 시간과 인력이 많이 들었습니다.</p><p class="a">촬영을 30초 안에 끝내 상담 시간을 줄이도록 설계했습니다.</p></article><article><span>Usefulness<em>유용성</em></span><p class="b">2D 사진으로는 생생한 상담이 어렵고, 각도마다 결과가 달랐습니다.</p><p class="a">여러 각도의 3D 얼굴을 보며 상담하도록 설계했습니다.</p></article><article><span>Effectiveness<em>효과성</em></span><p class="b">수술 전후 얼굴 변화를 비교하고 기억하기 어려웠습니다.</p><p class="a">수술 전후와 회복 과정을 같은 기준으로 볼 수 있게 하는 것이 목표였습니다.</p></article><article><span>Likeability<em>호감도</em></span><p class="b">수술 직후 붓기 때문에 병원에 대한 인식이 나빠졌습니다.</p><p class="a">근거를 보며 상담해 병원을 믿을 수 있게 하는 것이 목표였습니다.</p></article></div>
     </div>
 
-    <figure class="hx-q"><blockquote lang="en">“Intuitive UX design that delivers visual confidence.”</blockquote><figcaption class="k">3D 스캔 결과지가 이해를 돕고, 이해가 신뢰와 만족으로 이어졌습니다.<b>2025 JES · Japan Human Factors and Ergonomics Society</b></figcaption></figure>
+    <div class="st hx-np">
+      <h3>What’s not proven yet</h3>
+      <p class="k">실제 상담에서 결과지를 써보는 검증까지는 하지 못했습니다.</p>
+      <p class="k">다음에 확인할 것: [확인 필요]</p>
+      <p class="en" lang="en">We did not get to test the report in real consultations.</p>
+      <p class="en" lang="en">Next to check: [to be confirmed]</p>
+    </div>
 
     <a class="bridge k rv" href="#hmachine">
       <div class="br-t"><span>Next · Part 02 Branding</span><p>하나의 그리드로<br>여섯 분야까지.</p><small>3×3 픽셀 그리드 하나로 산부인과부터 동물병원까지 확장되는 브랜드 시스템과 리플렛, 제안서 북.</small></div>
@@ -4021,16 +4038,16 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!w.classList.co
 <script>
 {
 const W=[
- {id:null,t:'Kohaeng',c:'코행 · 전북대학교',tg:['Branding'],y:'2026',img:'img/kh-card2.jpg',col:'#111216',f:1},
+ {id:'hmux',t:'3D Facial Scanning',c:'H Machines · 서울대 인터미디어랩',tg:['UX/UI'],y:'2025',hu:1,col:'#f7eef2',f:1},
  {id:'sola',t:'SOLA',c:'삼성중공업',tg:['UX/UI'],y:'2025',ux:1,col:'#f2f2f2',f:1},
  {id:'sim',t:'AI Simulation',c:'삼성중공업 S-GLOBAL',tg:['UX/UI'],y:'2024',sm:1,col:'#0b1a4a',f:1},
  {id:'solab',t:'SOLA Branding',c:'삼성중공업',tg:['Branding'],y:'2025',img:'img/sola-card2p.jpg',pos:'50% 50%',col:'var(--blue)',f:1,live:1},
- {id:'hmux',t:'3D Facial Scanning',c:'H Machines · 서울대 인터미디어랩',tg:['UX/UI'],y:'2025',hu:1,col:'#f7eef2',f:1},
  {id:'hmachine',t:'H Machines',c:'H Machines',tg:['Branding'],y:'2023',hm:1,col:'#3e5aa1',f:1},
  {id:'roban',t:'Roban',c:'법무법인 로반',tg:['Branding','UX/UI'],y:'2025',rb:1,col:'#7e1f3b',f:1},
  {id:'l2',t:'L2',c:'엘투종합상사',tg:['Branding'],y:'2026',l2:1,col:'#161615',f:1},
  {id:'billiard',t:'둥글게 당구장',c:'관악구청',tg:['Branding','Content'],y:'2023',img:'img/bil-card.jpg',col:'#181919',f:1},
  {id:'gg',t:'강아지특공대',c:'반려동물 수제간식 브랜드',tg:['Content'],y:'2026',gg:1,col:'#014B94',f:1},
+ {id:null,t:'Kohaeng',c:'코행 · 전북대학교',tg:['Branding'],y:'2026',img:'img/kh-card2.jpg',col:'#111216',f:1},
 ];
 const CL=[['삼성중공업','Samsung Heavy Industries'],['네이버','Naver'],['아모레퍼시픽','Amorepacific'],['관악구청','Gwanak-gu Office'],['법무법인 로반','Roban Law Firm'],['H Machines','H Machines'],['마인드카페','Mindcafe']];
 const $=id=>document.getElementById(id);

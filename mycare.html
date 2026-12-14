@@ -113,14 +113,18 @@ body{font:15px/1.45 "Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;colo
 
   <!-- 1 분석 -->
   <section class="v" id="v1"><div class="sc" id="sc1">
-    <div class="card"><p class="h">Size analysis<small>2025.05.12</small></p>
-      <div class="row"><p class="t" style="margin:0"><span>Nose width</span><b data-v="34.2" data-u=" mm">0</b></p><div class="bar"><i data-w="64"></i></div></div>
-      <div class="row"><p class="t" style="margin:0"><span>Eye distance</span><b data-v="63.0" data-u=" mm">0</b></p><div class="bar"><i data-w="61"></i></div></div>
-      <div class="row"><p class="t" style="margin:0"><span>Nose length</span><b data-v="48.5" data-u=" mm">0</b></p><div class="bar"><i data-w="60"></i></div></div>
+    <div class="card"><p class="h">Nose analysis<small>2025.05.12</small></p>
+      <div class="row"><p class="t" style="margin:0"><span>Columella width</span><b data-v="21.82" data-u=" mm" data-d="2">0</b></p><div class="bar"><i data-w="30.4"></i></div></div>
+      <div class="row"><p class="t" style="margin:0"><span>Nose angle</span><b data-v="20.36" data-u="°" data-d="2">0</b></p><div class="bar"><i data-w="36.48"></i></div></div>
     </div>
-    <div class="card"><p class="h">Nose analysis</p>
-      <div class="row"><p class="t" style="margin:0"><span>Angle</span><b data-v="120" data-u="°" data-d="0">0</b></p><div class="bar"><i data-w="63"></i></div></div>
-      <div class="row"><p class="t" style="margin:0"><span>Bridge height</span><b data-v="3" data-u=" mm" data-d="0">0</b></p><div class="bar"><i data-w="58"></i></div></div>
+    <div class="card"><p class="h">Ear analysis</p>
+      <div class="row"><p class="t" style="margin:0"><span>Ear depth</span><b>L 70.08 · R 68.08 mm</b></p></div>
+      <div class="row"><p class="t" style="margin:0"><span>Ear angle</span><b>L 24.36° · R 24.44°</b></p></div>
+    </div>
+    <div class="card"><p class="h">Size analysis</p>
+      <div class="row"><p class="t" style="margin:0"><span>Eye distance</span><b>[확인 필요]</b></p></div>
+      <div class="row"><p class="t" style="margin:0"><span>Nose length</span><b>[확인 필요]</b></p></div>
+      <div class="row"><p class="t" style="margin:0"><span>Bridge height</span><b>[확인 필요]</b></p></div>
     </div>
     <div class="card"><p class="h">Before → Surgery</p>
       <div class="ba"><figure><img src="img/mc-head-a.jpg?v=2" alt="">Before</figure><i class="ar"></i><figure><img src="img/mc-head-b.jpg?v=2" alt="">Surgery</figure></div>
@@ -154,8 +158,8 @@ const R={
  1(next){const sc=$('#sc1'),bs=$$('#v1 .bar i'),ns=$$('#v1 [data-v]');sc.style.transition='none';sc.style.transform='none';void sc.offsetWidth;sc.style.transition='';
   bs.forEach(i=>i.style.width='0');ns.forEach(n=>n.textContent='0'+n.dataset.u);
   bs.forEach((i,k)=>at(300+k*220,()=>i.style.width=i.dataset.w+'%'));
-  ns.forEach((n,k)=>{const v=+n.dataset.v,d=n.dataset.d==='0'?0:1;for(let s=1;s<=20;s++)at(300+k*220+s*45,()=>n.textContent=(v*s/20).toFixed(d)+n.dataset.u)});
-  at(3600,()=>sc.style.transform='translateY(-250px)');at(6800,()=>sc.style.transform='none');at(8600,next)},
+  ns.forEach((n,k)=>{const v=+n.dataset.v,d=n.dataset.d!=null?+n.dataset.d:1;for(let s=1;s<=20;s++)at(300+k*220+s*45,()=>n.textContent=(v*s/20).toFixed(d)+n.dataset.u)});
+  at(3600,()=>sc.style.transform='translateY(-330px)');at(6800,()=>sc.style.transform='none');at(8600,next)},
  2(next){const v=$('#v2'),lb=$('#lb');v.classList.remove('after');lb.textContent='Now';
   at(1600,()=>v.classList.add('after'));at(2700,()=>lb.textContent='After');at(7200,next)}
 };
