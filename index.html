@@ -1316,6 +1316,46 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .wk:hover .hmu .p1,.hmu.play .p1{transform:rotate(-10deg) translate(-6cqi,-2cqi)!important}
 .wk:hover .hmu .p2,.hmu.play .p2{transform:rotate(8deg) translate(6cqi,-6cqi)!important}
 @media(max-width:900px){.hx-dd,.hx-ba .rows,.hx-k4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hx-jr{grid-template-columns:minmax(0,1fr)}.hx-jr .cv{min-height:300px}.bub{width:200px}}
+.hx-pd{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(8px,1vw,14px);margin-bottom:clamp(40px,5vw,72px)}
+.hx-pd .st3{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1vw,14px)}
+.hx-pd .st3 button{position:relative;display:block;width:100%;height:100%;padding:clamp(18px,1.8vw,26px);border:0;border-radius:20px;background:#111;color:#fff;text-align:left;cursor:pointer;overflow:hidden;transition:background .3s}
+.hx-pd .st3 button::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:#cf2c7c}
+.hx-pd .st3 button[aria-selected=true]{background:#1c1016}
+.hx-pd .st3 button[aria-selected=true]::after{animation:hxBar 4.5s linear forwards}
+.hx-pd.hold .st3 button::after{animation:none!important;width:0}
+@keyframes hxBar{to{width:100%}}
+.hx-pd .st3 span{display:block;font:700 12px/1 "Hanken Grotesk",sans-serif;letter-spacing:.04em;color:#777}
+.hx-pd .st3 button[aria-selected=true] span{color:#e0679f}
+.hx-pd .st3 b{display:block;margin:12px 0 8px;font-size:clamp(17px,1.4vw,22px);font-weight:800;letter-spacing:-.04em}
+.hx-pd .st3 p{margin:0;font-size:13px;line-height:1.7;color:#8a8a8a;transition:color .3s}
+.hx-pd .st3 button[aria-selected=true] p{color:#cfcfcf}
+.hx-pd .stg2{position:relative;aspect-ratio:1.18;border-radius:20px;background:#fff;overflow:hidden}
+.hx-pd figure{position:absolute;inset:0;margin:0;display:grid;place-items:center;opacity:0;transform:scale(1.03);transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.hx-pd[data-s="0"] .v0,.hx-pd[data-s="1"] .v1,.hx-pd[data-s="2"] .v2{opacity:1;transform:none;pointer-events:auto}
+.hx-pd figure>img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.hx-pd .v0>img{height:94%;width:auto}
+.hx-pd .v0 .scan{position:absolute;left:52%;top:20%;width:14%;height:34%;overflow:hidden}
+.hx-pd .v0 .scan::after{content:"";position:absolute;left:-10%;right:-10%;height:3px;background:#18a9f2;box-shadow:0 0 10px 2px rgba(24,169,242,.7);animation:hmScan 2.4s cubic-bezier(.45,0,.55,1) infinite}
+.hx-pd .v1{grid-template-columns:1fr 1.05fr;gap:4%;padding:0 6% 0 4%}
+.hx-pd .v1>img{width:100%;height:auto}
+.hx-pd .an{width:100%;color:#111;font-size:clamp(11px,1vw,14px)}
+.hx-pd .an h6{margin:0 0 10px;font:800 clamp(14px,1.3vw,20px)/1 "Hanken Grotesk",sans-serif;color:#1675c9}
+.hx-pd .an h6:not(:first-child){margin-top:22px}
+.hx-pd .an div{display:grid;grid-template-columns:7.5em 5.5em 1fr;align-items:center;gap:8px;margin-bottom:8px}
+.hx-pd .an div.lr{grid-template-columns:7.5em 1fr}
+.hx-pd .an span{font-weight:600}.hx-pd .an em{font-style:normal;color:#666;font-size:.9em}
+.hx-pd .an i{position:relative;grid-column:3;grid-row:1;display:block;height:18px;background:#d9dbe0}
+.hx-pd .an i::before{content:"";position:absolute;inset:0 auto 0 0;width:0;background:#1675c9;transition:width 1.1s cubic-bezier(.3,1,.4,1) .3s}
+.hx-pd[data-s="1"] .an i::before{width:var(--w)}
+.hx-pd .an div b{position:relative;grid-column:3;grid-row:1;justify-self:start;margin:0!important;padding-left:6px;font-size:.8em;line-height:18px;color:#fff;font-weight:700;opacity:0;transition:opacity .4s 1s}
+.hx-pd[data-s="1"] .an div b{opacity:1}
+.hx-pd .v2{background:#e9e9eb}
+.hx-pd .v2>img{height:100%;width:auto}
+.hx-pd .v2 .lg{position:absolute;right:5%;top:6%;margin:0;display:grid;gap:6px;font-size:13px;color:#444}
+.hx-pd .v2 .lg span{display:flex;align-items:center;gap:8px}.hx-pd .v2 .lg i{width:26px;height:2px;background:#777}.hx-pd .v2 .lg i.m{background:#e0287a}
+.hx-pd .toapp{position:absolute;right:16px;bottom:16px;z-index:2;padding:10px 16px;border-radius:999px;background:#cf2c7c;color:#fff;font-size:13px;font-weight:700;opacity:0;transform:translateY(6px);transition:.4s;pointer-events:none}
+.hx-pd[data-s="2"] .toapp{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:900px){.hx-pd{grid-template-columns:minmax(0,1fr)}.hx-pd .st3{grid-template-columns:repeat(3,minmax(0,1fr))}.hx-pd .st3 p{display:none}.hx-pd .v1{grid-template-columns:1fr;padding:4%}.hx-pd .v1>img{width:60%;justify-self:center}}
 .sim-q1{grid-template-columns:minmax(0,1fr)!important}
 .sim-q1 blockquote{font-size:clamp(17px,1.5vw,24px);letter-spacing:-.02em}
 .sim-pp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(10px,1.2vw,18px);align-items:stretch;margin-bottom:clamp(28px,3vw,40px)}
@@ -3249,8 +3289,28 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
     <div class="kpi hx-k4"><article><span>Space</span><b>30cm</b><p class="k">최소 설치 공간</p></article><article><span>Speed</span><b class="k">수십 초</b><p class="k">고속 측정, AI 서버 분석</p></article><article><span>Safety</span><b class="k">비접촉</b><p class="k">백색광·적외선, X-ray 없음</p></article><article><span>Cost</span><b class="k">저비용</b><p class="k">공간에 맞게 디자인 변경</p></article></div>
 
     <div class="st">
+      <h3>From the scanner, to your phone</h3>
+      <p class="k">측면 스캔, 정면 스캔과 AI 분석, 개인 리포트. 상담실의 장비에서 재고 분석한 결과가 그대로 환자의 휴대폰으로 넘어갑니다. 단계를 눌러 보세요.</p>
+      <p class="en" lang="en">Side scan, front scan with AI analysis, then a personal report. What the clinic device measures goes straight to the patient’s phone.</p>
+    </div>
+    <div class="hx-pd k" id="hxPd" data-s="0">
+      <ol class="st3" role="tablist" aria-label="장비 단계">
+        <li><button role="tab" aria-selected="true" data-s="0"><span>01 · Device</span><b>측면 3D 스캔</b><p>얼굴 길이에 맞춰 암이 100mm까지 늘어나고, 고정 나사로 얼굴을 흔들림 없이 잡습니다.</p></button></li>
+        <li><button role="tab" aria-selected="false" data-s="1"><span>02 · Analysis</span><b>정면 스캔 · AI 분석</b><p>정면을 스캔하면 AI 알고리즘이 코와 귀의 치수와 각도를 바로 계산합니다.</p></button></li>
+        <li><button role="tab" aria-selected="false" data-s="2"><span>03 · Report</span><b>개인 리포트</b><p>현재 라인과 수술 예측 라인을 겹쳐, 의사와 같은 그림을 보며 상담합니다.</p></button></li>
+      </ol>
+      <div class="stg2">
+        <figure class="v0"><img src="img/hx-dev.jpg" alt="얼굴 3D 스캐너 장비 측면. 325mm 암이 100mm까지 늘어나고 높이는 200mm, 고정 나사로 얼굴을 고정" loading="lazy"><i class="scan" aria-hidden="true"></i></figure>
+        <figure class="v1"><img src="img/hx-front.jpg" alt="정면 3D 스캔 헤드셋을 쓴 얼굴에 메시가 겹쳐진 모습" loading="lazy">
+          <div class="an"><h6>Nose Analysis</h6><div><span>코 기둥 너비</span><em>21.82mm</em><i style="--w:30.4%"></i><b>30.4%</b></div><div><span>코 각도</span><em>20.36°</em><i style="--w:36.48%"></i><b>36.48%</b></div><h6>Ear Analysis</h6><div class="lr"><span>귀 깊이</span><em>L 70.08 · R 68.08mm</em></div><div class="lr"><span>귀 각도</span><em>L 24.36° · R 24.44°</em></div></div></figure>
+        <figure class="v2"><img src="img/hx-pro.jpg" alt="측면 얼굴에 현재 라인과 수술 예측 라인, 120도·110도 각도가 표시된 개인 리포트" loading="lazy"><p class="lg"><span><i></i>현재 라인</span><span><i class="m"></i>수술 예측 라인</span></p></figure>
+        <a class="toapp" href="#hxApp">앱으로 결과 보기 ↓</a>
+      </div>
+    </div>
+
+    <div class="st" id="hxApp">
       <h3>A report that goes home with you</h3>
-      <p class="k">스캔, 수치 분석, 수술 후 예측. 상담이 끝나도 휴대폰에서 다시 볼 수 있는 결과지를 세 단계로 설계했습니다.</p>
+      <p class="k">장비에서 잰 결과는 My Care 앱으로 받습니다. 스캔, 수치 분석, 수술 후 예측. 상담이 끝나도 휴대폰에서 다시 볼 수 있는 결과지를 세 단계로 설계했습니다.</p>
       <p class="en" lang="en">Scan, measure, predict. A three-step result report patients can revisit on their phone after the consultation.</p>
     </div>
     <div class="ftr-m hmm">
@@ -3290,6 +3350,13 @@ bs.forEach((b,n)=>{b.onclick=()=>{clearTimeout(t);show(n)};b.onmouseenter=()=>{c
 new IntersectionObserver(es=>es.forEach(e=>{clearTimeout(t);if(e.isIntersecting){show(i);loop()}}),{threshold:.4}).observe(w);show(0);
 const ba=document.getElementById('hxBa');ba.querySelectorAll('.seg2 button').forEach(b=>b.onclick=()=>{ba.dataset.v=b.dataset.v;ba.querySelectorAll('.seg2 button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 })();
+</script>
+<script>
+(()=>{const w=document.getElementById('hxPd');if(!w)return;const bs=[...w.querySelectorAll('.st3 button')];let t,cur=0,run=false;
+const go=k=>{cur=k;w.dataset.s=k;bs.forEach(b=>b.setAttribute('aria-selected',+b.dataset.s===k))};
+const loop=()=>{clearTimeout(t);t=setTimeout(()=>{go((cur+1)%3);loop()},4500)};
+bs.forEach(b=>b.onclick=()=>{clearTimeout(t);w.classList.add('hold');go(+b.dataset.s)});
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!w.classList.contains('hold'))loop();else clearTimeout(t)}),{threshold:.4}).observe(w);})();
 </script>
 <section class="view pad" id="v-hmachine"><div class="max">
   <div class="dh sbh-dh">
