@@ -913,11 +913,11 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .sb .ftr-v iframe{display:block;width:100%;aspect-ratio:1280/772;border:0;background:transparent}
 .sb .ftr-m{position:relative;display:flex;justify-content:center;align-items:center;gap:clamp(16px,3vw,56px);padding:clamp(40px,5vw,90px) 0;border-radius:20px;background:#0b0b0d;overflow:hidden}
 .sb .ftr-bg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 clamp(140px,26vw,480px)/1 "Hanken Grotesk",sans-serif;letter-spacing:-.06em;color:#141418;white-space:nowrap;pointer-events:none}
-.sb .phn{position:relative;width:clamp(180px,22vw,330px);aspect-ratio:390/844;padding:clamp(7px,.7vw,11px);border-radius:clamp(30px,3.2vw,50px);background:#0e0e10;box-shadow:inset 0 0 0 2px #2c2c31,0 40px 80px rgba(0,0,0,.6)}
+.sb .phn{position:relative;--pw:clamp(180px,22vw,330px);width:var(--pw);aspect-ratio:390/844;padding:calc(var(--pw)*.033);border-radius:calc(var(--pw)*.155);background:#0e0e10;box-shadow:inset 0 0 0 2px #2c2c31,0 40px 80px rgba(0,0,0,.6)}
 .sb .phn.up{transform:translateY(-6%)}
-.sb .phn::after{content:"";position:absolute;left:50%;top:clamp(14px,1.5vw,22px);width:30%;height:clamp(16px,1.6vw,24px);margin-left:-15%;border-radius:99px;background:#000}
-.sb .phn iframe{display:block;width:100%;height:100%;border:0;border-radius:clamp(24px,2.6vw,40px);background:#f4f6fa}
-@media(max-width:700px){.sb .ftr-t{margin-left:0}.sb .ftr-m{gap:10px;padding:28px 8px}.sb .phn{width:31%}.sb .phn:not(.up){}}
+.sb .phn::after{content:"";position:absolute;left:50%;top:calc(var(--pw)*.064);width:30%;height:calc(var(--pw)*.074);margin-left:-15%;border-radius:99px;background:#000}
+.sb .phn iframe{display:block;width:100%;height:100%;border:0;border-radius:calc(var(--pw)*.124);background:#f4f6fa}
+@media(max-width:700px){.sb .ftr-t{margin-left:0}.sb .ftr-m{gap:10px;padding:28px 8px}.sb .phn{--pw:calc((100vw - 76px)*.31)}.sb .phn:not(.up){}}
 .sb .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
 .sb .steps li{padding:clamp(22px,2.2vw,32px);border-radius:20px;background:#111}
 .sb .steps li.on{background:#1438d6}
