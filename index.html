@@ -1023,7 +1023,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
   <div class="pad"><div class="max px">
     <aside class="px-side">
       <div class="px-cats" id="pxCats" role="group" aria-label="분야">
-        <button data-f="All" aria-pressed="true"><span>All</span></button><button data-f="Branding" aria-pressed="false"><span>BX</span></button><button data-f="UX/UI" aria-pressed="false"><span>UX/UI</span></button><button data-f="Graphic" aria-pressed="false"><span>Graphic</span></button>
+        <button data-f="All" aria-pressed="true"><span>All</span></button><button data-f="Branding" aria-pressed="false"><span>BX</span></button><button data-f="UX/UI" aria-pressed="false"><span>UX/UI</span></button><button data-f="Content" aria-pressed="false"><span>Content</span></button>
       </div>
     </aside>
     <div class="px-grid" id="feat"></div>
@@ -1715,7 +1715,7 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
     <div class="hero ab-hero"><div class="mid"><h1><span class="ln">Brand &amp;</span><span class="ln">UX/UI</span><span class="ln"><span class="at">@</span>Design</span><span class="ln">Seoul</span></h1>
       <dl class="ab-stat">
         <div><dt>Years of practice</dt><dd>07</dd><p class="k">2019년부터 브랜드와 UX 실무</p></div>
-        <div><dt>Disciplines</dt><dd>03</dd><p>Brand · UX/UI · Graphic</p></div>
+        <div><dt>Disciplines</dt><dd>03</dd><p>Brand · UX/UI · Content</p></div>
         <div><dt>Selected clients</dt><dd>06</dd><p>Samsung Heavy Industries 외</p></div>
       </dl></div></div>
     <div class="ab-in ab-tl">
@@ -1782,11 +1782,11 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 const W=[
  {id:null,t:'Kohaeng',c:'코행 · 전북대학교',tg:['Branding'],y:'2026',img:'img/kh-card2.jpg',col:'#111216',f:1},
  {id:'sola',t:'SOLA',c:'삼성중공업',tg:['UX/UI'],y:'2025',ux:1,col:'#f2f2f2',f:1},
- {id:'solab',t:'SOLA Branding',c:'삼성중공업',tg:['Branding','Graphic'],y:'2025',img:'img/sola-card2p.jpg',pos:'50% 50%',col:'var(--blue)',f:1,live:1},
- {id:'hmachine',t:'H Machines',c:'H Machines',tg:['Branding','Graphic'],y:'2023',hm:1,col:'#3e5aa1',f:1},
+ {id:'solab',t:'SOLA Branding',c:'삼성중공업',tg:['Branding'],y:'2025',img:'img/sola-card2p.jpg',pos:'50% 50%',col:'var(--blue)',f:1,live:1},
+ {id:'hmachine',t:'H Machines',c:'H Machines',tg:['Branding'],y:'2023',hm:1,col:'#3e5aa1',f:1},
  {id:'roban',t:'Roban',c:'법무법인 로반',tg:['Branding','UX/UI'],y:'2025',rb:1,col:'#7e1f3b',f:1},
  {id:'l2',t:'L2',c:'엘투종합상사',tg:['Branding'],y:'2026',l2:1,col:'#161615',f:1},
- {id:'billiard',t:'둥글게 당구장',c:'관악구청',tg:['Branding','Graphic'],y:'2023',img:'img/bil-card.jpg',col:'#181919',f:1},
+ {id:'billiard',t:'둥글게 당구장',c:'관악구청',tg:['Branding','Content'],y:'2023',img:'img/bil-card.jpg',col:'#181919',f:1},
 ];
 const CL=[['삼성중공업','Samsung Heavy Industries'],['네이버','Naver'],['아모레퍼시픽','Amorepacific'],['관악구청','Gwanak-gu Office'],['법무법인 로반','Roban Law Firm'],['H Machines','H Machines'],['마인드카페','Mindcafe']];
 const $=id=>document.getElementById(id);
@@ -1801,7 +1801,7 @@ const row=w=>{const tag=w.id?'a':'div';return `<${tag} class="wk${w.id?'':' soon
  <div class="mt"><span class="k">${w.c}</span><span>${w.tg.join(' · ')}</span><span class="yr">${w.y||'—'}</span></div></${tag}>`};
 $('feat').innerHTML=W.map(row).join('');
 
-const F=[['All','All',[1,1,1,1],[-45,45]],['Branding','BX',[1,1,0,0],[-45,-45]],['UX/UI','UX/UI',[0,1,1,0],[45,45]],['Graphic','Graphic',[0,0,1,1],[-45,-45]]];
+const F=[['All','All',[1,1,1,1],[-45,45]],['Branding','BX',[1,1,0,0],[-45,-45]],['UX/UI','UX/UI',[0,1,1,0],[45,45]],['Content','Content',[0,0,1,1],[-45,-45]]];
 const mini=(b,d)=>`<svg class="mm" viewBox="-60 -60 1240 1240" aria-hidden="true"><rect x="165" y="0" width="793" height="102" fill="${b[0]?'#fff':'#444'}"/><rect x="1018" y="162" width="102" height="793" fill="${b[1]?'#fff':'#444'}"/><rect x="163" y="1016" width="794" height="102" fill="${b[2]?'#fff':'#444'}"/><rect x="0" y="162" width="103" height="793" fill="${b[3]?'#fff':'#444'}"/><rect x="63" y="509" width="994" height="102" fill="#fff" transform="rotate(${d[0]} 560 560)"/><rect x="63" y="509" width="994" height="102" fill="#fff" transform="rotate(${d[1]} 560 560)"/></svg>`;
 $('filters').innerHTML=F.map((f,i)=>`<button aria-pressed="${i===0}" data-f="${f[0]}"><span class="nm">${f[1]}</span><span class="ct">${f[0]==='All'?W.length:W.filter(w=>w.tg.includes(f[0])).length}</span></button>`).join('');
 $('all').innerHTML=W.map(row).join('');
@@ -1820,7 +1820,7 @@ const route=()=>{let h=location.hash.slice(1);if(!V.includes(h))h='home';
   if(h==='work'){requestAnimationFrame(()=>{const g=document.querySelector('#feat');if(g)window.scrollTo(0,g.getBoundingClientRect().top+scrollY-108)})}else window.scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 /* 홈 분야 선택 + 로고 변형 (헤더 로고와 작은 마크가 같이 바뀜) */
-{const ST={All:[[1,1,1,1],[-45,45],'브랜드와 사용자 경험을 함께 설계합니다.'],Branding:[[1,1,0,0],[-45,-45],'브랜드 전략 · 아이덴티티 · 패키지 · 공간 그래픽'],'UX/UI':[[0,1,1,0],[45,45],'리서치 · 웹·앱 UX/UI · AI 서비스 설계'],Graphic:[[0,0,1,1],[-45,-45],'SNS 콘텐츠 · 배너 · 리플렛 · 프로모션 그래픽']};
+{const ST={All:[[1,1,1,1],[-45,45],'브랜드와 사용자 경험을 함께 설계합니다.'],Branding:[[1,1,0,0],[-45,-45],'브랜드 전략 · 아이덴티티 · 패키지 · 공간 그래픽'],'UX/UI':[[0,1,1,0],[45,45],'리서치 · 웹·앱 UX/UI · AI 서비스 설계'],Content:[[0,0,1,1],[-45,-45],'SNS 기획 · 피드 · 릴스 · 프로모션 배너']};
  window.setMark=f=>{const [b,d]=ST[f]||ST.All;document.querySelectorAll('.lm').forEach(m=>{m.querySelectorAll('.s').forEach(r=>r.classList.toggle('w',!!b[+r.dataset.k]));m.querySelector('.d1').style.transform=`rotate(${d[0]}deg)`;m.querySelector('.d2').style.transform=`rotate(${d[1]}deg)`})};
  const cats=$('pxCats'),ko=$('pxKo');let cur='All';
  cats.querySelectorAll('button').forEach(b=>{const f=b.dataset.f,n=f==='All'?W.length:W.filter(w=>w.tg.includes(f)).length;b.insertAdjacentHTML('beforeend',`<sup>(${String(n).padStart(2,'0')})</sup>`)});
