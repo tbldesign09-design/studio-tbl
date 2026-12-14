@@ -1333,7 +1333,20 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .hx-pd figure{position:absolute;inset:0;margin:0;display:grid;place-items:center;opacity:0;transform:scale(1.03);transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .hx-pd[data-s="0"] .v0,.hx-pd[data-s="1"] .v1,.hx-pd[data-s="2"] .v2{opacity:1;transform:none;pointer-events:auto}
 .hx-pd figure>img{display:block;max-width:100%;max-height:100%;object-fit:contain}
-.hx-pd .v0>img{height:94%;width:auto}
+.hx-pd .v0 .bx{position:relative;height:94%;aspect-ratio:1}
+.hx-pd .v0 .bx>img{display:block;width:100%;height:100%}
+.hx-pd .hdm{position:absolute;height:0;border-top:1.5px solid #b7bdc9;display:flex;justify-content:center;align-items:flex-start}
+.hx-pd .hdm::before,.hx-pd .hdm::after{content:"";position:absolute;top:-5px;width:1.5px;height:9px;background:#b7bdc9}.hx-pd .hdm::before{left:0}.hx-pd .hdm::after{right:0}
+.hx-pd .hdm b{display:block;height:auto;white-space:nowrap;transform:translateY(-50%);padding:5px 10px;border-radius:999px;background:#fff;box-shadow:0 2px 10px rgba(20,30,60,.12);font:700 clamp(10px,.95vw,13px)/1 "Hanken Grotesk",sans-serif;letter-spacing:.01em;color:#16171b}
+.hx-pd .hd1{left:12.5%;right:5.5%;top:2.5%}.hx-pd .hd2{left:50%;right:5.5%;top:6.8%}.hx-pd .hd2 b{background:#18a9f2;color:#fff}
+.hx-pd .hpt{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#1f6bff;box-shadow:0 0 0 6px rgba(31,107,255,.2)}
+.hx-pd .hpt::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(31,107,255,.5);animation:hxPing 1.8s ease-out infinite}
+@keyframes hxPing{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}
+.hx-pd .hp1{left:55.7%;top:9.2%}.hx-pd .hp2{left:21.8%;top:50.8%}
+.hx-pd .hco{position:absolute;margin:0;padding:10px 14px;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(20,30,60,.14);display:grid;gap:3px;max-width:44%}
+.hx-pd .hco b{font:800 10.5px/1 "Hanken Grotesk",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1f6bff}
+.hx-pd .hco span{font-size:clamp(11px,.95vw,13px);line-height:1.4;color:#16171b}
+.hx-pd .hc1{left:60%;top:24%}.hx-pd .hc2{left:3%;top:57%}
 .hx-pd .v0 .scan{position:absolute;left:52%;top:20%;width:14%;height:34%;overflow:hidden}
 .hx-pd .v0 .scan::after{content:"";position:absolute;left:-10%;right:-10%;height:3px;background:#18a9f2;box-shadow:0 0 10px 2px rgba(24,169,242,.7);animation:hmScan 2.4s cubic-bezier(.45,0,.55,1) infinite}
 .hx-pd .v1{grid-template-columns:1fr 1.05fr;gap:4%;padding:0 6% 0 4%}
@@ -1356,6 +1369,45 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 .hx-pd .toapp{position:absolute;right:16px;bottom:16px;z-index:2;padding:10px 16px;border-radius:999px;background:#cf2c7c;color:#fff;font-size:13px;font-weight:700;opacity:0;transform:translateY(6px);transition:.4s;pointer-events:none}
 .hx-pd[data-s="2"] .toapp{opacity:1;transform:none;pointer-events:auto}
 @media(max-width:900px){.hx-pd{grid-template-columns:minmax(0,1fr)}.hx-pd .st3{grid-template-columns:repeat(3,minmax(0,1fr))}.hx-pd .st3 p{display:none}.hx-pd .v1{grid-template-columns:1fr;padding:4%}.hx-pd .v1>img{width:60%;justify-self:center}}
+.hx-jr2{display:grid;align-items:start;grid-template-columns:minmax(0,.85fr) minmax(0,2fr);gap:clamp(8px,1vw,14px);margin-bottom:clamp(28px,3vw,40px);font-family:Pretendard,"42dot Sans",sans-serif}
+.hx-jr2 .hpc{display:flex;flex-direction:column;gap:16px;padding:clamp(20px,1.8vw,26px);border-radius:20px;background:#fff;color:#16171b}
+.pc-h{display:flex;align-items:center;gap:12px}
+.pc-h .av{display:grid;place-items:end center;width:48px;height:48px;border-radius:14px;background:linear-gradient(160deg,#f3a9c9,#cf2c7c);overflow:hidden}.pc-h .av svg{width:38px;height:38px}
+.pc-h b{display:block;font-size:17px;font-weight:800;letter-spacing:-.03em}.pc-h small{font-size:12px;color:#8a8d96}
+.pc-h em{margin-left:auto;align-self:flex-start;padding:4px 8px;border-radius:6px;background:#fbe7f0;color:#cf2c7c;font:700 10.5px/1 "Hanken Grotesk",sans-serif;font-style:normal}
+.hpc .tg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.hpc .tg li{padding:6px 10px;border-radius:999px;background:#f2f3f6;font-size:11.5px;font-weight:600;color:#555}.hpc .tg{position:static!important}
+.hpc .at,.hpc .mb div{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;font:700 11px/1 "Hanken Grotesk",sans-serif;color:#9a9da5}
+.hpc .at span:last-child,.hpc .mb span:last-child{text-align:right}
+.hpc .at i,.hpc .mb i{position:relative;height:6px;border-radius:3px;background:#eceef2;overflow:hidden}
+.hpc .at i b,.hpc .mb i b{position:absolute;inset:0 auto 0 0;width:0;border-radius:3px;background:#cf2c7c;transition:width 1s cubic-bezier(.3,1,.4,1)}
+.hpc .mb{display:grid;gap:9px;padding:14px;border-radius:12px;background:#f7f8fa}.hpc .mb span:first-child{color:#16171b}.hpc .mb i b{background:#16171b}
+.hx-jr2.in .hpc i b{width:var(--v)}
+.hpc .hqt{margin:0;padding:14px 16px;border-radius:12px;background:#16171b;color:#fff;font-size:13.5px;line-height:1.6}
+.hpc dl{margin:0;display:grid;gap:8px}.hpc dl div{display:grid;grid-template-columns:52px 1fr;gap:8px;font-size:12.5px}
+.hpc dt{font:700 11px/1.7 "Hanken Grotesk",sans-serif;color:#cf2c7c}.hpc dd{margin:0;color:#3a3c42;line-height:1.6}
+.jp2{display:grid;grid-template-rows:auto 1fr auto;gap:14px;padding:clamp(20px,1.8vw,26px);border-radius:20px;background:#fff;color:#16171b}
+.jh{display:flex;align-items:center;gap:12px}.jh>b{font:800 17px/1 "Hanken Grotesk",sans-serif;letter-spacing:-.02em}
+.jh .sg{margin-left:auto;display:flex;padding:4px;border-radius:10px;background:#f2f3f6}
+.jh .sg button{padding:8px 14px;border:0;border-radius:7px;background:none;color:#8a8d96;font:700 12px/1 Pretendard,sans-serif;cursor:pointer;transition:.2s}
+.jh .sg button.on{background:#fff;color:#16171b;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.jp2 .ch{position:relative;min-height:240px;margin:0 0 22px 34px;border-left:1px solid #eceef2;border-bottom:1px solid #eceef2;background:linear-gradient(90deg,transparent calc(33.3% - 1px),#f1f2f5 calc(33.3% - 1px) 33.3%,transparent 33.3% calc(66.6% - 1px),#f1f2f5 calc(66.6% - 1px) 66.6%,transparent 66.6%)}
+.jp2 .ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.jp2 .yl{position:absolute;left:-34px;font:700 10px/1 Pretendard,sans-serif;color:#a5a8b0}.jp2 .yl1{top:6px}.jp2 .yl2{bottom:6px}
+.jp2 .xb{position:absolute;left:0;right:0;top:calc(100% + 8px);display:grid;grid-template-columns:repeat(3,1fr);font:600 11px/1 Pretendard,sans-serif;color:#a5a8b0;text-align:center}
+.nd{position:absolute;z-index:2;width:28px;height:28px;margin:-14px 0 0 -14px;padding:0;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.14);cursor:pointer;display:grid;place-items:center;transition:transform .3s cubic-bezier(.3,1.6,.4,1)}
+.nd i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.nd:hover{transform:scale(1.2)}.nd.on{transform:scale(1.3);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 30%,transparent),0 4px 12px rgba(0,0,0,.16)}
+.dt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1.2fr);gap:10px}
+.dt>div{padding:14px 16px;border-radius:12px;background:#f7f8fa}
+.dt.pop>div{animation:hxDt .45s cubic-bezier(.2,.8,.2,1) both}.dt.pop>div:nth-child(2){animation-delay:.05s}.dt.pop>div:nth-child(3){animation-delay:.1s}
+@keyframes hxDt{from{opacity:0;transform:translateY(6px)}}
+.dt small,.dt span{display:block;font:700 10.5px/1 Pretendard,sans-serif;color:#cf2c7c;margin-bottom:8px}.dt-b span,.dt-c span{color:#8a8d96}
+.dt-a b{display:block;font-size:15px;line-height:1.45;font-weight:800;letter-spacing:-.03em}
+.dt-a p,.dt-c p{margin:6px 0 0;font-size:12.5px;line-height:1.55;color:#5a5d66}.dt-c p{margin:0;color:#16171b;font-weight:700}
+.dt-b strong{display:grid;gap:8px}.dt-b em{font:800 26px/1 "Hanken Grotesk",sans-serif;font-style:normal}
+.dt-b i{display:block;height:6px;border-radius:3px;background:#e6e8ec;overflow:hidden}.dt-b i b{display:block;height:100%;width:0;border-radius:3px;transition:width .7s cubic-bezier(.3,1,.4,1),background .3s}
+.dt-c{background:#fbe7f0!important}.dt-c span{color:#cf2c7c!important}
+@media(max-width:900px){.hx-jr2{grid-template-columns:minmax(0,1fr)}.dt{grid-template-columns:1fr 1fr}.dt-a{grid-column:1/-1}.jh{flex-wrap:wrap}.jh .sg{margin-left:0}}
 .sim-q1{grid-template-columns:minmax(0,1fr)!important}
 .sim-q1 blockquote{font-size:clamp(17px,1.5vw,24px);letter-spacing:-.02em}
 .sim-pp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(10px,1.2vw,18px);align-items:stretch;margin-bottom:clamp(28px,3vw,40px)}
@@ -3270,15 +3322,23 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
       <p class="k">인터뷰를 바탕으로 만든 페르소나와 여정 지도. 감정이 가장 크게 떨어지는 순간은 수술 전이 아니라, 결과를 예상할 수 없던 상담과 수술 후였습니다. 점을 눌러 보세요.</p>
       <p class="en" lang="en">A persona and journey map built from the interviews. The lowest points came during consultation and after surgery, when the result couldn’t be pictured. Tap the points.</p>
     </div>
-    <div class="hx-jr k" id="hxJr">
-      <aside class="ps"><i aria-hidden="true">LS</i><b>이소현 <small>Lee Sohyun</small></b><span>32세 · 경기도 · 마케팅 4년 차</span><p>“고민 끝에 갔는데, 가서 더 걱정됐어요. 결과를 예측할 수가 없으니까요.”</p>
-        <dl><dt>Goal</dt><dd>수술 결과를 미리 알고 싶다</dd><dt>Pain</dt><dd>공장형 병원이 싫다 · 사후 관리가 걱정된다</dd><dt>Needs</dt><dd>의사와 합의한 예측 결과를 받고 싶다</dd></dl></aside>
-      <div class="jm">
-        <ol class="stg"><li>성형 상담 탐색</li><li>의사 상담</li><li>수술 1개월 후</li></ol>
-        <div class="cv"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hxG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ff" stop-opacity=".9"/><stop offset="1" stop-color="#8fd0ff" stop-opacity="0"/></linearGradient></defs><polygon points="0,55 8,47 26,61 42,59 60,79 76,68 93,88 100,90 100,100 0,100" fill="url(#hxG)"/><polyline points="0,55 8,47 26,61 42,59 60,79 76,68 93,88 100,90" fill="none" stroke="#5ab8f5" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
-          <button class="jp on" style="left:8%;top:47%" data-i="0" aria-label="1단계 · 성형 상담 탐색: 성형이라니.. 너무 긴장돼요.">😳</button><button class="jp" style="left:26%;top:61%" data-i="1" aria-label="1단계 · 성형 상담 탐색: 여러 각도로 얼굴을 찍으니.. 좀 민망해요.">😶</button><button class="jp" style="left:42%;top:59%" data-i="2" aria-label="2단계 · 의사 상담: 처음 듣는 용어들.. 제 수술은 어떻게 되는 거죠?">🧐</button><button class="jp" style="left:60%;top:79%" data-i="3" aria-label="2단계 · 의사 상담: 원하는 만큼은 안 된다는 건가요? 이대로 괜찮은 걸까요?">😵‍💫</button><button class="jp" style="left:76%;top:68%" data-i="4" aria-label="3단계 · 수술 1개월 후: 부작용인가.. 생각보다 부자연스러워요.">😣</button><button class="jp" style="left:93%;top:88%" data-i="5" aria-label="3단계 · 수술 1개월 후: 이게 원하던 결과가 아니에요.. 재수술해야 하나요?">😭</button>
-          <div class="bub" id="hxBub"><small></small><b></b><span></span></div></div>
-      </div>
+    <div class="hx-jr2 k" id="hxJr">
+      <aside class="hpc" aria-label="페르소나">
+        <div class="pc-h"><span class="av" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M6 38c1-8 7-12 14-12s13 4 14 12z" fill="#fff"/></svg></span><div><b>이소현</b><small>32 · 경기도 · 마케팅 4년 차</small></div><em>Persona</em></div>
+        <ul class="tg"><li>#하고 싶은 건 하는 타입</li><li>#신중한 결정</li></ul>
+        <div class="at"><span>Active</span><i><b style="--v:82%"></b></i><span>Passive</span></div>
+        <div class="mb"><div><span>I</span><i><b style="--v:86%"></b></i><span>E</span></div><div><span>S</span><i><b style="--v:56%"></b></i><span>N</span></div><div><span>T</span><i><b style="--v:80%"></b></i><span>F</span></div><div><span>P</span><i><b style="--v:62%"></b></i><span>J</span></div></div>
+        <p class="hqt">“고민 끝에 갔는데, 가서 더 걱정됐어요. 결과를 예측할 수가 없으니까요.”</p>
+        <dl><div><dt>Goal</dt><dd>수술 결과를 미리 알고 싶다</dd></div><div><dt>Pain</dt><dd>공장형 병원, 걱정되는 사후 관리</dd></div><div><dt>Needs</dt><dd>의사와 합의한 예측 결과를 받고 싶다</dd></div></dl>
+      </aside>
+      <section class="jp2" aria-label="여정 지도">
+        <div class="jh"><b>Journey Map</b><div class="sg" role="tablist"><button data-g="0" class="on">상담 탐색</button><button data-g="2">의사 상담</button><button data-g="4">수술 1개월 후</button></div></div>
+        <div class="ch"><span class="yl yl1">긍정</span><span class="yl yl2">부정</span>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hxG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf2c7c" stop-opacity=".16"/><stop offset="1" stop-color="#cf2c7c" stop-opacity="0"/></linearGradient></defs><line x1="0" y1="50" x2="100" y2="50" stroke="#e3e4ea" stroke-dasharray="1.5 1.5" vector-effect="non-scaling-stroke"/><polygon points="0,45 9,41 25,55 42,52 58,73 75,61 91,82 100,85 100,100 0,100" fill="url(#hxG2)"/><polyline points="0,45 9,41 25,55 42,52 58,73 75,61 91,82 100,85" fill="none" stroke="#cf2c7c" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+          <button class="nd on" style="left:9%;top:41%;--c:#2fb37a" data-i="0" aria-label="탐색: 성형이라니.. 너무 긴장돼요."><i></i></button><button class="nd" style="left:25%;top:55%;--c:#f0a23c" data-i="1" aria-label="탐색: 여러 각도로 얼굴을 찍으니.. 좀 민망해요."><i></i></button><button class="nd" style="left:42%;top:52%;--c:#f0a23c" data-i="2" aria-label="상담: 처음 듣는 용어들.. 제 수술은 어떻게 되는 거죠?"><i></i></button><button class="nd" style="left:58%;top:73%;--c:#e0525e" data-i="3" aria-label="상담: 원하는 만큼은 안 된다는 건가요? 이대로 괜찮은 걸까요?"><i></i></button><button class="nd" style="left:75%;top:61%;--c:#f0a23c" data-i="4" aria-label="1개월 후: 부작용인가.. 생각보다 부자연스러워요."><i></i></button><button class="nd" style="left:91%;top:82%;--c:#e0525e" data-i="5" aria-label="1개월 후: 이게 원하던 결과가 아니에요.. 재수술해야 하나요?"><i></i></button>
+          <div class="xb"><span>탐색</span><span>의사 상담</span><span>수술 후</span></div></div>
+        <div class="dt" id="hxDt"><div class="dt-a"><small></small><b></b><p></p></div><div class="dt-b"><span>감정 지수</span><strong><em></em><i><b></b></i></strong></div><div class="dt-c"><span>디자인 기회</span><p></p></div></div>
+      </section>
     </div>
 
     <div class="st">
@@ -3300,7 +3360,10 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
         <li><button role="tab" aria-selected="false" data-s="2"><span>03 · Report</span><b>개인 리포트</b><p>현재 라인과 수술 예측 라인을 겹쳐, 의사와 같은 그림을 보며 상담합니다.</p></button></li>
       </ol>
       <div class="stg2">
-        <figure class="v0"><img src="img/hx-dev.jpg" alt="얼굴 3D 스캐너 장비 측면. 325mm 암이 100mm까지 늘어나고 높이는 200mm, 고정 나사로 얼굴을 고정" loading="lazy"><i class="scan" aria-hidden="true"></i></figure>
+        <figure class="v0"><div class="bx"><img src="img/hx-dev.jpg" alt="얼굴 3D 스캐너 장비 측면. 325mm 암이 100mm까지 늘어나고, 고정 나사로 얼굴을 고정" loading="lazy">
+          <span class="hdm hd1" aria-hidden="true"><b>325 mm</b></span><span class="hdm hd2" aria-hidden="true"><b>+100 mm</b></span>
+          <span class="hpt hp1" aria-hidden="true"></span><p class="hco hc1"><b>Arm</b><span>얼굴 길이에 맞춰 최대 100mm 늘어나요</span></p>
+          <span class="hpt hp2" aria-hidden="true"></span><p class="hco hc2"><b>Fixing screw</b><span>정확한 측정을 위해 얼굴을 고정해요</span></p></div></figure>
         <figure class="v1"><img src="img/hx-front.jpg" alt="정면 3D 스캔 헤드셋을 쓴 얼굴에 메시가 겹쳐진 모습" loading="lazy">
           <div class="an"><h6>Nose Analysis</h6><div><span>코 기둥 너비</span><em>21.82mm</em><i style="--w:30.4%"></i><b>30.4%</b></div><div><span>코 각도</span><em>20.36°</em><i style="--w:36.48%"></i><b>36.48%</b></div><h6>Ear Analysis</h6><div class="lr"><span>귀 깊이</span><em>L 70.08 · R 68.08mm</em></div><div class="lr"><span>귀 각도</span><em>L 24.36° · R 24.44°</em></div></div></figure>
         <figure class="v2"><img src="img/hx-pro.jpg" alt="측면 얼굴에 현재 라인과 수술 예측 라인, 120도·110도 각도가 표시된 개인 리포트" loading="lazy"><p class="lg"><span><i></i>현재 라인</span><span><i class="m"></i>수술 예측 라인</span></p></figure>
@@ -3343,11 +3406,14 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
   <a class="next big k" href="#billiard">Next: 둥글게 당구장<span class="arr" aria-hidden="true"></span></a>
 </div></section>
 <script>
-(()=>{const J=[["1단계 · 성형 상담 탐색", "처음으로 성형외과에 방문했어요.", "성형이라니.. 너무 긴장돼요."], ["1단계 · 성형 상담 탐색", "스튜디오에서 정면, 측면 여러 각도로 촬영해요.", "여러 각도로 얼굴을 찍으니.. 좀 민망해요."], ["2단계 · 의사 상담", "사진을 띄워 놓고 의사와 상담을 시작해요.", "처음 듣는 용어들.. 제 수술은 어떻게 되는 거죠?"], ["2단계 · 의사 상담", "가져간 사진과 제 얼굴을 비교해요.", "원하는 만큼은 안 된다는 건가요? 이대로 괜찮은 걸까요?"], ["3단계 · 수술 1개월 후", "코가 아직 낯설고, 가끔 답답해요.", "부작용인가.. 생각보다 부자연스러워요."], ["3단계 · 수술 1개월 후", "기대했던 결과와 달라 보여요.", "이게 원하던 결과가 아니에요.. 재수술해야 하나요?"]];const w=document.getElementById('hxJr');if(!w)return;const bub=document.getElementById('hxBub'),bs=[...w.querySelectorAll('.jp')];let i=0,t;
-const show=k=>{i=k;bs.forEach((b,n)=>b.classList.toggle('on',n===k));const b=bs[k];bub.style.left=b.style.left;bub.style.top=b.style.top;bub.classList.toggle('r',parseFloat(b.style.left)>60);bub.querySelector('small').textContent=J[k][0];bub.querySelector('b').textContent=J[k][2];bub.querySelector('span').textContent=J[k][1];bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')};
-const loop=()=>{t=setTimeout(()=>{show((i+1)%J.length);loop()},2600)};
-bs.forEach((b,n)=>{b.onclick=()=>{clearTimeout(t);show(n)};b.onmouseenter=()=>{clearTimeout(t);show(n)}});
-new IntersectionObserver(es=>es.forEach(e=>{clearTimeout(t);if(e.isIntersecting){show(i);loop()}}),{threshold:.4}).observe(w);show(0);
+(()=>{const J=[["탐색", "처음으로 성형외과에 방문했어요.", "성형이라니.. 너무 긴장돼요.", 62, "첫 방문 안내와 상담 흐름 미리 보기"], ["탐색", "스튜디오에서 정면, 측면 여러 각도로 촬영해요.", "여러 각도로 얼굴을 찍으니.. 좀 민망해요.", 44, "앉은 채로 수십 초, 한 번에 끝나는 3D 스캔"], ["상담", "사진을 띄워 놓고 의사와 상담을 시작해요.", "처음 듣는 용어들.. 제 수술은 어떻게 되는 거죠?", 48, "용어 대신 내 얼굴 위의 수치와 라인으로 설명"], ["상담", "가져간 사진과 제 얼굴을 비교해요.", "원하는 만큼은 안 된다는 건가요? 이대로 괜찮은 걸까요?", 20, "현재 라인과 예측 라인을 겹쳐 의사와 합의"], ["1개월 후", "코가 아직 낯설고, 가끔 답답해요.", "부작용인가.. 생각보다 부자연스러워요.", 36, "회복 과정을 같은 기준으로 추적"], ["1개월 후", "기대했던 결과와 달라 보여요.", "이게 원하던 결과가 아니에요.. 재수술해야 하나요?", 8, "예측과 실제를 나란히 보는 전후 리포트"]];const w=document.getElementById('hxJr');if(!w)return;const ns=[...w.querySelectorAll('.nd')],gs=[...w.querySelectorAll('.sg button')],dt=document.getElementById('hxDt');let i=0,t;
+const col=v=>v>=55?'#2fb37a':v>=35?'#f0a23c':'#e0525e';
+const show=k=>{i=k;ns.forEach((n,m)=>n.classList.toggle('on',m===k));gs.forEach(g=>g.classList.toggle('on',+g.dataset.g===(k<2?0:k<4?2:4)));const d=J[k];
+dt.querySelector('.dt-a small').textContent=`${String(k+1).padStart(2,'0')} · ${d[0]}`;dt.querySelector('.dt-a b').textContent=d[2];dt.querySelector('.dt-a p').textContent=d[1];
+dt.querySelector('.dt-b em').textContent=d[3];const bar=dt.querySelector('.dt-b i b');bar.style.width=d[3]+'%';bar.style.background=col(d[3]);dt.querySelector('.dt-c p').textContent=d[4];dt.classList.remove('pop');void dt.offsetWidth;dt.classList.add('pop')};
+const loop=()=>{t=setTimeout(()=>{show((i+1)%J.length);loop()},2800)};
+ns.forEach((n,m)=>{n.onclick=()=>{clearTimeout(t);show(m)};n.onmouseenter=()=>{clearTimeout(t);show(m)}});gs.forEach(g=>g.onclick=()=>{clearTimeout(t);show(+g.dataset.g)});
+new IntersectionObserver(es=>es.forEach(e=>{clearTimeout(t);if(e.isIntersecting){w.classList.add('in');loop()}}),{threshold:.3}).observe(w);show(0);
 const ba=document.getElementById('hxBa');ba.querySelectorAll('.seg2 button').forEach(b=>b.onclick=()=>{ba.dataset.v=b.dataset.v;ba.querySelectorAll('.seg2 button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 })();
 </script>
