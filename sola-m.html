@@ -68,7 +68,7 @@ body{font:15px/1.5 "42dot Sans","Apple SD Gothic Neo",system-ui,sans-serif;color
 .act span.p{background:linear-gradient(90deg,#2f6bff,#7a3cff);color:#fff}
 .hbar{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:5px;background:#14161c}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-html,body{overflow:hidden!important;overscroll-behavior:none}
+html,body{overflow:hidden!important}
 </style>
 </head>
 <body>
@@ -183,5 +183,8 @@ const z=()=>{if(!SAF)return;document.querySelectorAll('#stage,#st,.stage').forEa
 const f=()=>{try{fit()}catch(e){}z()};try{new ResizeObserver(f).observe(document.documentElement)}catch(e){}
 addEventListener('load',f);addEventListener('pageshow',f);document.addEventListener('visibilitychange',f);setTimeout(f,300);setTimeout(f,1500);f();
 addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)},{passive:true})})();</script>
+<script>/* 휠 스크롤을 바깥 페이지로 넘김 */
+addEventListener('wheel',e=>{let n=e.target;while(n&&n!==document.body){const s=getComputedStyle(n);if(/(auto|scroll)/.test(s.overflowY)&&n.scrollHeight>n.clientHeight+1)return;n=n.parentElement}
+try{if(parent!==window){e.preventDefault();parent.scrollBy(0,e.deltaMode===1?e.deltaY*16:e.deltaY)}}catch(_){}},{passive:false});</script>
 </body>
 </html>
