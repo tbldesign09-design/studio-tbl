@@ -68,6 +68,7 @@ body{font:15px/1.5 "42dot Sans","Apple SD Gothic Neo",system-ui,sans-serif;color
 .act span.p{background:linear-gradient(90deg,#2f6bff,#7a3cff);color:#fff}
 .hbar{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:5px;background:#14161c}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html,body{overflow:hidden!important;overscroll-behavior:none}
 </style>
 </head>
 <body>
@@ -147,7 +148,7 @@ body{font:15px/1.5 "42dot Sans","Apple SD Gothic Neo",system-ui,sans-serif;color
 
 }
 const $=id=>document.getElementById(id),S=ms=>new Promise(r=>setTimeout(r,ms));
-const st=$('st');function fit(){const k=innerWidth/390;st.style.transform=`scale(${k})`}addEventListener('resize',fit);fit();
+const st=$('st');function fit(){const k=(document.documentElement.clientWidth||innerWidth)/390;st.style.transform=`scale(${k})`}addEventListener('resize',fit);fit();
 const oH=SolaOrb($('oH'),'neutral'),oR=SolaOrb($('oR'),'processing'),oD=SolaOrb($('oD'),'processing');
 const show=id=>['vH','vR','vD'].forEach(v=>$(v).classList.toggle('hide',v!==id));
 const RC=[['92%','Cargo tanks and Cargo area','Each cargo tank shall be provided with a vent mast connected to safety valves.','SN2604 · 2024.03'],['89%','Cargo tanks and Cargo area','Vent mast to be installed per tank, height as per class rule.','SN2488 · 2023.11'],['84%','Cargo pump','Pump room ventilation shall be independent from cargo area.','SN2310 · 2023.07'],['78%','See trial','Vent mast test to be witnessed by owner during sea trial.','SN2302 · 2023.02']];
@@ -176,5 +177,9 @@ const solo=(location.hash.match(/s=(\d)/)||[])[1];
 (async()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(['vH','vR','vD'][+(solo||0)]);return}
   for(let k=+(solo||0);;k=solo!=null?k:(k+1)%3){await SC[k]()}})();
 </script>
+<script>/* iframe 크기 보정: Safari 지연 로딩·스크롤 밀림 방지 */
+(()=>{const f=()=>{try{fit()}catch(e){}};try{new ResizeObserver(f).observe(document.documentElement)}catch(e){}
+addEventListener('load',f);addEventListener('pageshow',f);document.addEventListener('visibilitychange',f);setTimeout(f,300);setTimeout(f,1500);
+addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)},{passive:true})})();</script>
 </body>
 </html>

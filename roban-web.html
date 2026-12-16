@@ -138,6 +138,7 @@ p,h1,h2,h3{margin:0}
 .toast{position:absolute;left:50%;bottom:48px;padding:18px 26px;background:var(--ink);color:#fff;font-size:15px;box-shadow:0 20px 50px rgba(0,0,0,.25);transform:translate(-50%,30px);opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
 .toast b{color:#f2b6c6}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+html,body{overflow:hidden!important;overscroll-behavior:none}
 </style>
 </head>
 <body>
@@ -199,7 +200,7 @@ p,h1,h2,h3{margin:0}
 </div>
 <script>
 const st=document.getElementById('st');
-function fit(){const k=innerWidth/1440;st.style.transform='scale('+k+')';document.body.style.height=900*k+'px'}
+function fit(){const k=(document.documentElement.clientWidth||innerWidth)/1440;st.style.transform='scale('+k+')';document.body.style.height=900*k+'px'}
 addEventListener('resize',fit);fit();
 
 /* 공통 조각 채우기 */
@@ -251,5 +252,9 @@ function show(k){clr();$$('.page').forEach(x=>x.classList.toggle('on',x.id==='p-
   RUN[k](p,()=>{if(m)show(k);else show(ORDER[(ORDER.indexOf(k)+1)%ORDER.length])})}
 show(RUN[m]?m:'main');
 </script>
+<script>/* iframe 크기 보정: Safari 지연 로딩·스크롤 밀림 방지 */
+(()=>{const f=()=>{try{fit()}catch(e){}};try{new ResizeObserver(f).observe(document.documentElement)}catch(e){}
+addEventListener('load',f);addEventListener('pageshow',f);document.addEventListener('visibilitychange',f);setTimeout(f,300);setTimeout(f,1500);
+addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)},{passive:true})})();</script>
 </body>
 </html>

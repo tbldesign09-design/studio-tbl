@@ -106,6 +106,7 @@ button,input{font:inherit;color:inherit}button{background:none;border:0;padding:
 .cur svg{width:22px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}.cur.on{opacity:1}
 .cur::after{content:"";position:absolute;left:-10px;top:-10px;width:22px;height:22px;border-radius:50%;background:rgba(0,103,255,.35);transform:scale(0);opacity:0}
 .cur.clk::after{animation:clk .5s ease-out}@keyframes clk{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.8);opacity:0}}
+html,body{overflow:hidden!important;overscroll-behavior:none}
 </style>
 </head>
 <body>
@@ -149,7 +150,7 @@ button,input{font:inherit;color:inherit}button{background:none;border:0;padding:
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const st=$('#st');
 const mode=(location.hash.match(/c=(\w+)/)||[])[1]||'list';
-const fit=()=>{const k=innerWidth/1280;st.style.transform=`scale(${k})`;document.body.style.height=800*k+'px'};addEventListener('resize',fit);fit();
+const fit=()=>{const k=(document.documentElement.clientWidth||innerWidth)/1280;st.style.transform=`scale(${k})`;document.body.style.height=800*k+'px'};addEventListener('resize',fit);fit();
 // rows
 const L=['SN0012-A','SN0015-B','SN0021-A','SN0008-C','SN0013-A','SN0031-B','SN0017-A','SN0009-C','SN0024-A','SN0011-B','SN0018-C','SN0027-A','SN0019-A'];
 $('#rows').innerHTML=L.map((l,i)=>`<tr data-l="${l}"><td>${i+1}</td><td>05/${10+i%5}</td><td>${l}</td><td>${['1장치장','2장치장','3장치장'][i%3]}</td><td>${['TAK 중공업','후1협력사','삼진기공'][i%3]}</td><td>${['대한도장','청원','-'][i%3]}</td><td>${['-','성원산업','한빛'][i%3]}</td><td>T-${2300+i*7}</td><td>${[50,80,100,65][i%4]}</td><td>${i%4?'N':'Y'}</td><td>${i%3?'완료':'대기'}</td><td>P${2412+i%3}</td><td>ACT-${10+i}</td><td>PLT-${300+i*3}</td></tr>`).join('');
@@ -201,5 +202,9 @@ else{view('list');
     at(12000,()=>move($$('#rrows td.w')[2]));at(12800,()=>{click();$$('#rrows td.w')[2].click()});at(13400,()=>{const i=$('#rrows input');if(i){i.value='0.'}});at(13700,()=>{const i=$('#rrows input');if(i)i.value='0.3'});at(14000,()=>{const i=$('#rrows input');if(i)i.value='0.30'});at(14800,()=>{const i=$('#rrows input');i&&i.blur()});
     at(16400,()=>move($$('.t1 button')[1]));at(17200,()=>{click();view('list');st.classList.remove('dirty')});at(18200,seq)};seq()}
 </script>
+<script>/* iframe 크기 보정: Safari 지연 로딩·스크롤 밀림 방지 */
+(()=>{const f=()=>{try{fit()}catch(e){}};try{new ResizeObserver(f).observe(document.documentElement)}catch(e){}
+addEventListener('load',f);addEventListener('pageshow',f);document.addEventListener('visibilitychange',f);setTimeout(f,300);setTimeout(f,1500);
+addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)},{passive:true})})();</script>
 </body>
 </html>

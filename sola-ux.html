@@ -190,6 +190,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @keyframes tap{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.8);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 body.solo .chap{display:none}
+html,body{overflow:hidden!important;overscroll-behavior:none}
 </style>
 </head>
 <body>
@@ -333,7 +334,7 @@ body.solo .chap{display:none}
 <script>
 const $=id=>document.getElementById(id), stage=$('stage');
 /* 크기: 1280×760 캔버스를 창 너비에 맞춤 */
-function fit(){const s=Math.min(innerWidth/1280,innerHeight/830);stage.style.transform=`scale(${s})`;stage.style.marginLeft=((innerWidth-1280*s)/2)+'px';stage.style.marginTop=((innerHeight-830*s)/2)+'px'}
+function fit(){const s=Math.min((document.documentElement.clientWidth||innerWidth)/1280,(document.documentElement.clientHeight||innerHeight)/830);stage.style.transform=`scale(${s})`;stage.style.marginLeft=(((document.documentElement.clientWidth||innerWidth)-1280*s)/2)+'px';stage.style.marginTop=(((document.documentElement.clientHeight||innerHeight)-830*s)/2)+'px'}
 addEventListener('resize',fit);fit();
 
 const ROWS=[
@@ -452,5 +453,9 @@ async function startAuto(c){auto=true;$('ppi').setAttribute('d',ICON_PAUSE);$('p
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){auto=false;$('ppi').setAttribute('d',ICON_PLAY);reset()}
 else setTimeout(()=>startAuto(SOLO!=null?+SOLO:0),600);
 </script>
+<script>/* iframe 크기 보정: Safari 지연 로딩·스크롤 밀림 방지 */
+(()=>{const f=()=>{try{fit()}catch(e){}};try{new ResizeObserver(f).observe(document.documentElement)}catch(e){}
+addEventListener('load',f);addEventListener('pageshow',f);document.addEventListener('visibilitychange',f);setTimeout(f,300);setTimeout(f,1500);
+addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)},{passive:true})})();</script>
 </body>
 </html>

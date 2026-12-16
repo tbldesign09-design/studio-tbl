@@ -150,6 +150,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cur.clk::after{animation:clk .5s ease-out}
 @keyframes clk{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.8);opacity:0}}
 .mode-gantt .simb,.mode-gantt .pn{display:none}
+html,body{overflow:hidden!important;overscroll-behavior:none}
 </style>
 </head>
 <body>
@@ -194,7 +195,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const st=$('#st'),mode=(location.hash.match(/c=(\w+)/)||[])[1]||'hero';
-const fit=()=>{const k=innerWidth/1280;st.style.transform=`scale(${k})`;document.body.style.height=800*k+'px'};addEventListener('resize',fit);fit();
+const fit=()=>{const k=(document.documentElement.clientWidth||innerWidth)/1280;st.style.transform=`scale(${k})`;document.body.style.height=800*k+'px'};addEventListener('resize',fit);fit();
 const D=[26,27,28,29,30,31,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29];
 $('#days').innerHTML=D.map((d,i)=>`<span${i===6?' class="t"':''}>${d}</span>`).join('');
 const C={1:'var(--c1)',2:'var(--c2)',3:'var(--c3)',4:'var(--c4)',5:'var(--c5)'},N={1:'작업완료',2:'작업중',3:'작업대기',4:'PR 미확정',5:'지연'};
@@ -268,5 +269,9 @@ else if(mode==='result'){tabs('s');rnd=3;$('#rnd').textContent=3;finish(0);st.cl
 else{tabs('s');
   const seq=()=>{reset();st.classList.remove('open');at(700,()=>move($('#sbt'),.4,.55));at(1600,()=>{click();run()});at(4800,()=>move(simBars()[0],.55,.6));at(5600,()=>showTip(simBars()[0],1));at(7400,()=>showTip(simBars()[0],0));at(7700,()=>move($('#rbt')));at(8600,()=>{click();st.classList.add('open')});at(10200,()=>move($('#a2>button'),.4));at(11000,()=>{click();$('#a2>button').click()});at(12800,()=>{click();$('#a3>button').click()});at(14600,()=>move($('#pcl')));at(15400,()=>{click();st.classList.remove('open')});at(16600,seq)};seq()}
 </script>
+<script>/* iframe 크기 보정: Safari 지연 로딩·스크롤 밀림 방지 */
+(()=>{const f=()=>{try{fit()}catch(e){}};try{new ResizeObserver(f).observe(document.documentElement)}catch(e){}
+addEventListener('load',f);addEventListener('pageshow',f);document.addEventListener('visibilitychange',f);setTimeout(f,300);setTimeout(f,1500);
+addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)},{passive:true})})();</script>
 </body>
 </html>

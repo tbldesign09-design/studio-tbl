@@ -72,6 +72,7 @@ button,input{font:inherit;color:inherit}button{background:none;border:0;padding:
 .cur svg{width:22px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}.cur.on{opacity:1}
 .cur::after{content:"";position:absolute;left:-10px;top:-10px;width:22px;height:22px;border-radius:50%;background:rgba(0,59,178,.35);transform:scale(0);opacity:0}
 .cur.clk::after{animation:clk .5s ease-out}@keyframes clk{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.8);opacity:0}}
+html,body{overflow:hidden!important;overscroll-behavior:none}
 </style>
 </head>
 <body>
@@ -94,7 +95,7 @@ button,input{font:inherit;color:inherit}button{background:none;border:0;padding:
 </div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const st=$('#st');
-const fit=()=>{const k=innerWidth/1280;st.style.transform=`scale(${k})`;document.body.style.height=800*k+'px'};addEventListener('resize',fit);fit();
+const fit=()=>{const k=(document.documentElement.clientWidth||innerWidth)/1280;st.style.transform=`scale(${k})`;document.body.style.height=800*k+'px'};addEventListener('resize',fit);fit();
 const CO={'TAK 중공업':{cap:80,off:{5:'h',10:'h',12:'lo',19:'m',28:'h',29:'h'},ev:[[5,'2024.4.5 (금)','TK 중공업 창사기념일','휴무예정'],[10,'2024.4.10 (수)','22대 국회의원 선거','국가 공휴일',1],[19,'2024.4.19 (금)','TK 중공업 - 삼성중공업 미팅','14:00 삼성 S&D홀'],[25,'2024.4.25 (목) ~ 4.29 (월)','연례 휴가','휴무예정',0,[25,26,27,28,29]]]},
  '후1협력사':{cap:45,off:{10:'h',15:'lo',16:'lo',22:'m'},ev:[[10,'2024.4.10 (수)','22대 국회의원 선거','국가 공휴일',1],[15,'2024.4.15 (월) ~ 4.16 (화)','도장 설비 점검','가동률 30%'],[22,'2024.4.22 (월)','SHI 품질 감사','10:00 현장']]},
  '삼진기공':{cap:60,off:{1:'m',10:'h',24:'lo'},ev:[[1,'2024.4.1 (월)','월간 생산 회의','09:00'],[10,'2024.4.10 (수)','22대 국회의원 선거','국가 공휴일',1],[24,'2024.4.24 (수)','인력 교육','가동률 40%']]}};
@@ -123,5 +124,9 @@ const seq=()=>{co='TAK 중공업';$('#cn').textContent=co;sel=0;draw();
   at(12200,()=>move(day(15)));at(13000,()=>{click();pick(15)});at(15000,seq)};
 st.addEventListener('pointerdown',e=>{if(e.isTrusted)stop()});seq();
 </script>
+<script>/* iframe 크기 보정: Safari 지연 로딩·스크롤 밀림 방지 */
+(()=>{const f=()=>{try{fit()}catch(e){}};try{new ResizeObserver(f).observe(document.documentElement)}catch(e){}
+addEventListener('load',f);addEventListener('pageshow',f);document.addEventListener('visibilitychange',f);setTimeout(f,300);setTimeout(f,1500);
+addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)},{passive:true})})();</script>
 </body>
 </html>
