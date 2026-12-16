@@ -2925,6 +2925,15 @@ footer .max{display:flex;justify-content:space-between;padding-block:24px 32px;f
 @keyframes trp{0%{transform:scale(1);opacity:.35}100%{transform:scale(2);opacity:0}}
 .wk:hover .trx .f2,.trx.play .f2{opacity:1!important}.wk:hover .trx .f1,.trx.play .f1{opacity:0!important}
 .wk:hover .trx .b1,.trx.play .b1{opacity:0;transform:translateY(-2cqi)}.wk:hover .trx .b2,.trx.play .b2{opacity:1;transform:none;transition-delay:.15s}
+/* 기능 섹션 헤더: 제목과 설명을 한 줄에, 크기 균형 */
+.sb .ftr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,72px);align-items:end;margin-top:clamp(72px,8vw,136px)}
+.sb .ftr-w{grid-column:1;margin:0 0 clamp(22px,2.4vw,36px);font:800 clamp(40px,5.4vw,92px)/.9 "Hanken Grotesk",sans-serif;letter-spacing:-.045em}
+.sb .ftr-t{grid-column:2;max-width:560px;margin:0 0 clamp(22px,2.4vw,36px)}
+.sb .ftr-t span{margin-bottom:14px;font-size:13px}
+.sb .ftr-t p{font-size:clamp(17px,1.4vw,22px);font-weight:500;line-height:1.6;letter-spacing:-.02em;color:#ececec}
+.sb .ftr-t p.en{margin-top:10px;font-size:14px;letter-spacing:0;color:#7a7a7a}
+.sb .ftr>:not(.ftr-w):not(.ftr-t){grid-column:1/-1}
+@media(max-width:700px){.sb .ftr{grid-template-columns:minmax(0,1fr)}.sb .ftr-w{margin-bottom:14px}.sb .ftr-t{grid-column:1}}
 </style>
 </head>
 <body>
