@@ -269,9 +269,11 @@ else if(mode==='result'){tabs('s');rnd=3;$('#rnd').textContent=3;finish(0);st.cl
 else{tabs('s');
   const seq=()=>{reset();st.classList.remove('open');at(700,()=>move($('#sbt'),.4,.55));at(1600,()=>{click();run()});at(4800,()=>move(simBars()[0],.55,.6));at(5600,()=>showTip(simBars()[0],1));at(7400,()=>showTip(simBars()[0],0));at(7700,()=>move($('#rbt')));at(8600,()=>{click();st.classList.add('open')});at(10200,()=>move($('#a2>button'),.4));at(11000,()=>{click();$('#a2>button').click()});at(12800,()=>{click();$('#a3>button').click()});at(14600,()=>move($('#pcl')));at(15400,()=>{click();st.classList.remove('open')});at(16600,seq)};seq()}
 </script>
-<script>/* iframe 크기 보정: Safari 지연 로딩·스크롤 밀림 방지 */
-(()=>{const f=()=>{try{fit()}catch(e){}};try{new ResizeObserver(f).observe(document.documentElement)}catch(e){}
-addEventListener('load',f);addEventListener('pageshow',f);document.addEventListener('visibilitychange',f);setTimeout(f,300);setTimeout(f,1500);
+<script>/* iframe 크기 보정: Safari는 transform 대신 zoom으로 축소(부분만 그려지는 버그 방지) */
+(()=>{const SAF=/^((?!chrome|chromium|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+const z=()=>{if(!SAF)return;document.querySelectorAll('#stage,#st,.stage').forEach(el=>{const m=(el.style.transform||'').match(/scale\(([\d.]+)/);if(m){el.style.transform='none';el.style.zoom=m[1]}})};
+const f=()=>{try{fit()}catch(e){}z()};try{new ResizeObserver(f).observe(document.documentElement)}catch(e){}
+addEventListener('load',f);addEventListener('pageshow',f);document.addEventListener('visibilitychange',f);setTimeout(f,300);setTimeout(f,1500);f();
 addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)},{passive:true})})();</script>
 </body>
 </html>

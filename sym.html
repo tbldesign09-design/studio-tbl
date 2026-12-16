@@ -202,9 +202,11 @@ else{view('list');
     at(12000,()=>move($$('#rrows td.w')[2]));at(12800,()=>{click();$$('#rrows td.w')[2].click()});at(13400,()=>{const i=$('#rrows input');if(i){i.value='0.'}});at(13700,()=>{const i=$('#rrows input');if(i)i.value='0.3'});at(14000,()=>{const i=$('#rrows input');if(i)i.value='0.30'});at(14800,()=>{const i=$('#rrows input');i&&i.blur()});
     at(16400,()=>move($$('.t1 button')[1]));at(17200,()=>{click();view('list');st.classList.remove('dirty')});at(18200,seq)};seq()}
 </script>
-<script>/* iframe 크기 보정: Safari 지연 로딩·스크롤 밀림 방지 */
-(()=>{const f=()=>{try{fit()}catch(e){}};try{new ResizeObserver(f).observe(document.documentElement)}catch(e){}
-addEventListener('load',f);addEventListener('pageshow',f);document.addEventListener('visibilitychange',f);setTimeout(f,300);setTimeout(f,1500);
+<script>/* iframe 크기 보정: Safari는 transform 대신 zoom으로 축소(부분만 그려지는 버그 방지) */
+(()=>{const SAF=/^((?!chrome|chromium|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+const z=()=>{if(!SAF)return;document.querySelectorAll('#stage,#st,.stage').forEach(el=>{const m=(el.style.transform||'').match(/scale\(([\d.]+)/);if(m){el.style.transform='none';el.style.zoom=m[1]}})};
+const f=()=>{try{fit()}catch(e){}z()};try{new ResizeObserver(f).observe(document.documentElement)}catch(e){}
+addEventListener('load',f);addEventListener('pageshow',f);document.addEventListener('visibilitychange',f);setTimeout(f,300);setTimeout(f,1500);f();
 addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)},{passive:true})})();</script>
 </body>
 </html>

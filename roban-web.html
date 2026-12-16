@@ -252,9 +252,11 @@ function show(k){clr();$$('.page').forEach(x=>x.classList.toggle('on',x.id==='p-
   RUN[k](p,()=>{if(m)show(k);else show(ORDER[(ORDER.indexOf(k)+1)%ORDER.length])})}
 show(RUN[m]?m:'main');
 </script>
-<script>/* iframe 크기 보정: Safari 지연 로딩·스크롤 밀림 방지 */
-(()=>{const f=()=>{try{fit()}catch(e){}};try{new ResizeObserver(f).observe(document.documentElement)}catch(e){}
-addEventListener('load',f);addEventListener('pageshow',f);document.addEventListener('visibilitychange',f);setTimeout(f,300);setTimeout(f,1500);
+<script>/* iframe 크기 보정: Safari는 transform 대신 zoom으로 축소(부분만 그려지는 버그 방지) */
+(()=>{const SAF=/^((?!chrome|chromium|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+const z=()=>{if(!SAF)return;document.querySelectorAll('#stage,#st,.stage').forEach(el=>{const m=(el.style.transform||'').match(/scale\(([\d.]+)/);if(m){el.style.transform='none';el.style.zoom=m[1]}})};
+const f=()=>{try{fit()}catch(e){}z()};try{new ResizeObserver(f).observe(document.documentElement)}catch(e){}
+addEventListener('load',f);addEventListener('pageshow',f);document.addEventListener('visibilitychange',f);setTimeout(f,300);setTimeout(f,1500);f();
 addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)},{passive:true})})();</script>
 </body>
 </html>
